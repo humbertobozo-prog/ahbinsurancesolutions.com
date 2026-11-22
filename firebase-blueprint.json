@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Persistent Florida insurance quote and consultation request captured from website intake forms.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Applicant full name",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Applicant email address",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Applicant telephone number",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "zipCode": {
+          "type": "string",
+          "description": "5-digit Florida ZIP code (or empty string if not supplied)",
+          "pattern": "^(|[0-9]{5})$",
+          "maxLength": 5
+        },
+        "county": {
+          "type": "string",
+          "description": "Florida county selected or inferred from ZIP code",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "birthYear": {
+          "type": "string",
+          "description": "4-digit birth year (or empty string)",
+          "pattern": "^(|[0-9]{4})$",
+          "maxLength": 4
+        },
+        "region": {
+          "type": "string",
+          "description": "Derived Florida metro or regional label",
+          "maxLength": 120
+        },
+        "product": {
+          "type": "string",
+          "description": "Insurance product or topic of interest",
+          "enum": ["medicare", "final-expense", "iul", "annuities", "dental-vision", "general"]
+        },
+        "consultationMode": {
+          "type": "string",
+          "description": "Preferred consultation modality",
+          "enum": ["in_person_scheduled", "phone", "video"]
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional notes or questions from applicant",
+          "maxLength": 2000
+        },
+        "language": {
+          "type": "string",
+          "description": "UI language at submission time",
+          "enum": ["en", "es"]
+        },
+        "sourceForm": {
+          "type": "string",
+          "description": "Form origin identifier",
+          "enum": ["eligibility_wizard", "direct_contact"]
+        },
+        "sourcePath": {
+          "type": "string",
+          "description": "Page pathname where lead was submitted",
+          "maxLength": 160
+        },
+        "emailDeliveryStatus": {
+          "type": "string",
+          "description": "Result of secondary EmailJS notification attempt",
+          "enum": ["pending", "sent", "failed"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Lead workflow status managed by admin",
+          "enum": ["new", "contacted", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status update"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "phone",
+        "county",
+        "product",
+        "consultationMode",
+        "language",
+        "sourceForm",
+        "emailDeliveryStatus",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized AHB Insurance administrator account record",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Write-once visitor intake collection for Florida insurance leads. Readable, queryable, and updatable strictly by verified admin."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Admin UID registry readable only by the matching verified user or bootstrapped admin."
+    }
+  }
+}

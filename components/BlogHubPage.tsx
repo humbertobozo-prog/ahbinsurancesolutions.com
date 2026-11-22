@@ -82,14 +82,15 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
             "dateModified": currentPost.date,
             "author": {
                 "@type": "Person",
+                "@id": `${baseUrl}/#person`,
                 "name": currentPost.author.name,
                 "jobTitle": currentPost.author.title,
-                "identifier": currentPost.author.npn
+                "identifier": currentPost.author.npn,
+                "url": `${baseUrl}/#person`
             },
             "publisher": {
                 "@type": "Organization",
-                "name": "AHB Insurance Solutions",
-                "url": baseUrl
+                "@id": `${baseUrl}/#organization`
             }
         };
 
@@ -308,12 +309,12 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
 
     // Blog Hub List View
     const title = isEs 
-        ? 'Blog de Medicare y Seguros en Florida | AHB Insurance' 
-        : 'Florida Medicare & Insurance Blog | AHB Insurance';
+        ? 'Guías Medicare y Seguros Florida 2026–2027 | AHB Insurance' 
+        : '2026–2027 Florida Medicare & Life Guides | AHB Insurance';
 
     const description = isEs 
-        ? 'Guías educativas sobre Medicare AEP en Florida, Medigap, gastos finales e IUL por el broker licenciado Andrés H. Bozo (NPN 21228432).' 
-        : 'Educational guides on Florida Medicare AEP, Medigap, burial costs, and IUL planning by licensed broker Andres H. Bozo (NPN 21228432).';
+        ? 'Guías 2026–2027 sobre Medicare AEP, Medigap vs Advantage, gastos finales e IUL en Florida revisadas por el broker Andrés H. Bozo (NPN 21228432).' 
+        : '2026–2027 Florida Medicare AEP checklists, Medigap vs Advantage, burial insurance costs & IUL guides reviewed by licensed broker Andres Bozo (NPN 21228432).';
 
     const filteredPosts = BLOG_POSTS.filter(post => {
         const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
@@ -345,6 +346,15 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
         ]
     };
 
+    const statewideGuides = [
+        { href: isEs ? '/es/seguro-medicare-florida' : '/medicare-florida', label: isEs ? 'Medicare y Medigap FL' : 'Florida Medicare Plan G & N' },
+        { href: isEs ? '/es/gastos-finales' : '/final-expense', label: isEs ? 'Seguro de Gastos Finales' : 'Burial & Final Expense FL' },
+        { href: isEs ? '/es/iul-jubilacion' : '/iul-retirement', label: isEs ? 'Seguros IUL Florida' : 'Florida IUL Strategies' },
+        { href: isEs ? '/es/anualidades-florida' : '/annuities-florida', label: isEs ? 'Anualidades Fijas MYGA/FIA' : 'Florida Fixed Annuities' },
+        { href: isEs ? '/es/dental-vision-florida' : '/dental-vision-florida', label: isEs ? 'Dental y Visión Senior' : 'Dental, Vision & Hearing' },
+        { href: isEs ? '/es/guias-ciudades' : '/city-guides', label: isEs ? 'Guías Locales por Condado' : 'Florida City & County Guides' }
+    ];
+
     return (
         <div className="bg-white min-h-screen text-dark-gray font-sans pb-16">
             <SEOHead 
@@ -354,7 +364,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                 ogImage="https://www.ahbinsurancesolutions.com/og-image.png"
                 ogImageAlt={isEs ? "Blog y Artículos sobre Seguros en Florida - AHB Insurance" : "Florida Insurance Blog & Articles - AHB Insurance"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
+                dateModified="2026-11-21"
                 schema={blogBreadcrumbSchema}
             />
 
@@ -368,7 +378,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                         <span className="text-primary font-bold">{isEs ? 'Blog y Artículos' : 'Blog & Articles'}</span>
                     </div>
                     <span className="text-gray-500 font-semibold">
-                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 18 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 18, 2026'}
+                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
             </div>
@@ -379,13 +389,24 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                         {isEs ? 'Autoridad Tópica en Florida' : 'Florida Topic Authority'}
                     </span>
                     <h1 className="text-3xl md:text-5xl font-black font-heading mb-4">
-                        {isEs ? 'Centro de Conocimiento e Información' : 'Insurance & Medicare Knowledge Hub'}
+                        {isEs ? 'Guías de Medicare y Seguros en Florida 2026–2027' : 'Florida Medicare & Insurance Knowledge Hub'}
                     </h1>
                     <p className="text-gray-200 text-sm md:text-base font-medium mb-6">
                         {isEs 
-                            ? 'Guías detalladas para ayudar a la comunidad de Florida a tomar decisiones informadas sobre Medicare, gastos finales e IUL.' 
-                            : 'In-depth guides designed to help Florida retirees and families navigate Medicare, burial insurance, and tax-advantaged retirement planning.'}
+                            ? 'Guías detalladas para ayudar a la comunidad de Florida a tomar decisiones informadas sobre Medicare, gastos finales, anualidades e IUL.' 
+                            : 'In-depth guides designed to help Florida retirees and families navigate Medicare, burial insurance, annuities, and tax-advantaged retirement planning.'}
                     </p>
+                    <div className="flex flex-wrap justify-center gap-2 pt-2">
+                        {statewideGuides.map((g) => (
+                            <a
+                                key={g.href}
+                                href={g.href}
+                                className="text-xs font-bold bg-white/10 hover:bg-accent hover:text-primary text-white border border-white/20 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                                {g.label}
+                            </a>
+                        ))}
+                    </div>
                 </div>
             </section>
 

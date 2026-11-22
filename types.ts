@@ -148,6 +148,14 @@ export interface TranslationContent {
     backButton: string;
     stepLabel: string;
   };
+  editorialPolicy: {
+    title: string;
+    commitmentTitle: string;
+    commitmentText: string;
+    independenceTitle: string;
+    independenceText: string;
+    intro: string;
+  };
   footer: {
     companyName: string;
     description: string;

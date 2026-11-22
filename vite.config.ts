@@ -66,12 +66,13 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
     }),
   ],
   server: {
     port: 3000,
+    hmr: process.env.DISABLE_HMR === 'true' ? false : undefined,
   },
   esbuild: {
     drop: ['console', 'debugger'],
@@ -95,6 +96,7 @@ export default defineConfig(({ mode }) => ({
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('react')) return 'vendor-react';
+            if (id.includes('firebase') || id.includes('@firebase')) return 'vendor-firebase';
             return 'vendor-libs';
           }
         },

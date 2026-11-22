@@ -17,12 +17,12 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const title = isEs 
-        ? 'Preguntas Frecuentes de Seguros FL | AHB Solutions' 
-        : 'Medicare, Burial & IUL Insurance FAQ | AHB Solutions';
+        ? 'Preguntas Frecuentes Seguros Florida 2026–2027 | AHB' 
+        : 'Florida Medicare, Burial & IUL FAQ 2026–2027 | AHB';
 
     const description = isEs 
-        ? 'Respuestas a más de 30 preguntas sobre Medigap Plan G y N, Gastos Finales, Vida, IUL y Anualidades en Florida con el broker Andrés Bozo (NPN 21228432).' 
-        : 'Answers to 30+ questions on Florida Medigap Plan G & N, Final Expense, Life Insurance, IUL & Annuities with broker Andres H. Bozo (NPN 21228432).';
+        ? 'Respuestas 2026–2027 sobre Medigap Plan G/N, Parte D (tope $2,400), Gastos Finales ($5K–$35K), IUL y Anualidades en Florida con Andrés Bozo.' 
+        : 'Answers to 30+ 2026–2027 Florida Medicare Plan G/N, Part D ($2,400 cap), Burial ($5K–$35K), IUL & Annuity FAQs with Andres Bozo (NPN 21228432).';
 
     const categories = [
         { id: 'all', labelEn: 'All Topics', labelEs: 'Todos los Temas' },
@@ -85,7 +85,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                 ogImage="https://www.ahbinsurancesolutions.com/og-image.png"
                 ogImageAlt={isEs ? "Preguntas Frecuentes sobre Seguros en Florida - AHB Insurance Solutions" : "Frequently Asked Questions about Florida Insurance - AHB Insurance Solutions"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
+                dateModified="2026-11-21"
                 schema={[faqSchema, breadcrumbSchema]}
             />
 
@@ -102,7 +102,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                         </span>
                     </div>
                     <span className="text-xs text-gray-500 font-semibold">
-                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado 2026–2027 (AEP Activo)' : 'By Andres H. Bozo (NPN 21228432) · Updated 2026–2027 (Active AEP)'}
+                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026 (2026–2027 AEP)' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026 (2026–2027 AEP)'}
                     </span>
                 </div>
             </nav>
@@ -278,6 +278,30 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                             >
                                 {isEs ? 'Llamar: (352) 225-8389' : 'Call: (352) 225-8389'}
                             </a>
+                        </div>
+                    </div>
+
+                    <div className="mt-8 bg-white rounded-2xl p-6 border border-gray-200 shadow-xs">
+                        <h3 className="text-sm font-black uppercase tracking-wider text-primary mb-3">
+                            {isEs ? 'Explore Nuestras Guías Especializadas en Florida' : 'Explore Complete Florida Coverage Guides'}
+                        </h3>
+                        <div className="flex flex-wrap gap-2.5">
+                            {[
+                                { href: isEs ? '/es/seguro-medicare-florida' : '/medicare-florida', label: isEs ? 'Medicare y Medigap Plan G/N' : 'Florida Medicare Plan G & N' },
+                                { href: isEs ? '/es/gastos-finales' : '/final-expense', label: isEs ? 'Seguro de Gastos Finales ($5K–$35K)' : 'Burial & Final Expense ($5K–$35K)' },
+                                { href: isEs ? '/es/iul-jubilacion' : '/iul-retirement', label: isEs ? 'Vida Universal Indexada (IUL)' : 'Indexed Universal Life (IUL)' },
+                                { href: isEs ? '/es/anualidades-florida' : '/annuities-florida', label: isEs ? 'Anualidades Fijas MYGA y FIA' : 'Florida Fixed Annuities (MYGA/FIA)' },
+                                { href: isEs ? '/es/dental-vision-florida' : '/dental-vision-florida', label: isEs ? 'Dental, Visión y Audición Senior' : 'Senior Dental, Vision & Hearing' },
+                                { href: isEs ? '/es/guias-ciudades' : '/city-guides', label: isEs ? 'Guías Locales por Condado' : 'Florida City & County Guides' }
+                            ].map((item) => (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    className="text-xs font-bold text-primary bg-light-gray hover:bg-primary hover:text-white px-3.5 py-2 rounded-lg border border-gray-200 transition-colors"
+                                >
+                                    {item.label} ➔
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>

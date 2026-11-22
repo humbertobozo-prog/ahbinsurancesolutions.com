@@ -28,41 +28,85 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
     c.regionName.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const baseUrl = 'https://www.ahbinsurancesolutions.com';
+
   const generateCitySchema = () => {
     return {
       '@context': 'https://schema.org',
-      '@type': 'InsuranceAgency',
-      '@id': 'https://www.ahbinsurancesolutions.com/#organization',
-      name: `AHB Insurance Solutions - ${activeCity.cityName}`,
+      '@type': 'Service',
+      name: isEs
+        ? `Asesoría de Medicare y Vida en ${activeCity.cityName}, FL`
+        : `Medicare & Life Insurance Services in ${activeCity.cityName}, FL`,
+      serviceType: 'Independent Insurance Brokerage',
       description: isEs ? activeCity.taglineEs : activeCity.taglineEn,
-      publicAccess: false,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Gainesville',
-        addressRegion: 'FL',
-        postalCode: '32607',
-        addressCountry: 'US',
+      provider: {
+        '@type': 'Organization',
+        '@id': `${baseUrl}/#organization`,
+      },
+      broker: {
+        '@type': 'Person',
+        '@id': `${baseUrl}/#person`,
       },
       areaServed: {
         '@type': 'AdministrativeArea',
         name: `${activeCity.cityName}, ${activeCity.county}, Florida`,
       },
-      telephone: '+1-352-225-8389',
-      founder: {
-        '@type': 'Person',
-        name: 'Andres H. Bozo',
-        jobTitle: 'Licensed Florida Insurance Broker (NPN: 21228432)',
-      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Insurance Products',
         itemListElement: [
-          { '@type': 'Offer', name: 'Medicare Supplement Insurance (Medigap Plan G & N)' },
-          { '@type': 'Offer', name: 'Final Expense & Burial Insurance' },
-          { '@type': 'Offer', name: 'Indexed Universal Life (IUL) Retirement' },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Medicare Supplement Insurance (Medigap Plan G & N)' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Final Expense & Burial Insurance' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Indexed Universal Life (IUL) Retirement' } },
         ],
       },
     };
+  };
+
+  const activeFaqs = isEs ? activeCity.faqsEs : activeCity.faqsEn;
+  const cityFaqSchema = !isHub && activeFaqs && activeFaqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${baseUrl}${isEs ? `/es/ciudades/${activeCity.slug}` : `/cities/${activeCity.slug}`}#faq`,
+        mainEntity: activeFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      }
+    : null;
+
+  const cityBreadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: isEs ? 'Inicio' : 'Home',
+        item: `${baseUrl}${isEs ? '/es' : '/'}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: isEs ? 'Guías de Ciudades' : 'Florida City Guides',
+        item: `${baseUrl}${isEs ? '/es/guias-ciudades' : '/city-guides'}`,
+      },
+      ...(!isHub
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: `${activeCity.cityName}, FL`,
+              item: `${baseUrl}${isEs ? `/es/ciudades/${activeCity.slug}` : `/cities/${activeCity.slug}`}`,
+            },
+          ]
+        : []),
+    ],
   };
 
   const handleCopySchema = () => {
@@ -91,8 +135,8 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
         description={
           isHub
             ? (isEs
-              ? 'Explore guías locales de Medicare, Medigap, Gastos Finales e IUL en Miami, Tampa, Orlando, Jacksonville y Gainesville con Andrés Bozo.'
-              : 'Explore Florida county Medicare, Medigap, Final Expense & IUL insurance guides for Miami, Tampa, Orlando, Jacksonville & Gainesville with AHB.')
+              ? 'Guías locales en Gainesville, Ocala, Leesburg/Clermont y Palatka (citas presenciales) y asesoría remota en Miami, Orlando, Tampa y Jacksonville.'
+              : 'Local guides for Gainesville, Ocala, Leesburg/Clermont & Palatka (scheduled in-person) plus remote statewide support for Miami, Orlando & Tampa.')
             : (isEs
               ? `Guía en ${activeCity.cityName} (${activeCity.county}): Medigap Plan G y N, Gastos Finales e IUL con el broker Andrés Bozo (NPN 21228432).`
               : `${activeCity.cityName}, FL (${activeCity.county}) guide: Medigap Plan G/N, Final Expense & IUL strategies with broker Andres Bozo (NPN 21228432).`)
@@ -102,15 +146,23 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
         ogImageAlt={isEs ? `Seguros Medicare, Gastos Finales e IUL en ${activeCity.cityName}, Florida` : `Medicare, Medigap & Life Insurance in ${activeCity.cityName}, FL`}
         datePublished="2024-01-15"
         dateModified="2026-11-18"
+        schema={cityFaqSchema ? [generateCitySchema(), cityFaqSchema, cityBreadcrumbSchema] : [cityBreadcrumbSchema]}
       />
 
       {/* Header Banner */}
       <div className="bg-primary text-white py-12 md:py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary to-emerald-950 opacity-90"></div>
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-5xl text-center">
-          <span className="bg-accent text-primary text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full inline-block mb-3 shadow">
-            📍 {isEs ? 'Guía de Cobertura Local por Ciudades de Florida' : 'Florida Geo-Targeted Local City Insurance Guides'}
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+            <span className="bg-accent text-primary text-xs font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full inline-block shadow">
+              📍 {isEs ? 'Guía de Cobertura Local por Ciudades de Florida' : 'Florida Geo-Targeted Local City Insurance Guides'}
+            </span>
+            <span className="bg-white/15 border border-white/25 text-white text-xs font-bold px-3.5 py-1.5 rounded-full inline-block">
+              {activeCity.serviceMode === 'local_and_remote'
+                ? (isEs ? '🤝 Citas Presenciales Programadas y Remotas' : '🤝 Scheduled In-Person & Remote Service')
+                : (isEs ? '💻 Atención Remota (Teléfono y Videollamada)' : '💻 Remote Phone & Video Consultations')}
+            </span>
+          </div>
           <h1 className="text-3xl md:text-5xl font-black font-heading mb-4 leading-tight">
             {isEs
               ? `Seguro de Medicare y Vida en ${activeCity.cityName}, Florida`
@@ -152,6 +204,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
           <div className="flex flex-wrap gap-2">
             {filteredCities.map((city) => {
               const isActive = city.slug === activeSlug;
+              const isLocal = city.serviceMode === 'local_and_remote';
               return (
                 <button
                   key={city.slug}
@@ -162,9 +215,9 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                       : 'bg-white border border-gray-200 text-gray-700 hover:border-primary hover:text-primary'
                   }`}
                 >
-                  <span>📍</span>
+                  <span>{isLocal ? '🤝' : '💻'}</span>
                   <span>{city.cityName}</span>
-                  <span className="text-[10px] opacity-75 font-normal">({city.regionName})</span>
+                  <span className="text-[10px] opacity-75 font-normal">({city.county})</span>
                 </button>
               );
             })}
@@ -286,10 +339,23 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                 </div>
               </div>
               <p className="text-xs text-gray-200 leading-relaxed">
-                {isEs
-                  ? `Brindamos asesoría bilingüe y 100% gratuita para residentes de ${activeCity.cityName} y todo ${activeCity.county}. Comparamos tarifas entre aseguradoras de primer nivel.`
-                  : `Providing free, independent insurance guidance for residents in ${activeCity.cityName} and ${activeCity.county}. We represent top-rated national insurance carriers.`}
+                {activeCity.serviceMode === 'local_and_remote'
+                  ? (isEs
+                    ? `En ${activeCity.cityName} y ${activeCity.county}, Andrés Bozo ofrece citas presenciales programadas y consultas por teléfono o videollamada, comparando tarifas entre múltiples aseguradoras licenciadas.`
+                    : `In ${activeCity.cityName} and ${activeCity.county}, Andres Bozo provides scheduled in-person appointments alongside phone and video consultations across top state-licensed carriers.`)
+                  : (isEs
+                    ? `En ${activeCity.cityName} y ${activeCity.county}, brindamos asesoría remota personalizada por teléfono y videollamada en español e inglés, comparando opciones entre múltiples aseguradoras de primer nivel.`
+                    : `In ${activeCity.cityName} and ${activeCity.county}, we provide dedicated remote guidance by phone and secure video conference across top-rated Florida-licensed carriers.`)}
               </p>
+              <div className="bg-white/10 border border-white/15 rounded-xl p-3 text-[11px] text-amber-200 leading-relaxed">
+                {activeCity.serviceMode === 'local_and_remote'
+                  ? (isEs
+                    ? '✓ Modalidad disponible: Visita presencial con cita previa, teléfono o videollamada (sin oficina pública de entrada libre).'
+                    : '✓ Available modes: Scheduled in-person visit, phone, or video consultation (no walk-in storefront office).')
+                  : (isEs
+                    ? '✓ Modalidad disponible: Atención remota por teléfono o videollamada en toda Florida.'
+                    : '✓ Available modes: Remote phone and video consultation statewide across Florida.')}
+              </div>
 
               <div className="space-y-2 pt-2">
                 {onOpenQuote && (

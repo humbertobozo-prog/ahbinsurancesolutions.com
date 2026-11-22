@@ -44,7 +44,7 @@ Spanish URL: /es/iul-jubilacion
 Indexed Universal Life (IUL) is permanent life insurance that combines death benefit protection with tax-advantaged cash value growth linked to stock market indices like the S&P 500.
 
 ### Core Features
-- **Contractual 0% Crediting Floor**: The index-crediting component has a contractual 0% floor against negative market index returns (the policy is not directly invested in equities; policy charges, cost of insurance, and withdrawals affect total cash value).
+- **Contractual 0% Crediting Floor**: The index-crediting component may feature a contractual 0% floor against negative market index returns (the policy is not directly invested in equities; policy charges, cost of insurance, and withdrawals affect total cash value).
 - **Tax-Advantaged Growth & Policy Loans**: Cash value grows on a tax-deferred basis, and policy loans may provide access to cash value with potentially favorable federal tax treatment under IRS Code Section 7702 when the policy is structured properly, is not a MEC, and remains in force.
 - **Living Benefits**: Accelerated death benefit riders allow policyholders to access funds while alive in the event of qualifying terminal, chronic, or critical illness.
 
@@ -54,12 +54,19 @@ Indexed Universal Life (IUL) is permanent life insurance that combines death ben
 URL: /city-guides
 Spanish URL: /es/guias-ciudades
 
-- **Miami & South Florida**: Serving Miami-Dade County (Miami, Hialeah, Kendall, Coral Gables). Focus on Baptist Health, UHealth, and Jackson Memorial provider access.
-- **Orlando & Central Florida**: Serving Orange & Osceola Counties (Orlando, Kissimmee, Lake Nona, Winter Park). Focus on AdventHealth and Orlando Health networks.
-- **Tampa Bay Area**: Serving Hillsborough & Pinellas Counties (Tampa, St. Petersburg, Clearwater). Focus on Moffitt Cancer Center and Tampa General Hospital.
-- **Jacksonville & Northeast Florida**: Serving Duval & St. Johns Counties (Jacksonville, St. Augustine). Focus on Mayo Clinic Florida and Baptist Health Jacksonville.
-- **Fort Lauderdale & Broward County**: Serving Fort Lauderdale, Pembroke Pines, Hollywood, and Miramar. Focus on Cleveland Clinic Weston and Memorial Healthcare.
-- **West Palm Beach & Palm Beach County**: Serving West Palm Beach, Boca Raton, Jupiter, and Delray Beach. Focus on Good Samaritan and Jupiter Medical Center.
+### Scheduled In-Person & Remote Service Area (North Central & Lake/Putnam Counties)
+- **Gainesville & Alachua County** (`/locations/gainesville-fl`, `/cities/gainesville`): Scheduled in-person appointments plus remote phone/video serving Gainesville, Archer, Newberry, High Springs, Alachua, and UF Health Shands / HCA Florida North Florida providers. (Administrative/mailing address only; no public walk-in reception.)
+- **Ocala & Marion County** (`/cities/ocala`): Scheduled in-person appointments plus remote phone/video across Ocala, Belleview, Dunnellon, and On Top of the World; AdventHealth Ocala & HCA Florida Ocala networks.
+- **Leesburg, Clermont & Lake County** (`/cities/leesburg-clermont`): Scheduled in-person appointments plus remote phone/video across Leesburg, Clermont, Mount Dora, Tavares, and Eustis; UF Health Leesburg & Orlando Health South Lake networks.
+- **Palatka & Putnam County** (`/cities/palatka`): Scheduled in-person appointments plus remote phone/video in Palatka, East Palatka, Interlachen, Crescent City, and Welaka; HCA Florida Putnam Hospital network.
+
+### Remote Phone & Video Consultations Statewide (All Other Florida Counties)
+- **Miami & South Florida** (`/cities/miami`): Remote consultations serving Miami-Dade County (Miami, Hialeah, Kendall, Coral Gables). Focus on Baptist Health, UHealth, and Jackson Memorial provider access.
+- **Orlando & Central Florida** (`/cities/orlando`): Remote consultations serving Orange & Osceola Counties (Orlando, Kissimmee, Lake Nona, Winter Park). Focus on AdventHealth and Orlando Health networks.
+- **Tampa Bay Area** (`/cities/tampa`): Remote consultations serving Hillsborough & Pinellas Counties (Tampa, St. Petersburg, Clearwater). Focus on Moffitt Cancer Center and Tampa General Hospital.
+- **Jacksonville & Northeast Florida** (`/cities/jacksonville`): Remote consultations serving Duval & St. Johns Counties (Jacksonville, St. Augustine). Focus on Mayo Clinic Florida and Baptist Health Jacksonville.
+- **Fort Lauderdale & Broward County** (`/cities/fort-lauderdale`): Remote consultations serving Fort Lauderdale, Pembroke Pines, Hollywood, and Miramar. Focus on Cleveland Clinic Weston and Memorial Healthcare.
+- **West Palm Beach & Palm Beach County** (`/cities/west-palm-beach`): Remote consultations serving West Palm Beach, Boca Raton, Jupiter, and Delray Beach. Focus on Good Samaritan and Jupiter Medical Center.
 
 ---
 

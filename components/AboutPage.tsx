@@ -31,79 +31,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
     const imageSrc = "/andresbozoofi.webp";
     const imageSm = "/andresbozoofi-sm.webp";
 
-    const personSchema = {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": `${baseUrl}/#person`,
-        "name": "Andres H. Bozo",
-        "alternateName": ["Andres Bozo", "Andrés Bozo", "Andres H Bozo"],
-        "jobTitle": isEs ? "Broker de Seguros Licenciado en Florida" : "Licensed Florida Insurance Broker",
-        "description": isEs 
-            ? "Broker independiente de seguros en Florida especializado en Medicare, Seguro de Gastos Finales, Vida Universal Indexada (IUL) y Anualidades. NPN: 21228432."
-            : "Independent Florida insurance broker specializing in Medicare, Final Expense Burial Insurance, Indexed Universal Life (IUL), and Annuities. NPN: 21228432.",
-        "telephone": "+1-352-225-8389",
-        "email": "andreshbozo@ahbinsurancesolutions.com",
-        "image": `${baseUrl}/og/andres-bozo-og.jpg`,
-        "url": canonical,
-        "knowsLanguage": [
-            { "@type": "Language", "name": "English" },
-            { "@type": "Language", "name": "Spanish" }
-        ],
-        "knowsAbout": [
-            "Florida Medicare Supplement (Medigap Plan G & Plan N)",
-            "Medicare Advantage (Part C)",
-            "Medicare Part D Prescription Drug Plans",
-            "Final Expense & Burial Life Insurance",
-            "Indexed Universal Life (IUL)",
-            "Fixed Indexed Annuities (FIA)",
-            "Senior Life Insurance Underwriting",
-            "Florida Department of Financial Services Insurance Regulations"
-        ],
-        "hasCredential": [
-            {
-                "@type": "EducationalOccupationalCredential",
-                "credentialCategory": "State Insurance License",
-                "name": "Florida Resident Insurance Agent License - Life, Health, and Variable Annuity",
-                "recognizedBy": {
-                    "@type": "GovernmentOrganization",
-                    "name": "Florida Department of Financial Services (DFS)",
-                    "url": "https://www.myfloridacfo.com/"
-                }
-            }
-        ],
-        "identifier": {
-            "@type": "PropertyValue",
-            "name": "National Producer Number (NPN)",
-            "value": "21228432"
-        },
-        "worksFor": {
-            "@type": "InsuranceAgency",
-            "@id": `${baseUrl}/#organization`,
-            "name": "AHB Insurance Solutions",
-            "url": baseUrl,
-            "telephone": "+1-352-225-8389",
-            "publicAccess": false,
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Gainesville",
-                "addressRegion": "FL",
-                "postalCode": "32607",
-                "addressCountry": "US"
-            },
-            "areaServed": {
-                "@type": "State",
-                "name": "Florida"
-            }
-        },
-        "sameAs": [
-            "https://www.linkedin.com/in/andres-bozo-npn-21228432",
-            "https://www.facebook.com/ahbinsurancesolutions",
-            "https://www.instagram.com/ahbinsurancesolutions",
-            "https://licenseesearch.fldfs.com/",
-            "https://nipr.com/licensing-center/look-up-a-national-producer-number"
-        ]
-    };
-
     const aboutPageSchema = {
         "@context": "https://schema.org",
         "@type": "AboutPage",
@@ -250,7 +177,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
                 ogImageAlt={isEs ? "Andrés H. Bozo - Broker de Seguros Licenciado en Florida (NPN 21228432)" : "Andres H. Bozo - Licensed Florida Insurance Broker (NPN 21228432)"}
                 datePublished="2024-01-15"
                 dateModified="2026-11-20"
-                schema={[personSchema, aboutPageSchema, breadcrumbSchema]}
+                schema={[aboutPageSchema, breadcrumbSchema]}
             />
 
             {/* Breadcrumb Bar */}
@@ -528,7 +455,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
                                     <span className="text-accent font-bold">📍</span>
                                     <span>
                                         <span className="block text-[10px] font-bold uppercase tracking-wider text-accent">
-                                            {isEs ? 'Oficina Privada Operativa / Dirección Postal (Sin atención presencial al público):' : 'Private Operative Office / Mailing Address (No public walk-in reception):'}
+                                            {isEs ? 'Dirección Postal / Administrativa (Sin atención al público):' : 'Mailing & Administrative Address (No public walk-in reception):'}
                                         </span>
                                         5500 SW Archer Road, Ste H103, Gainesville, FL 32607
                                     </span>

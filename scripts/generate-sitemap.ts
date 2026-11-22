@@ -19,13 +19,16 @@ export interface SitemapRouteEntry {
  * Other static/local pages intentionally omit <lastmod> rather than repeating a blanket date.
  */
 const ROUTE_LASTMOD: Record<string, string> = {
-  '/': '2026-11-18',
-  '/medicare-florida': '2026-11-18',
-  '/iul-retirement': '2026-11-18',
-  '/blog': '2026-11-18',
+  '/': '2026-11-21',
+  '/medicare-florida': '2026-11-21',
+  '/final-expense': '2026-11-21',
+  '/iul-retirement': '2026-11-21',
+  '/annuities-florida': '2026-11-21',
+  '/dental-vision-florida': '2026-11-21',
+  '/blog': '2026-11-21',
   '/locations/gainesville-fl': '2026-11-18',
   '/orlando-spanish-insurance': '2026-11-18',
-  '/faq': '2026-11-18',
+  '/faq': '2026-11-21',
   '/about-andres-bozo': '2026-11-18',
   '/terms': '2026-01-01',
   '/privacy': '2026-01-01',

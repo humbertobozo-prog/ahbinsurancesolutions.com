@@ -194,6 +194,8 @@ Final Expense insurance (also called burial or funeral insurance) is a **whole l
 ### Guaranteed Issue Policies
 For individuals with severe pre-existing medical conditions (such as active cancer treatment or kidney dialysis), **Guaranteed Issue Life Insurance** provides options with zero health questions asked (subject to graded waiting periods).
 
+Explore our complete [Florida Final Expense & Burial Insurance guide](/final-expense) to compare simplified and guaranteed-issue options, or review [Florida Medicare Supplement Plans](/medicare-florida) alongside your burial coverage.
+
 > Protect your children and spouse today. Request your instant price quote from licensed broker Andres H. Bozo.
             `,
             es: `
@@ -218,6 +220,8 @@ El seguro de Gastos Finales (también conocido como seguro de entierro o funeral
 
 ### Pólizas de Emisión Garantizada
 Para personas con condiciones médicas preexistentes graves, existen pólizas de **Emisión Garantizada** sin preguntas médicas (sujetas a períodos de espera graduados).
+
+Consulte nuestra guía completa sobre el [Seguro de Entierro y Gastos Finales en Florida](/es/gastos-finales) o compare opciones de [Medicare Suplementario en Florida](/es/seguro-medicare-florida).
 
 > Cotice hoy mismo con el corredor licenciado Andrés H. Bozo llamando al **+1 (352) 225-8389**.
             `
@@ -292,6 +296,8 @@ Consumers must understand the following essential mechanics:
 
 *Important compliance note: Policy loans reduce cash surrender value and death benefit, and accrue interest. To maintain tax advantages, the policy must remain active and in force throughout the insured's life. If a policy lapses with outstanding loans exceeding cost basis, the excess is subject to ordinary income taxation.*
 
+Read our full breakdown of [Indexed Universal Life (IUL) Insurance in Florida](/iul-retirement), or compare principal-protection alternatives in our [Florida Fixed Annuities (MYGA & FIA) guide](/annuities-florida).
+
 > **Schedule a Consultation:** Want a realistic, transparent IUL illustration tailored to your timeline and budget? Contact licensed broker Andres H. Bozo at AHB Insurance Solutions.
             `,
             es: `
@@ -335,6 +341,8 @@ Todo consumidor responsable debe comprender los siguientes riesgos y reglas oper
 | Cobertura por Enfermedades Graves | ❌ Ninguna | ✅ Beneficios en Vida Incluidos |
 
 *Nota de compliance y legal: Los préstamos sobre la póliza reducen el valor neto en efectivo y el beneficio por fallecimiento, y acumulan intereses. Para mantener los beneficios fiscales, la póliza debe mantenerse activa durante toda la vida del asegurado. Si la póliza caduca con préstamos pendientes superiores a la base de primas pagadas, el saldo restante tributará como ingreso ordinario.*
+
+Conozca más detalles en nuestra guía completa sobre [Seguros de Vida Universal Indexada (IUL) en Florida](/es/iul-jubilacion) o compare opciones de ingreso garantizado en nuestra guía de [Anualidades Fijas en Florida](/es/anualidades-florida).
 
 > **Solicite una Asesoría:** ¿Desea evaluar una ilustración de IUL realista, transparente y personalizada a su edad y capacidad de ahorro? Contacte hoy al corredor licenciado Andrés H. Bozo en AHB Insurance Solutions.
             `
@@ -384,6 +392,8 @@ Even with federal spending caps in place, carriers restructure their **formulari
 ### Medicare Prescription Payment Plan (M3P)
 Florida seniors can opt into the Medicare Prescription Payment Plan to spread out-of-pocket Part D drug costs across predictable monthly installments rather than paying high coinsurance upfront at the pharmacy counter.
 
+Compare how Part D plans pair with Medigap in our [Florida Medicare Supplement Plans guide](/medicare-florida), and explore standalone [Florida Senior Dental, Vision & Hearing coverage](/dental-vision-florida) excluded by Original Medicare.
+
 > Get a Free Medication Review: Call licensed broker Andres H. Bozo at +1 (352) 225-8389 (NPN 21228432) to cross-check your exact prescriptions across 2027 Florida Part D and Advantage formularies.
             `,
             es: `
@@ -402,6 +412,8 @@ Aunque el tope federal brinda protección ante gastos catastróficos, las asegur
 
 ### Plan de Pago de Medicamentos de Medicare (M3P)
 Los adultos mayores en Florida pueden optar por el programa M3P para distribuir sus gastos de bolsillo de la Parte D en cuotas mensuales predecibles durante el año en lugar de pagar montos elevados en una sola visita a la farmacia.
+
+Compare cómo se combina la Parte D con Medigap en nuestra guía de [Medicare Suplementario en Florida](/es/seguro-medicare-florida) o revise nuestros planes de [Seguro Dental, Visión y Audición para Mayores en Florida](/es/dental-vision-florida).
 
 > Obtenga una Revisión Gratuita de Medicinas: Llame a Andrés H. Bozo al +1 (352) 225-8389 (NPN 21228432) para validar su lista exacta de medicamentos en los planes de Florida para 2027.
             `
@@ -454,6 +466,8 @@ For those who exceed Roth IRA income limits or want to save beyond 401(k) contri
 ### Distribution Phase Efficiency
 By taking properly structured collateralized policy loans from an active, non-MEC policy instead of taxable withdrawals in retirement, you can supplement cash flow without increasing taxable income, potentially helping manage tax brackets (policy loans accrue interest and reduce death benefit and cash surrender value; consult your CPA).
 
+Learn more in our [Florida IUL Insurance Guide](/iul-retirement) or review guaranteed principal protection via [Florida Fixed & Indexed Annuities](/annuities-florida).
+
 > Plan Your Tax-Efficient Future: Contact Andres H. Bozo (NPN 21228432) at AHB Insurance Solutions for a transparent analysis of how an IUL fits your Florida retirement strategy. Call +1 (352) 225-8389.
             `,
             es: `
@@ -475,6 +489,8 @@ Para quienes superan los límites de ingreso del Roth IRA o desean diversificar 
 
 ### Eficiencia en la Fase de Distribución
 Al solicitar préstamos colateralizados sobre una póliza no-MEC activa y bien fondeada en lugar de retiros gravables, puede complementar su flujo de retiro sin elevar su ingreso tributable (los préstamos generan intereses y reducen el beneficio por fallecimiento y el valor de rescate; consulte a su contador/CPA).
+
+Explore nuestra guía completa de [Vida Universal Indexada (IUL) en Florida](/es/iul-jubilacion) o compare opciones de ingresos vitalicios con [Anualidades Fijas en Florida](/es/anualidades-florida).
 
 > Planifique su Futuro con Transparencia: Contacte a Andrés H. Bozo (NPN 21228432) en AHB Insurance Solutions para revisar si un IUL encaja en su estrategia en Florida. Llame al +1 (352) 225-8389.
             `

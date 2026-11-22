@@ -36,6 +36,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, hig
     } else if (lowerTitle.includes('annuit') || lowerTitle.includes('anualidad')) {
         ctaText = isEs ? 'Solicitar Mi Revisión de Ingresos de Jubilación ➔' : 'Request My Retirement Income Review ➔';
         targetUrl = isEs ? '/es/anualidades-florida' : '/annuities-florida';
+    } else if (lowerTitle.includes('dental') || lowerTitle.includes('vision') || lowerTitle.includes('visión')) {
+        ctaText = isEs ? 'Explorar Planes Dental y Visión ➔' : 'Explore Dental & Vision Plans ➔';
+        targetUrl = isEs ? '/es/dental-vision-florida' : '/dental-vision-florida';
     }
 
     const handleClick = (e: React.MouseEvent) => {

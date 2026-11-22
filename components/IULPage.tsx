@@ -15,12 +15,12 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const title = isEs 
-        ? 'Guía IUL y Jubilación en Florida 2026 | AHB Insurance' 
-        : 'Florida IUL Insurance Guide 2026–2027 | AHB Insurance';
+        ? 'Seguro IUL Florida 2026–2027: Piso 0% e IRS 7702 | AHB' 
+        : 'Florida IUL 2026–2027: 0% Floor & IRS 7702 | AHB Insurance';
 
     const description = isEs 
-        ? 'Aprenda cómo el IUL ofrece acreditación indexada con piso contractual del 0% y préstamos sobre póliza según el Código IRS 7702 en Florida.' 
-        : 'Learn how Indexed Universal Life (IUL) offers index-linked crediting with a 0% contractual floor & policy loan rules under IRS Section 7702.';
+        ? 'Guía IUL en Florida 2026–2027: piso contractual del 0%, costos internos (COI) y préstamos IRS 7702 explicados con claridad por Andrés Bozo.' 
+        : 'How Florida Indexed Universal Life (IUL) works: 0% contractual index floor, COI fees & IRS Section 7702 policy loans explained. Free IUL review.';
 
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -76,7 +76,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
         "category": "LifeInsurance",
         "description": description,
         "provider": {
-            "@type": "InsuranceAgency",
+            "@type": "Organization",
             "@id": "https://www.ahbinsurancesolutions.com/#organization"
         },
         "broker": {
@@ -168,7 +168,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                 ogImage="https://www.ahbinsurancesolutions.com/og/iul-og.jpg"
                 ogImageAlt={isEs ? "Seguro de Vida Universal Indexada (IUL) y Jubilación en Florida" : "Florida Indexed Universal Life (IUL) Insurance & Retirement Planning"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
+                dateModified="2026-11-21"
                 schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
 
@@ -183,7 +183,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                         <span className="text-primary font-bold">{isEs ? 'Vida Universal Indexada (IUL)' : 'Indexed Universal Life (IUL)'}</span>
                     </div>
                     <span className="text-[11px] text-gray-600 font-semibold">
-                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 18 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 18, 2026'}
+                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
             </div>

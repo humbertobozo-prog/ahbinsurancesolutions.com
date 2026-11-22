@@ -172,7 +172,7 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                                     </svg>
                                     <address className="not-italic leading-relaxed text-xs sm:text-sm">
                                         <span className="block text-[11px] font-bold text-accent uppercase tracking-wider mb-0.5">
-                                            {isEs ? 'Oficina Privada Operativa / Dirección Postal:' : 'Private Operative Office / Mailing Address:'}
+                                            {isEs ? 'Dirección Postal / Administrativa:' : 'Mailing & Administrative Address:'}
                                         </span>
                                         5500 SW Archer Road, Ste H103<br />
                                         Gainesville, FL 32607, USA

@@ -28,6 +28,9 @@ const VALID_BLOG_SLUGS = new Set([
 
 const VALID_CITY_SLUGS = new Set([
     'gainesville',
+    'ocala',
+    'leesburg-clermont',
+    'palatka',
     'miami',
     'orlando',
     'tampa',
@@ -52,6 +55,7 @@ const GainesvilleLocationPage = React.lazy(() => import('./components/Gainesvill
 const LegalPage = React.lazy(() => import('./components/LegalPage'));
 const CityGuides = React.lazy(() => import('./components/CityGuides'));
 const EditorialPolicyPage = React.lazy(() => import('./components/EditorialPolicyPage'));
+const AdminLeadsPage = React.lazy(() => import('./components/AdminLeadsPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
 
 import { Services } from './components/Services';
@@ -288,6 +292,14 @@ const App: React.FC = () => {
         mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><ContactPage language={language} /></Suspense>;
     } else if (cleanPath === '/editorial-policy' || cleanPath === '/es/politica-editorial') {
         mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><EditorialPolicyPage language={language} setLanguage={setLanguage} /></Suspense>;
+    } else if (cleanPath === '/admin/leads' || cleanPath === '/es/admin/leads') {
+        mainContentComponent = (
+            <ErrorBoundary componentName="AdminLeadsPage">
+                <Suspense fallback={<Spinner height="py-48" />}>
+                    <AdminLeadsPage language={language} />
+                </Suspense>
+            </ErrorBoundary>
+        );
     } else if (cleanPath === '/' || cleanPath === '/es' || cleanPath === '') {
         // Main Home View
         const homeBreadcrumbSchema = {
@@ -313,7 +325,7 @@ const App: React.FC = () => {
                     ogImage={`${baseUrl}/og-image.png`}
                     ogImageAlt={isEs ? "AHB Insurance Solutions - Especialistas en Medicare, Gastos Finales e IUL en Florida" : "AHB Insurance Solutions - Florida Medicare, Final Expense and IUL Specialists"}
                     datePublished="2024-01-15"
-                    dateModified="2026-11-20"
+                    dateModified="2026-11-21"
                     schema={homeBreadcrumbSchema}
                 />
                 <Hero content={content.hero} language={language} />

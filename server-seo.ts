@@ -79,7 +79,9 @@ export const KNOWN_STATIC_ROUTES = new Set([
   "/gainesville-fl-insurance",
   "/es/seguros-gainesville-fl",
   "/editorial-policy",
-  "/es/politica-editorial"
+  "/es/politica-editorial",
+  "/admin/leads",
+  "/es/admin/leads"
 ]);
 
 export function isKnownRoute(requestPath: string): boolean {
@@ -120,6 +122,51 @@ function escapeHtml(text: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function renderInlineMarkdownToHtml(text: string): string {
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return tokens
+    .map((token) => {
+      if (token.startsWith("**") && token.endsWith("**")) {
+        return `<strong>${escapeHtml(token.slice(2, -2))}</strong>`;
+      }
+      const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const label = escapeHtml(linkMatch[1]);
+        const url = escapeHtml(linkMatch[2]);
+        const isExternal = url.startsWith("http");
+        return isExternal
+          ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+          : `<a href="${url}">${label}</a>`;
+      }
+      return escapeHtml(token);
+    })
+    .join("");
+}
+
+function renderBlogMarkdownToHtml(markdown: string): string {
+  return markdown
+    .trim()
+    .split("\n\n")
+    .map((rawBlock) => {
+      const block = rawBlock.trim();
+      if (!block) return "";
+      if (block.startsWith("#### ")) return `<h4>${renderInlineMarkdownToHtml(block.slice(5))}</h4>`;
+      if (block.startsWith("### ")) return `<h3>${renderInlineMarkdownToHtml(block.slice(4))}</h3>`;
+      if (block.startsWith("## ")) return `<h2>${renderInlineMarkdownToHtml(block.slice(3))}</h2>`;
+      if (block.startsWith("> ")) return `<blockquote>${renderInlineMarkdownToHtml(block.slice(2))}</blockquote>`;
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.every((l) => /^\d+\.\s+/.test(l))) {
+        return `<ol>${lines.map((l) => `<li>${renderInlineMarkdownToHtml(l.replace(/^\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+      }
+      if (lines.every((l) => /^[-*]\s+/.test(l))) {
+        return `<ul>${lines.map((l) => `<li>${renderInlineMarkdownToHtml(l.replace(/^[-*]\s+/, ""))}</li>`).join("")}</ul>`;
+      }
+      return `<p>${renderInlineMarkdownToHtml(block)}</p>`;
+    })
+    .filter(Boolean)
+    .join("\n");
 }
 
 export function getSeoMetadata(requestPath: string): SeoMetaData {
@@ -194,13 +241,14 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   const canonicalUrl = isEs ? esUrl : enUrl;
 
   let ogType = "website";
+  let robots: string | undefined;
   let bodyOutline = "";
   let ogImage = "https://www.ahbinsurancesolutions.com/og-image.png";
   let ogImageAlt = isEs 
     ? "AHB Insurance Solutions - Especialistas en Medicare, Gastos Finales e IUL en Florida" 
     : "AHB Insurance Solutions - Florida Medicare, Final Expense and IUL Specialists";
   let datePublished = "2024-01-15";
-  let dateModified = "2026-11-20";
+  let dateModified = "2026-11-21";
 
   // 1. Home English / Spanish
   if (cleanPath === "" || cleanPath === "/" || cleanPath === "/es") {
@@ -210,8 +258,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       bodyOutline = `
         <header>
           <h1>Medicare, Gastos Finales y Seguro de Vida Universal Indexada (IUL) en Florida</h1>
-          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 20 Nov 2026</strong></p>
-          <p>Bienvenido a AHB Insurance Solutions, correduría independiente de seguros en Florida con base operativa y dirección postal/administrativa en Gainesville, FL (<strong>5500 SW Archer Road, Ste H103, Gainesville, FL 32607</strong>, sin atención al público sin cita). Protegemos el patrimonio familiar, la salud y la tranquilidad de los adultos mayores y familias en todo el estado de Florida mediante citas presenciales programadas en el centro-norte de Florida y asesoría remota por teléfono o videollamada. Comparamos las opciones disponibles según sus necesidades, elegibilidad, presupuesto y objetivos de cobertura entre aseguradoras de sólida trayectoria y debidamente licenciadas por el estado de Florida (Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters y Corebridge), con asesoría bilingüe y sin cargos por servicio de corretaje.</p>
+          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 21 Nov 2026</strong></p>
+          <p>Bienvenido a AHB Insurance Solutions, correduría independiente de seguros en Florida con dirección postal y administrativa en Gainesville, FL (<strong>5500 SW Archer Road, Ste H103, Gainesville, FL 32607</strong>, sin atención al público sin cita). Protegemos el patrimonio familiar, la salud y la tranquilidad de los adultos mayores y familias en todo el estado de Florida mediante citas presenciales programadas en el centro-norte de Florida y asesoría remota por teléfono o videollamada. Comparamos las opciones disponibles según sus necesidades, elegibilidad, presupuesto y objetivos de cobertura entre aseguradoras de sólida trayectoria y debidamente licenciadas por el estado de Florida (Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters y Corebridge), con asesoría bilingüe y sin cargos por servicio de corretaje.</p>
         </header>
         <section>
           <h2>Nuestras Soluciones de Seguros Especializadas en Florida</h2>
@@ -250,7 +298,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <p>El componente de acreditación indexada de una póliza IUL puede incluir una cláusula de piso contractual del 0%. En los períodos en que el índice bursátil de referencia registra pérdidas, a la estrategia de índice seleccionada no se le acredita un rendimiento negativo; sin embargo, el valor en efectivo no está invertido directamente en la bolsa y continúa sujeto a los costos internos del seguro (COI), cargos administrativos de la póliza y a la solvencia financiera de la aseguradora emisora.</p>
         </section>
         <section>
-          <h2>Base en Gainesville, Servicios en Español y Enlaces Principales</h2>
+          <h2>Dirección Administrativa en Gainesville, Servicios en Español y Enlaces Principales</h2>
           <p><strong>Dirección Postal / Administrativa (sin atención al público):</strong> 5500 SW Archer Road, Ste H103, Gainesville, FL 32607 · <strong>Teléfono Directo:</strong> <a href="tel:+13522258389">+1 (352) 225-8389</a> · <strong>Correo:</strong> andreshbozo@ahbinsurancesolutions.com</p>
           <nav aria-label="Enlaces en Español">
             <ul>
@@ -274,7 +322,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       bodyOutline = `
         <header>
           <h1>Medicare, Final Expense & Indexed Universal Life (IUL) Insurance in Florida</h1>
-          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Updated: Nov 20, 2026</strong></p>
+          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Updated: Nov 21, 2026</strong></p>
           <p>Welcome to AHB Insurance Solutions, an independent, client-first Florida insurance brokerage based in Gainesville, FL (mailing and administrative address: <strong>5500 SW Archer Road, Ste H103, Gainesville, FL 32607</strong>; no walk-in public office). We serve seniors, families, and individuals throughout all 67 Florida counties via scheduled local visits in North Central Florida and statewide phone or video consultations. Guided by licensed broker Andres Bozo (NPN: 21228432), we work with well-established, state-licensed national insurance carriers (including Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters, and Corebridge) with zero broker fees.</p>
         </header>
         <section>
@@ -346,24 +394,24 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
     cleanPath === "/es/suplemento-medicare-florida"
   ) {
     title = isEs 
-      ? "Medicare Suplementario (Medigap) Florida | AHB Insurance" 
-      : "Medicare Supplement (Medigap) Florida | AHB Insurance";
+      ? "Medicare Florida Plan G y N (2026–2027) | AHB Insurance" 
+      : "Florida Medicare Plan G & N (2026–2027) | AHB Insurance";
     description = isEs 
-      ? "Guía de Medicare Florida 2026–2027. Compare Medigap Plan G y N, Advantage y Parte D con el broker Andrés Bozo (NPN 21228432). Asesoría sin costo." 
-      : "2026–2027 Florida Medicare guide. Compare Medigap Plan G & N, Advantage & Part D ($2,100 cap 2026; $2,400 in 2027). Free help: Andres Bozo NPN 21228432.";
+      ? "Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432)." 
+      : "2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.";
     ogImage = "https://www.ahbinsurancesolutions.com/og/medicare-og.jpg";
     ogImageAlt = isEs 
       ? "Planes de Medicare Suplementario Medigap Plan G y Plan N en Florida - Andrés Bozo" 
       : "Florida Medicare Supplement Plans Medigap Plan G and Plan N - Andres Bozo";
     datePublished = "2024-01-15";
-    dateModified = "2026-11-20";
+    dateModified = "2026-11-21";
     
     if (isEs) {
       bodyOutline = `
         <nav aria-label="Navegación"><p><a href="/es">Inicio Seguros Florida</a> &gt; <span>Medicare Suplementario Medigap</span></p></nav>
         <header>
           <h1>Planes de Medicare Suplementario (Medigap) en Florida 2026–2027</h1>
-          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado originalmente: 15 Ene 2024 · Revisado y actualizado: 20 Nov 2026 (con cifras oficiales CMS 2026–2027)</strong></p>
+          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado originalmente: 15 Ene 2024 · Revisado y actualizado: 21 Nov 2026 (con cifras oficiales CMS 2026–2027)</strong></p>
           <p>Si está explorando opciones de Medicare en Florida, probablemente sepa que Medicare Original (Partes A y B) deja vacíos de cobertura significativos, incluyendo un coseguro del 20% sin límite. Como corredor independiente licenciado en Florida (Andrés Bozo, NPN: 21228432; dirección postal/administrativa: 5500 SW Archer Road, Ste H103, Gainesville, FL 32607, sin atención presencial al público), le ayudo a comparar planes Medigap Plan G, Plan N y Plan F entre aseguradoras autorizadas (entre ellas Mutual of Omaha, Aetna, Cigna, Humana y UnitedHealthcare, según disponibilidad por condado). Nuestras consultas y comparativas no tienen ningún costo ni recargo para usted: la aseguradora emisora paga la compensación del corredor al emitirse la póliza y las primas reguladas de Medicare son exactamente las mismas ya sea contratando directo o mediante broker.</p>
         </header>
 
@@ -515,7 +563,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         <nav aria-label="Breadcrumb"><p><a href="/">Florida Insurance Portal</a> &gt; <span>Medicare Supplement (Medigap) Plans</span></p></nav>
         <header>
           <h1>Medicare Supplement (Medigap) Plans in Florida 2026–2027</h1>
-          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Originally published: Jan 15, 2024 · Revised &amp; updated: Nov 20, 2026 (with 2026–2027 CMS Medicare figures)</strong></p>
+          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Originally published: Jan 15, 2024 · Revised &amp; updated: Nov 21, 2026 (with 2026–2027 CMS Medicare figures)</strong></p>
           <p>If you are navigating Medicare in Florida, you likely know that Original Medicare (Part A &amp; Part B) leaves significant gaps in coverage, including an uncapped 20% coinsurance liability for medical services. As an independent, Florida-licensed insurance broker (Andres Bozo, NPN: 21228432; mailing/administrative address: 5500 SW Archer Road, Ste H103, Gainesville, FL 32607, no walk-in public office), he helps Florida seniors compare Medigap Plan G, Plan N, and Plan F across licensed carriers (including Mutual of Omaha, Aetna, Cigna, Humana, and UnitedHealthcare, subject to county availability). Broker guidance and rate comparisons carry zero fees or markups to you—licensed brokers are compensated directly by the issuing carrier upon enrollment, and regulated Medicare premiums remain identical whether you enroll directly or through a broker.</p>
         </header>
 
@@ -668,24 +716,24 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   // 3. Final Expense Service Page
   else if (cleanPath === "/final-expense" || cleanPath === "/es/gastos-finales") {
     title = isEs 
-      ? "Seguro de Entierro y Gastos Finales FL | AHB Insurance" 
-      : "Florida Burial & Final Expense Insurance | AHB Insurance";
+      ? "Seguro Entierro y Gastos Finales ($5K–$35K) FL | AHB" 
+      : "Florida Burial & Final Expense ($5K–$35K) | AHB Insurance";
     description = isEs 
-      ? "Compare pólizas de entierro y gastos finales en Florida ($5K–$35K) con el broker Andrés Bozo (NPN 21228432). Cotice sin costo hoy." 
-      : "Compare Florida burial & final expense whole life plans ($5K–$35K) with licensed broker Andres Bozo (NPN 21228432). Free quote today.";
+      ? "Compare pólizas de entierro y gastos finales en Florida ($5K–$35K) con primas niveladas y emisión simplificada. Asesoría gratis: NPN 21228432." 
+      : "Compare Florida burial & final expense whole life ($5K–$35K) with level rates & simplified issue options. Free broker comparison: NPN 21228432.";
     ogImage = "https://www.ahbinsurancesolutions.com/og/final-expense-og.jpg";
     ogImageAlt = isEs 
       ? "Seguro de Entierro y Gastos Finales en Florida - Cobertura Permanente de Vida Entera" 
       : "Florida Burial Insurance & Final Expense Life Insurance - Permanent Whole Life Coverage";
     datePublished = "2024-01-15";
-    dateModified = "2026-11-18";
+    dateModified = "2026-11-21";
 
     if (isEs) {
       bodyOutline = `
         <nav aria-label="Navegación"><p><a href="/es">Inicio Seguros Florida</a> &gt; <span>Seguro de Entierro y Gastos Finales</span></p></nav>
         <header>
           <h1>Seguro de Entierro y Gastos Finales en Florida 2026–2027</h1>
-          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 18 Nov 2026</strong></p>
+          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 21 Nov 2026</strong></p>
           <p>Evite que sus hijos o cónyuge enfrenten deudas repentinas por costos funerarios. Pólizas de vida entera permanentes de $5,000 a $35,000 con primas niveladas sujetas a los términos del contrato. Como corredor de seguros independiente en Florida (Andrés Bozo, NPN: 21228432; dirección postal/administrativa: 5500 SW Archer Road, Ste H103, Gainesville, FL 32607, sin atención al público), compara las tarifas más competitivas entre múltiples aseguradoras especializadas para proteger a su familia con opciones de emisión simplificada sin examen médico tradicional.</p>
         </header>
 
@@ -807,7 +855,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         <nav aria-label="Breadcrumb"><p><a href="/">Florida Insurance Portal</a> &gt; <span>Final Expense & Burial Insurance</span></p></nav>
         <header>
           <h1>Burial Insurance & Final Expense in Florida 2026–2027</h1>
-          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 18, 2026</strong></p>
+          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 21, 2026</strong></p>
           <p>Protect your children and spouse from taking on sudden funeral debt. Permanent whole life coverage with level premiums, subject to policy terms and continued payment of premiums. Many simplified-issue policies do not require a traditional medical exam, although underwriting requirements vary by carrier and applicant. Independent broker Andres Bozo (NPN: 21228432; mailing/admin address: 5500 SW Archer Road, Ste H103, Gainesville, FL 32607, no walk-in office) compares rates across top carriers to secure the best policy for your family.</p>
         </header>
 
@@ -938,24 +986,24 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
     cleanPath === "/iul-jubilacion"
   ) {
     title = isEs 
-      ? "Guía IUL y Jubilación en Florida 2026 | AHB Insurance" 
-      : "Florida IUL Insurance Guide 2026–2027 | AHB Insurance";
+      ? "Seguro IUL Florida 2026–2027: Piso 0% e IRS 7702 | AHB" 
+      : "Florida IUL 2026–2027: 0% Floor & IRS 7702 | AHB Insurance";
     description = isEs 
-      ? "Aprenda cómo el IUL ofrece acreditación indexada con piso contractual del 0% y préstamos sobre póliza según el Código IRS 7702 en Florida." 
-      : "Learn how Indexed Universal Life (IUL) offers index-linked crediting with a 0% contractual floor & policy loan rules under IRS Section 7702.";
+      ? "Guía IUL en Florida 2026–2027: piso contractual del 0%, costos internos (COI) y préstamos IRS 7702 explicados con claridad por Andrés Bozo." 
+      : "How Florida Indexed Universal Life (IUL) works: 0% contractual index floor, COI fees & IRS Section 7702 policy loans explained. Free IUL review.";
     ogImage = "https://www.ahbinsurancesolutions.com/og/iul-og.jpg";
     ogImageAlt = isEs 
       ? "Seguro de Vida Universal Indexada (IUL) y Jubilación Libre de Impuestos en Florida" 
       : "Florida Indexed Universal Life (IUL) Insurance & Tax-Free Retirement Planning";
     datePublished = "2024-01-15";
-    dateModified = "2026-11-18";
+    dateModified = "2026-11-21";
 
     if (isEs) {
       bodyOutline = `
         <nav aria-label="Navegación"><p><a href="/es">Inicio Seguros Florida</a> &gt; <span>Vida Universal Indexada (IUL)</span></p></nav>
         <header>
-          <h1>Seguro de Vida Universal Indexada (IUL) y Estrategias de Retiro en Florida 2026</h1>
-          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 18 Nov 2026</strong></p>
+          <h1>Seguro de Vida Universal Indexada (IUL) y Estrategias de Retiro en Florida 2026–2027</h1>
+          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 21 Nov 2026</strong></p>
           <p>Descubra cómo el seguro de Vida Universal Indexada (IUL) combina protección permanente para su familia con acumulación de valor en efectivo indexado a índices bursátiles como el S&P 500, un piso contractual del 0% en la acreditación indexada (sujeto a costos internos y cargos de la póliza) y estrategias de préstamos sobre póliza con ventajas fiscales potenciales bajo el Código IRS 7702. Asesoría transparente en 5500 SW Archer Road, Ste H103, Gainesville, FL 32607 con Andrés Bozo (NPN: 21228432).</p>
         </header>
 
@@ -1076,16 +1124,16 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       bodyOutline = `
         <nav aria-label="Breadcrumb"><p><a href="/">Florida Insurance Portal</a> &gt; <span>Indexed Universal Life (IUL)</span></p></nav>
         <header>
-          <h1>Indexed Universal Life (IUL) Insurance Master Guide Florida 2026</h1>
-          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 18, 2026</strong></p>
-          <p>Discover how Indexed Universal Life (IUL) insurance combines permanent death benefit protection for your family with index-linked cash value growth (such as the S&P 500), a contractual 0% floor on the index-crediting component (policy charges still apply), and policy loan strategies under IRS Code Section 7702. Independent Florida broker Andres Bozo (NPN: 21228432, 5500 SW Archer Road, Ste H103, Gainesville, FL 32607) provides transparent policy illustrations.</p>
+          <h1>Indexed Universal Life (IUL) Insurance Master Guide Florida 2026–2027</h1>
+          <p><strong>By Andres H. Bozo, Licensed Florida Insurance Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 21, 2026</strong></p>
+          <p>Discover how Indexed Universal Life (IUL) insurance combines permanent death benefit protection for your family with index-linked cash value growth (such as the S&amp;P 500), a contractual 0% floor on the index-crediting component (policy charges still apply), and policy loan strategies under IRS Code Section 7702. Independent Florida broker Andres Bozo (NPN: 21228432, 5500 SW Archer Road, Ste H103, Gainesville, FL 32607) provides transparent policy illustrations.</p>
         </header>
 
         <section>
           <h2>How the Index-Crediting Mechanism Works in an IUL Policy</h2>
-          <p>In an Indexed Universal Life insurance policy, your cash value is never directly invested in equity markets or volatile mutual funds. Instead, interest crediting is linked to an underlying financial benchmark (such as the S&P 500) based on clear contractual mechanisms:</p>
+          <p>In an Indexed Universal Life insurance policy, your cash value is never directly invested in equity markets or volatile mutual funds. Instead, interest crediting is linked to an underlying financial benchmark (such as the S&amp;P 500) based on clear contractual mechanisms:</p>
           <ol>
-            <li><strong>Contractual 0% Crediting Floor:</strong> The index-crediting component has a contractual 0% floor, meaning the chosen index strategy is not credited with a negative index return during market downturns. However, internal policy charges, administrative fees, and monthly Cost of Insurance (COI) deductions still apply and affect overall cash value.</li>
+            <li><strong>Contractual 0% Crediting Floor:</strong> The index-crediting component may feature a contractual 0% floor, meaning the chosen index strategy is not credited with a negative index return during market downturns. However, internal policy charges, administrative fees, and monthly Cost of Insurance (COI) deductions still apply and affect overall cash value.</li>
             <li><strong>Market Upside Participation:</strong> When financial indexes perform well, your account receives interest up to an annual Cap Rate (typically 8% to 12%) or according to contractual Participation Rates.</li>
             <li><strong>Tax-Deferred Compound Growth:</strong> Under IRS Code Section 7702, credited cash value accumulates on a tax-deferred basis, enabling your funds to compound year over year without annual 1099 capital gains erosion.</li>
           </ol>
@@ -1230,7 +1278,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             </header>
             <section>
               <div class="article-body">
-                ${articleContent.split("\n\n").map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("\n")}
+                ${renderBlogMarkdownToHtml(articleContent)}
               </div>
             </section>
           </article>
@@ -1238,17 +1286,17 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       }
     } else {
       title = isEs 
-        ? "Blog de Medicare y Seguros en Florida | AHB Insurance" 
-        : "Florida Medicare & Insurance Blog | AHB Insurance";
+        ? "Guías Medicare y Seguros Florida 2026–2027 | AHB Insurance" 
+        : "2026–2027 Florida Medicare & Life Guides | AHB Insurance";
       description = isEs 
-        ? "Guías educativas sobre Medicare AEP en Florida, Medigap, gastos finales e IUL por el broker licenciado Andrés H. Bozo (NPN 21228432)." 
-        : "Educational guides on Florida Medicare AEP, Medigap, burial costs, and IUL planning by licensed broker Andres H. Bozo (NPN 21228432).";
+        ? "Guías 2026–2027 sobre Medicare AEP, Medigap vs Advantage, gastos finales e IUL en Florida revisadas por el broker Andrés H. Bozo (NPN 21228432)." 
+        : "2026–2027 Florida Medicare AEP checklists, Medigap vs Advantage, burial insurance costs & IUL guides reviewed by licensed broker Andres Bozo (NPN 21228432).";
       ogImage = "https://www.ahbinsurancesolutions.com/og-image.png";
       ogImageAlt = isEs 
         ? "Blog y Artículos sobre Seguros en Florida - AHB Insurance" 
         : "Florida Insurance Blog & Articles - AHB Insurance";
       datePublished = "2024-01-15";
-      dateModified = "2026-11-18";
+      dateModified = "2026-11-21";
 
       const postsList = BLOG_POSTS.map(post => {
         const pTitle = isEs ? post.title.es : post.title.en;
@@ -1266,9 +1314,19 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
 
       bodyOutline = isEs ? `
         <header>
-          <h1>${escapeHtml(title)}</h1>
-          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 18 Nov 2026</strong></p>
+          <h1>Guías de Medicare y Seguros en Florida 2026–2027</h1>
+          <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 21 Nov 2026</strong></p>
           <p>${escapeHtml(description)}</p>
+          <nav aria-label="Guías Principales en Florida">
+            <ul>
+              <li><a href="/es/seguro-medicare-florida">Medicare y Medigap Plan G/N FL</a></li>
+              <li><a href="/es/gastos-finales">Seguro de Gastos Finales ($5K–$35K)</a></li>
+              <li><a href="/es/iul-jubilacion">Vida Universal Indexada (IUL)</a></li>
+              <li><a href="/es/anualidades-florida">Anualidades Fijas MYGA y FIA</a></li>
+              <li><a href="/es/dental-vision-florida">Dental, Visión y Audición Senior</a></li>
+              <li><a href="/es/guias-ciudades">Guías Locales por Condado en Florida</a></li>
+            </ul>
+          </nav>
         </header>
         <section>
           <h2>Temas Principales y Guías Verificadas para Residentes de Florida</h2>
@@ -1291,9 +1349,19 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         </section>
       ` : `
         <header>
-          <h1>${escapeHtml(title)}</h1>
-          <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 18, 2026</strong></p>
+          <h1>Florida Medicare &amp; Insurance Knowledge Hub</h1>
+          <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 21, 2026</strong></p>
           <p>${escapeHtml(description)}</p>
+          <nav aria-label="Core Florida Coverage Guides">
+            <ul>
+              <li><a href="/medicare-florida">Florida Medicare Plan G &amp; N</a></li>
+              <li><a href="/final-expense">Burial &amp; Final Expense ($5K–$35K)</a></li>
+              <li><a href="/iul-retirement">Florida IUL Strategies</a></li>
+              <li><a href="/annuities-florida">Florida Fixed Annuities (MYGA/FIA)</a></li>
+              <li><a href="/dental-vision-florida">Senior Dental, Vision &amp; Hearing</a></li>
+              <li><a href="/city-guides">Florida City &amp; County Guides</a></li>
+            </ul>
+          </nav>
         </header>
         <section>
           <h2>Verified Topic Clusters for Florida Seniors & Families</h2>
@@ -1321,17 +1389,17 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   // 6. FAQ Page
   else if (cleanPath === "/faq" || cleanPath === "/es/preguntas-frecuentes") {
     title = isEs 
-      ? "Preguntas Frecuentes de Seguros FL | AHB Solutions" 
-      : "Medicare, Burial & IUL Insurance FAQ | AHB Solutions";
+      ? "Preguntas Frecuentes Seguros Florida 2026–2027 | AHB" 
+      : "Florida Medicare, Burial & IUL FAQ 2026–2027 | AHB";
     description = isEs 
-      ? "Respuestas a más de 30 preguntas sobre Medigap Plan G y N, Gastos Finales, Vida, IUL y Anualidades en Florida con el broker Andrés Bozo (NPN 21228432)." 
-      : "Answers to 30+ questions on Florida Medigap Plan G & N, Final Expense, Life Insurance, IUL & Annuities with broker Andres H. Bozo (NPN 21228432).";
+      ? "Respuestas 2026–2027 sobre Medigap Plan G/N, Parte D (tope $2,400), Gastos Finales ($5K–$35K), IUL y Anualidades en Florida con Andrés Bozo." 
+      : "Answers to 30+ 2026–2027 Florida Medicare Plan G/N, Part D ($2,400 cap), Burial ($5K–$35K), IUL & Annuity FAQs with Andres Bozo (NPN 21228432).";
     ogImage = "https://www.ahbinsurancesolutions.com/og-image.png";
     ogImageAlt = isEs 
       ? "Preguntas Frecuentes sobre Medicare, Gastos Finales e IUL en Florida" 
       : "Frequently Asked Questions about Florida Medicare, Final Expense, and IUL";
     datePublished = "2024-01-15";
-    dateModified = "2026-11-18";
+    dateModified = "2026-11-21";
 
     const activeFaqs = isEs ? faqsEs : faqsEn;
     const categoryTitles: Record<string, { en: string; es: string }> = {
@@ -1363,15 +1431,40 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       `;
     }).join('\n');
 
+    const guideLinksHtml = isEs ? `
+      <nav aria-label="Guías Completas en Florida">
+        <h2>Explore Nuestras Guías Especializadas en Florida</h2>
+        <ul>
+          <li><a href="/es/seguro-medicare-florida">Medicare y Medigap Plan G/N</a></li>
+          <li><a href="/es/gastos-finales">Seguro de Gastos Finales ($5K–$35K)</a></li>
+          <li><a href="/es/iul-jubilacion">Vida Universal Indexada (IUL)</a></li>
+          <li><a href="/es/anualidades-florida">Anualidades Fijas MYGA y FIA</a></li>
+          <li><a href="/es/dental-vision-florida">Dental, Visión y Audición Senior</a></li>
+          <li><a href="/es/guias-ciudades">Guías Locales por Condado</a></li>
+        </ul>
+      </nav>` : `
+      <nav aria-label="Complete Florida Coverage Guides">
+        <h2>Explore Complete Florida Coverage Guides</h2>
+        <ul>
+          <li><a href="/medicare-florida">Florida Medicare Plan G &amp; N</a></li>
+          <li><a href="/final-expense">Burial &amp; Final Expense ($5K–$35K)</a></li>
+          <li><a href="/iul-retirement">Indexed Universal Life (IUL)</a></li>
+          <li><a href="/annuities-florida">Florida Fixed Annuities (MYGA/FIA)</a></li>
+          <li><a href="/dental-vision-florida">Senior Dental, Vision &amp; Hearing</a></li>
+          <li><a href="/city-guides">Florida City &amp; County Guides</a></li>
+        </ul>
+      </nav>`;
+
     bodyOutline = `
       <header style="margin-bottom: 2rem;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a; margin-bottom: 0.75rem;">${escapeHtml(title)}</h1>
-        <p><strong>${isEs ? "Revisado por Andrés H. Bozo (NPN 21228432) · Actualizado: 18 Nov 2026" : "Reviewed by Andres H. Bozo (NPN 21228432) · Updated: Nov 18, 2026"}</strong></p>
+        <p><strong>${isEs ? "Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026 (2026–2027 AEP)" : "By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026 (2026–2027 AEP)"}</strong></p>
         <p style="font-size: 1.1rem; color: #475569; line-height: 1.6;">${escapeHtml(description)}</p>
       </header>
       <div>
         ${faqSectionsHtml}
       </div>
+      ${guideLinksHtml}
     `;
   }
 
@@ -1400,7 +1493,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         </header>
         <section>
           <h2>Broker Independiente Andrés H. Bozo — Fundador de AHB Insurance Solutions</h2>
-          <p>Andrés H. Bozo es corredor de seguros residente independiente certificado por el Departamento de Servicios Financieros del Estado de Florida (DFS) en las líneas de Vida, Salud y Anualidades Variables. Con base operativa en Gainesville, FL (dirección postal y administrativa: <strong>5500 SW Archer Road, Ste H103, Gainesville, FL 32607</strong>, sin recepción al público sin cita), brinda asesoría bilingüe directa en español e inglés a jubilados, familias y profesionales independientes en todos los condados de Florida.</p>
+          <p>Andrés H. Bozo es corredor de seguros residente independiente certificado por el Departamento de Servicios Financieros del Estado de Florida (DFS) en las líneas de Vida, Salud y Anualidades Variables. Con dirección postal y administrativa en Gainesville, FL (<strong>5500 SW Archer Road, Ste H103, Gainesville, FL 32607</strong>, sin recepción al público sin cita), brinda asesoría bilingüe directa en español e inglés a jubilados, familias y profesionales independientes en todos los condados de Florida.</p>
           <p>A diferencia de un agente cautivo que únicamente puede ofrecer los productos de una sola compañía, Andrés opera como corredor independiente comparando pólizas disponibles de múltiples aseguradoras licenciadas en Florida como Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters Financial y Corebridge Financial, sin cargo de asesoría (la aseguradora emisora paga la compensación del corredor tras la emisión).</p>
           <h3>Áreas de Especialización en Florida</h3>
           <ul>
@@ -1599,11 +1692,11 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <p><strong>Dirección Postal / Administrativa (sin atención presencial al público):</strong> 5500 SW Archer Road, Ste H103, Gainesville, FL 32607.</p>
           <p><strong>Teléfono Directo:</strong> <a href="tel:+13522258389">(352) 225-8389</a></p>
           <p><strong>Correo Electrónico:</strong> andreshbozo@ahbinsurancesolutions.com</p>
-          <p><strong>Atención Local y Remota:</strong> Citas presenciales programadas en Gainesville y el Condado de Alachua, o consultas por teléfono y videollamada.</p>
+          <p><strong>Atención Local y Remota:</strong> Citas presenciales programadas en Alachua, Marion (Ocala), Lake (Leesburg y Clermont) y Putnam (Palatka), o consultas por teléfono y videollamada en los 67 condados de Florida.</p>
         </section>
 
         <section>
-          <h2>Áreas de Servicio en el Condado de Alachua (Alachua County Service Areas)</h2>
+          <h2>Áreas de Servicio en el Condado de Alachua y Condados Vecinos</h2>
           <p>Atendemos presencialmente con cita previa en el domicilio del cliente o lugar de encuentro conveniente, así como mediante consultas telefónicas y remotas en las siguientes comunidades:</p>
           <ul>
             <li><strong>Gainesville:</strong> Haile Plantation, Tioga, Duckpond, Downtown, Suburban Heights, Millhopper (ZIPs 32601, 32605, 32607, 32608, 32653).</li>
@@ -1612,6 +1705,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             <li><strong>High Springs:</strong> ZIP 32643 (cobertura integral para el norte del condado).</li>
             <li><strong>Alachua:</strong> ZIP 32615.</li>
             <li><strong>Hawthorne (32640), Micanopy (32667) y Waldo (32694).</strong></li>
+            <li><strong>Condados Vecinos con Cita Presencial Programada:</strong> <a href="/es/ciudades/ocala">Ocala / Condado de Marion</a>, <a href="/es/ciudades/leesburg-clermont">Leesburg y Clermont / Condado de Lake</a> y <a href="/es/ciudades/palatka">Palatka / Condado de Putnam</a>.</li>
           </ul>
         </section>
 
@@ -1688,12 +1782,12 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <p><strong>Mailing &amp; Administrative Address (No walk-in office):</strong> 5500 SW Archer Road, Ste H103, Gainesville, FL 32607.</p>
           <p><strong>Direct Phone:</strong> <a href="tel:+13522258389">(352) 225-8389</a></p>
           <p><strong>Email:</strong> andreshbozo@ahbinsurancesolutions.com</p>
-          <p><strong>Service Options:</strong> Scheduled in-person visits across Gainesville and Alachua County, or phone and video consultations.</p>
+          <p><strong>Service Options:</strong> Scheduled in-person visits across Alachua, Marion (Ocala), Lake (Leesburg &amp; Clermont), and Putnam (Palatka) counties, plus phone and video consultations across all 67 Florida counties.</p>
         </section>
 
         <section>
-          <h2>Service Communities Across Alachua County</h2>
-          <p>We provide scheduled local appointments at your home or convenient community spot, as well as virtual consultations across all Alachua County communities:</p>
+          <h2>Service Communities Across Alachua &amp; Neighboring Counties</h2>
+          <p>We provide scheduled local appointments at your home or convenient community spot, as well as virtual consultations across Alachua County and neighboring North Central Florida counties:</p>
           <ul>
             <li><strong>Gainesville:</strong> Haile Plantation, Tioga, Duckpond, Downtown, Suburban Heights, Millhopper (ZIP codes 32601, 32605, 32607, 32608, 32653).</li>
             <li><strong>Archer:</strong> ZIP 32618 (Southwest Alachua County).</li>
@@ -1701,6 +1795,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             <li><strong>High Springs:</strong> ZIP 32643 (northern Alachua County).</li>
             <li><strong>Alachua:</strong> ZIP 32615.</li>
             <li><strong>Hawthorne (32640), Micanopy (32667), and Waldo (32694).</strong></li>
+            <li><strong>Neighboring In-Person Service Counties:</strong> <a href="/cities/ocala">Ocala / Marion County</a>, <a href="/cities/leesburg-clermont">Leesburg &amp; Clermont / Lake County</a>, and <a href="/cities/palatka">Palatka / Putnam County</a>.</li>
           </ul>
         </section>
 
@@ -1800,8 +1895,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       ? "Guías de Seguros por Ciudad FL | AHB Insurance" 
       : "Florida City Insurance Guides | AHB Insurance";
     description = isEs 
-      ? "Explore guías locales de Medicare, Medigap, Gastos Finales e IUL en Miami, Tampa, Orlando, Jacksonville y Gainesville con Andrés Bozo." 
-      : "Explore Florida county Medicare, Medigap, Final Expense & IUL insurance guides for Miami, Tampa, Orlando, Jacksonville & Gainesville with AHB.";
+      ? "Guías locales en Gainesville, Ocala, Leesburg/Clermont y Palatka (citas presenciales) y asesoría remota en Miami, Orlando, Tampa y Jacksonville." 
+      : "Local guides for Gainesville, Ocala, Leesburg/Clermont & Palatka (scheduled in-person) plus remote statewide support for Miami, Orlando & Tampa.";
     datePublished = "2024-01-15";
     dateModified = "2026-11-18";
 
@@ -1809,10 +1904,13 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       const cTitle = isEs ? c.taglineEs : c.taglineEn;
       const cDesc = isEs ? c.medicareOverviewEs : c.medicareOverviewEn;
       const cLink = isEs ? `/es/ciudades/${c.slug}` : `/cities/${c.slug}`;
+      const modeText = c.serviceMode === "local_and_remote"
+        ? (isEs ? "Citas presenciales programadas y atención remota" : "Scheduled in-person visits & remote phone/video")
+        : (isEs ? "Atención remota por teléfono y videollamada en toda Florida" : "Remote phone & video consultations statewide");
       return `
         <article style="margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 0.5rem;">
-          <h2><a href="${cLink}">${escapeHtml(c.cityName)}, FL Insurance Guide</a></h2>
-          <p><strong>${escapeHtml(cTitle)}</strong></p>
+          <h2><a href="${cLink}">${escapeHtml(c.cityName)}, FL Insurance Guide (${escapeHtml(c.county)})</a></h2>
+          <p><strong>${escapeHtml(cTitle)}</strong> · <span>${escapeHtml(modeText)}</span></p>
           <p>${escapeHtml(cDesc)}</p>
           <p><em>${isEs ? "Hospitales cubiertos:" : "Hospitals served:"} ${escapeHtml(c.hospitals.join(", "))}</em></p>
         </article>
@@ -1847,6 +1945,10 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       datePublished = "2024-01-15";
       dateModified = "2026-11-18";
 
+      const modeSummary = city.serviceMode === "local_and_remote"
+        ? (isEs ? "Citas presenciales programadas en el área y asesoría por teléfono o videollamada (sin oficina pública de entrada libre)." : "Scheduled in-person appointments locally alongside phone and video consultations (no walk-in storefront office).")
+        : (isEs ? "Atención remota por teléfono y videollamada en todo el condado y en los 67 condados de Florida." : "Remote phone and video consultations serving clients countywide and across all 67 Florida counties.");
+
       const activeFaqs = isEs ? city.faqsEs : city.faqsEn;
       const faqHtml = activeFaqs.map(f => `
         <div style="margin-bottom: 1rem;">
@@ -1860,6 +1962,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <h1>${isEs ? `Guía de Seguros de Medicare, Gastos Finales e IUL en ${city.cityName}, FL` : `${city.cityName}, FL Medicare, Final Expense & IUL Insurance Guide`}</h1>
           <p><strong>${isEs ? "Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 18 Nov 2026" : "By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 18, 2026"}</strong></p>
           <p><strong>${escapeHtml(isEs ? city.taglineEs : city.taglineEn)}</strong></p>
+          <p><strong>${isEs ? "Modalidad de Atención:" : "Consultation Mode:"}</strong> ${escapeHtml(modeSummary)}</p>
           <p>${escapeHtml(description)}</p>
         </header>
 
@@ -1950,6 +2053,19 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         <h3>Annual Regulatory Review Cadence & Consumer Standards</h3>
         <p>Prior to each Medicare Annual Enrollment Period (closing December 7, 2026), our team audits all Florida insurance guides, county city pages, blog comparisons, and rate tables to verify accurate CMS cost-sharing figures, Florida Department of Financial Services licensing disclosures, and clear underwriting expectations without exaggerated return claims. Every review is signed off by licensed Florida broker Andres H. Bozo (NPN 21228432).</p>
       </section>
+    `;
+  }
+
+  // 8.9 Admin Leads Console (Private, noindex)
+  else if (cleanPath === "/admin/leads" || cleanPath === "/es/admin/leads") {
+    title = isEs ? "Panel de Solicitudes | AHB Insurance" : "Leads Console | AHB Insurance";
+    description = isEs ? "Acceso administrativo privado para gestión de solicitudes." : "Private administrative portal for lead management.";
+    robots = "noindex, nofollow";
+    bodyOutline = `
+      <header>
+        <h1>${escapeHtml(title)}</h1>
+        <p>${escapeHtml(description)}</p>
+      </header>
     `;
   }
 
@@ -2257,24 +2373,24 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         `;
       } else if (cleanPath.includes("annuities") || cleanPath.includes("anualidades")) {
         title = isEs
-          ? "Anualidades Fijas en Florida: MYGA y FIA | AHB Insurance"
-          : "Florida Fixed Annuities: MYGA & FIA | AHB Insurance";
+          ? "Anualidades Fijas Florida: MYGA, FIA y Retiro | AHB"
+          : "Florida Fixed Annuities: MYGA & FIA Income | AHB Solutions";
         description = isEs
-          ? "Compare anualidades fijas, MYGA y FIA en Florida, reglas de liquidez e ingresos vitalicios con el broker licenciado Andrés H. Bozo (NPN 21228432)."
-          : "Compare Florida fixed annuities, MYGA & FIA options, liquidity rules, and retirement income riders with licensed broker Andres H. Bozo (NPN 21228432).";
+          ? "Compare anualidades fijas MYGA (3–10 años), FIA e ingresos vitalicios en Florida con protección contractual de capital. Cotice gratis hoy."
+          : "Compare 3–10 yr Florida MYGA fixed annuities, FIA 0% index protection & lifetime income riders. Free multi-carrier rate comparison: NPN 21228432.";
         ogImage = "https://www.ahbinsurancesolutions.com/og/annuities-og.jpg";
         ogImageAlt = isEs 
           ? "Anualidades Fijas e Indexadas en Florida (MYGA, FIA y Retiro Vitalicio)" 
           : "Florida Fixed & Indexed Annuities (MYGA, FIA and Guaranteed Lifetime Income)";
         datePublished = "2024-01-15";
-        dateModified = "2026-11-18";
+        dateModified = "2026-11-21";
 
         if (isEs) {
           bodyOutline = `
             <nav aria-label="Navegación"><p><a href="/es">Inicio Seguros Florida</a> &gt; <span>Anualidades y Retiro Seguro en Florida</span></p></nav>
             <header>
               <h1>Anualidades Fijas en Florida: MYGA, FIA y Opciones de Ingresos de Jubilación</h1>
-              <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 18 Nov 2026</strong></p>
+              <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Publicado: 15 Ene 2024 · Actualizado: 21 Nov 2026</strong></p>
               <p>${escapeHtml(description)}</p>
               <div class="broker-contact-badge">
                 <p><strong>Broker Licenciado:</strong> Andrés Bozo (NPN: 21228432)</p>
@@ -2411,7 +2527,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             <nav aria-label="Breadcrumb"><p><a href="/">Florida Insurance Portal</a> &gt; <span>Florida Fixed Annuities</span></p></nav>
             <header>
               <h1>Florida Fixed Annuities: MYGA, FIA & Retirement Income Options</h1>
-              <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 18, 2026</strong></p>
+              <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Published: Jan 15, 2024 · Updated: Nov 21, 2026</strong></p>
               <p>${escapeHtml(description)}</p>
               <div class="broker-contact-badge">
                 <p><strong>Licensed Broker:</strong> Andres Bozo (NPN: 21228432)</p>
@@ -2546,20 +2662,20 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         }
       } else if (cleanPath.includes("dental") || cleanPath.includes("vision")) {
         title = isEs
-          ? "Planes Dentales y Visión Florida | AHB Insurance"
-          : "Florida Senior Dental & Vision Plans | AHB Insurance";
+          ? "Seguro Dental, Visión y Audición Florida | AHB Insurance"
+          : "Florida Dental, Vision & Hearing (Seniors) | AHB Insurance";
         description = isEs
-          ? "Seguros dentales, visión y audición en Florida para mayores de 65. Compare planes para limpiezas, coronas y lentes con Andrés Bozo."
-          : "Dental, vision & hearing insurance for Florida seniors. Compare preventive care, crowns, dentures & eyewear plans with Andres Bozo (NPN 21228432).";
+          ? "Planes dentales, de visión y audición para adultos mayores en Florida: limpiezas, coronas, prótesis, lentes y audífonos. Compare gratis hoy."
+          : "Senior dental, vision & hearing insurance in Florida: cleanings, crowns, dentures, eyeglasses & hearing aids not covered by Medicare. Free comparison.";
         ogImage = "https://www.ahbinsurancesolutions.com/og/dental-vision-og.jpg";
         ogImageAlt = title;
         datePublished = "2024-01-15";
-        dateModified = "2026-11-18";
+        dateModified = "2026-11-21";
         bodyOutline = isEs ? `
           <nav aria-label="Navegación"><p><a href="/es">Inicio Seguros Florida</a> &gt; <span>Dental, Visión y Audición</span></p></nav>
           <header>
             <h1>Seguros Dentales, de Visión y Audición para Adultos Mayores en Florida</h1>
-            <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 18 Nov 2026</strong></p>
+            <p><strong>Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 21 Nov 2026</strong></p>
             <p>${escapeHtml(description)}</p>
           </header>
           <section>
@@ -2587,7 +2703,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <nav aria-label="Breadcrumb"><p><a href="/">Home</a> &gt; <span>Senior Dental, Vision & Hearing</span></p></nav>
           <header>
             <h1>Senior Dental, Vision & Hearing Insurance in Florida</h1>
-            <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 18, 2026</strong></p>
+            <p><strong>By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 21, 2026</strong></p>
             <p>${escapeHtml(description)}</p>
           </header>
           <section>
@@ -2637,6 +2753,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
     esUrl,
     ogType,
     bodyOutline,
+    robots,
     ogImage,
     ogImageAlt,
     datePublished,
@@ -2656,7 +2773,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
     "name": "AHB Insurance Solutions",
     "description": "Licensed Medicare and Life Insurance Brokerage",
     "publisher": {
-      "@type": "InsuranceAgency",
+      "@type": "Organization",
       "@id": "https://www.ahbinsurancesolutions.com/#organization"
     },
     "inLanguage": ["en-US", "es-US"]
@@ -2673,7 +2790,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "@id": "https://www.ahbinsurancesolutions.com/#website"
     },
     "about": {
-      "@type": "InsuranceAgency",
+      "@type": "Organization",
       "@id": "https://www.ahbinsurancesolutions.com/#organization"
     },
     "inLanguage": metadata.htmlLang
@@ -2693,7 +2810,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
   }
 
   const organizationSchema = {
-    "@type": "InsuranceAgency",
+    "@type": "Organization",
     "@id": "https://www.ahbinsurancesolutions.com/#organization",
     "name": "AHB Insurance Solutions",
     "legalName": "AHB Insurance Solutions LLC",
@@ -2708,9 +2825,6 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       : "Independent licensed insurance brokerage in Florida specializing in Medicare Supplement Plans (Medigap), Final Expense Life Insurance, Indexed Universal Life (IUL), and Annuities.",
     "telephone": "+1-352-225-8389",
     "email": "andreshbozo@ahbinsurancesolutions.com",
-    "priceRange": "$$",
-    "currenciesAccepted": "USD",
-    "publicAccess": false,
     "identifier": {
       "@type": "PropertyValue",
       "name": "National Producer Number (NPN)",
@@ -2829,7 +2943,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       ? "Broker independiente de seguros en Florida especializado en Medicare, Seguro de Gastos Finales, Vida Universal Indexada (IUL) y Anualidades. NPN: 21228432."
       : "Independent Florida insurance broker specializing in Medicare, Final Expense Burial Insurance, Indexed Universal Life (IUL), and Annuities. NPN: 21228432.",
     "worksFor": {
-      "@type": "InsuranceAgency",
+      "@type": "Organization",
       "@id": "https://www.ahbinsurancesolutions.com/#organization"
     },
     "telephone": "+1-352-225-8389",
@@ -2908,7 +3022,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "name": isEs ? "Planes Suplementarios y de Ventaja de Medicare en Florida" : "Florida Medicare Supplement & Advantage Plans",
       "serviceType": "Health Insurance Brokerage",
       "provider": {
-        "@type": "InsuranceAgency",
+        "@type": "Organization",
         "@id": "https://www.ahbinsurancesolutions.com/#organization"
       },
       "areaServed": { "@type": "State", "name": "Florida" },
@@ -2947,7 +3061,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "name": isEs ? "Seguro de Gastos Finales y Entierro en Florida" : "Florida Final Expense & Burial Life Insurance",
       "serviceType": "Whole Life Insurance",
       "provider": {
-        "@type": "InsuranceAgency",
+        "@type": "Organization",
         "@id": "https://www.ahbinsurancesolutions.com/#organization"
       },
       "areaServed": { "@type": "State", "name": "Florida" },
@@ -2967,7 +3081,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "name": isEs ? "Seguro de Vida Universal Indexada (IUL) para Jubilación" : "Indexed Universal Life (IUL) Insurance",
       "serviceType": "Permanent Life Insurance & Retirement Planning",
       "provider": {
-        "@type": "InsuranceAgency",
+        "@type": "Organization",
         "@id": "https://www.ahbinsurancesolutions.com/#organization"
       },
       "areaServed": { "@type": "State", "name": "Florida" },
@@ -2985,12 +3099,19 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "name": isEs ? "Gainesville, FL Insurance Broker" : "Gainesville, FL Insurance Broker",
       "serviceType": "Independent Insurance Brokerage",
       "provider": {
-        "@type": "InsuranceAgency",
+        "@type": "Organization",
         "@id": "https://www.ahbinsurancesolutions.com/#organization"
       },
       "areaServed": [
         { "@type": "City", "name": "Gainesville" },
         { "@type": "AdministrativeArea", "name": "Alachua County" },
+        { "@type": "AdministrativeArea", "name": "Marion County" },
+        { "@type": "City", "name": "Ocala" },
+        { "@type": "AdministrativeArea", "name": "Lake County" },
+        { "@type": "City", "name": "Leesburg" },
+        { "@type": "City", "name": "Clermont" },
+        { "@type": "AdministrativeArea", "name": "Putnam County" },
+        { "@type": "City", "name": "Palatka" },
         { "@type": "City", "name": "Archer" },
         { "@type": "City", "name": "Newberry" },
         { "@type": "City", "name": "High Springs" }
@@ -3008,7 +3129,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       "name": isEs ? "Anualidades Fijas e Indexadas en Florida (FIA & MYGA)" : "Florida Fixed & Indexed Annuities (FIA & MYGA)",
       "serviceType": "Retirement Annuity Planning & Wealth Preservation",
       "provider": {
-        "@type": "InsuranceAgency",
+        "@type": "Organization",
         "@id": "https://www.ahbinsurancesolutions.com/#organization"
       },
       "areaServed": { "@type": "State", "name": "Florida" },
@@ -3028,13 +3149,106 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
         }
       }))
     });
+  } else if (
+    cleanPath === "/final-expense-miami" ||
+    cleanPath === "/es/seguro-gastos-finales-miami" ||
+    cleanPath === "/es/seguro-gastos-finales-florida" ||
+    cleanPath === "/burial-insurance-tampa" ||
+    cleanPath === "/es/seguro-gastos-finales-tampa" ||
+    cleanPath === "/iul-retirement-tampa" ||
+    cleanPath === "/es/iul-jubilacion-tampa" ||
+    cleanPath === "/orlando-spanish-insurance" ||
+    cleanPath === "/es/seguros-orlando" ||
+    cleanPath === "/spanish-insurance-orlando" ||
+    cleanPath === "/dental-vision-florida" ||
+    cleanPath === "/es/dental-vision-florida"
+  ) {
+    const regionalArea = cleanPath.includes("miami")
+      ? [
+          { "@type": "City", "name": "Miami" },
+          { "@type": "AdministrativeArea", "name": "Miami-Dade County, Florida" },
+          { "@type": "State", "name": "Florida" }
+        ]
+      : cleanPath.includes("tampa")
+      ? [
+          { "@type": "City", "name": "Tampa" },
+          { "@type": "AdministrativeArea", "name": "Hillsborough County, Florida" },
+          { "@type": "AdministrativeArea", "name": "Pinellas County, Florida" },
+          { "@type": "State", "name": "Florida" }
+        ]
+      : cleanPath.includes("orlando")
+      ? [
+          { "@type": "City", "name": "Orlando" },
+          { "@type": "AdministrativeArea", "name": "Orange County, Florida" },
+          { "@type": "AdministrativeArea", "name": "Osceola County, Florida" },
+          { "@type": "AdministrativeArea", "name": "Seminole County, Florida" },
+          { "@type": "State", "name": "Florida" }
+        ]
+      : [{ "@type": "State", "name": "Florida" }];
+
+    graph.push({
+      "@type": "Service",
+      "name": metadata.title.split("|")[0].trim(),
+      "serviceType": "Independent Insurance Brokerage",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.ahbinsurancesolutions.com/#organization"
+      },
+      "broker": {
+        "@type": "Person",
+        "@id": "https://www.ahbinsurancesolutions.com/#person"
+      },
+      "areaServed": regionalArea,
+      "description": metadata.description
+    });
   }
 
-  // 4. FAQPage for City Guides
+  // Extract inline FAQ items from bodyOutline on statewide & metro pages that aren't already emitting FAQPage
+  const hasExplicitFaqNode = graph.some((node) => node["@type"] === "FAQPage");
+  if (!hasExplicitFaqNode && !cleanPath.startsWith("/cities/") && !cleanPath.startsWith("/es/ciudades/")) {
+    const faqMatches = [...metadata.bodyOutline.matchAll(/<dt>(?:<strong>)?([\s\S]*?)(?:<\/strong>)?<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)];
+    if (faqMatches.length > 0) {
+      const stripInlineTags = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        "mainEntity": faqMatches.map((m) => ({
+          "@type": "Question",
+          "name": stripInlineTags(m[1]),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": stripInlineTags(m[2])
+          }
+        }))
+      });
+    }
+  }
+
+  // 4. Service + FAQPage for City Guides
   if (cleanPath.startsWith("/cities/") || cleanPath.startsWith("/es/ciudades/")) {
     const citySlug = cleanPath.startsWith("/cities/") ? cleanPath.replace("/cities/", "") : cleanPath.replace("/es/ciudades/", "");
     const city = FLORIDA_CITIES.find(c => c.slug === citySlug);
     if (city) {
+      graph.push({
+        "@type": "Service",
+        "name": isEs
+          ? `Asesoría de Medicare y Vida en ${city.cityName}, FL`
+          : `Medicare & Life Insurance Services in ${city.cityName}, FL`,
+        "serviceType": "Independent Insurance Brokerage",
+        "description": isEs ? city.taglineEs : city.taglineEn,
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://www.ahbinsurancesolutions.com/#organization"
+        },
+        "broker": {
+          "@type": "Person",
+          "@id": "https://www.ahbinsurancesolutions.com/#person"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": `${city.cityName}, ${city.county}, Florida`
+        }
+      });
       const activeFaqs = isEs ? city.faqsEs : city.faqsEn;
       if (activeFaqs && activeFaqs.length > 0) {
         graph.push({
@@ -3051,6 +3265,33 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
         });
       }
     }
+  }
+
+  // 4b. ContactPage and AboutPage schema parity
+  if (cleanPath === "/contact" || cleanPath === "/es/contacto") {
+    graph.push({
+      "@type": "ContactPage",
+      "@id": `${canonical}#contactpage`,
+      "name": metadata.title,
+      "description": metadata.description,
+      "url": canonical,
+      "mainEntity": {
+        "@type": "Organization",
+        "@id": "https://www.ahbinsurancesolutions.com/#organization"
+      }
+    });
+  } else if (cleanPath === "/about-andres-bozo" || cleanPath === "/es/sobre-andres-bozo") {
+    graph.push({
+      "@type": "AboutPage",
+      "@id": `${canonical}#aboutpage`,
+      "name": metadata.title,
+      "description": metadata.description,
+      "url": canonical,
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://www.ahbinsurancesolutions.com/#person"
+      }
+    });
   }
 
   // 5. BlogPosting and optional FAQPage for blog articles
@@ -3074,7 +3315,7 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
           "url": "https://www.ahbinsurancesolutions.com/#person"
         },
         "publisher": {
-          "@type": "InsuranceAgency",
+          "@type": "Organization",
           "@id": "https://www.ahbinsurancesolutions.com/#organization"
         },
         "mainEntityOfPage": {

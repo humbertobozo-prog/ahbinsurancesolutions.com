@@ -159,6 +159,14 @@ function buildCityGuideMarkdown(city: CityData, isEs: boolean, metadata: SeoMeta
   const faqSection = faqs
     .map((f) => `### ${f.question}\n\n${f.answer}`)
     .join("\n\n");
+  const modeEs =
+    city.serviceMode === "local_and_remote"
+      ? "Citas presenciales programadas y consultas remotas por teléfono o videollamada (sin oficina pública de entrada libre)"
+      : "Atención remota por teléfono y videollamada en toda Florida";
+  const modeEn =
+    city.serviceMode === "local_and_remote"
+      ? "Scheduled in-person visits plus remote phone/video consultations (no walk-in storefront office)"
+      : "Remote phone and video consultations statewide across Florida";
 
   if (isEs) {
     return `# ${metadata.title}
@@ -170,6 +178,7 @@ function buildCityGuideMarkdown(city: CityData, isEs: boolean, metadata: SeoMeta
 ## Información General y Cobertura Local
 - **Ciudad:** ${city.cityName}, FL
 - **Condado:** ${city.county} (${city.regionName})
+- **Modalidad de Atención:** ${modeEs}
 - **Población Senior (65+):** ${city.populationSeniors}
 - **Vecindarios Atendidos:** ${city.neighborhoods.join(", ")}
 - **Redes Hospitalarias Clave:** ${city.hospitals.join(", ")}
@@ -199,6 +208,7 @@ ${getAgencyFooter(true)}`;
 ## Overview & Local Demographics
 - **City:** ${city.cityName}, FL
 - **County:** ${city.county} (${city.regionName})
+- **Consultation Mode:** ${modeEn}
 - **Senior Population (65+):** ${city.populationSeniors}
 - **Neighborhoods & Communities Served:** ${city.neighborhoods.join(", ")}
 - **Key Hospital Networks:** ${city.hospitals.join(", ")}

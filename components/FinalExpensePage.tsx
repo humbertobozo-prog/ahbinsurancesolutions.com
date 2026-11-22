@@ -14,12 +14,12 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const title = isEs 
-        ? 'Seguro de Entierro y Gastos Finales FL | AHB Insurance' 
-        : 'Florida Burial & Final Expense Insurance | AHB Insurance';
+        ? 'Seguro Entierro y Gastos Finales ($5K–$35K) FL | AHB' 
+        : 'Florida Burial & Final Expense ($5K–$35K) | AHB Insurance';
 
     const description = isEs 
-        ? 'Compare pólizas de entierro y gastos finales en Florida ($5K–$35K) con el broker Andrés Bozo (NPN 21228432). Cotice sin costo hoy.' 
-        : 'Compare Florida burial & final expense whole life plans ($5K–$35K) with licensed broker Andres Bozo (NPN 21228432). Free quote today.';
+        ? 'Compare pólizas de entierro y gastos finales en Florida ($5K–$35K) con primas niveladas y emisión simplificada. Asesoría gratis: NPN 21228432.' 
+        : 'Compare Florida burial & final expense whole life ($5K–$35K) with level rates & simplified issue options. Free broker comparison: NPN 21228432.';
 
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -83,7 +83,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
         "category": "LifeInsurance",
         "description": description,
         "provider": {
-            "@type": "InsuranceAgency",
+            "@type": "Organization",
             "@id": "https://www.ahbinsurancesolutions.com/#organization"
         },
         "broker": {
@@ -148,7 +148,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                 ogImage="https://www.ahbinsurancesolutions.com/og/final-expense-og.jpg"
                 ogImageAlt={isEs ? "Seguro de Gastos Finales y Funeral en Florida - Cobertura Permanente de Vida Entera" : "Florida Final Expense and Burial Life Insurance - Permanent Whole Life Coverage"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
+                dateModified="2026-11-21"
                 schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
 
@@ -165,7 +165,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         </span>
                     </div>
                     <span className="text-[11px] text-gray-600 font-semibold">
-                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 18 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 18, 2026'}
+                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
             </nav>
@@ -702,7 +702,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                     : 'As a state-licensed independent Florida insurance broker, I represent you, not an insurance conglomerate. My objective is to shop the entire marketplace to identify the highest coverage at the lowest locked-in rate, backed by lifelong personal support and independent expertise.'}
                             </p>
                             <p className="text-xs font-semibold text-primary pt-1">
-                                {isEs ? '📍 Base operativa en Gainesville, FL (atención remota en toda Florida; dirección postal: 5500 SW Archer Road, Ste H103, sin atención al público)' : '📍 Based in Gainesville, FL (statewide remote service; mailing address: 5500 SW Archer Road, Ste H103, no walk-in office)'}
+                                {isEs ? '📍 Con sede administrativa en Gainesville, FL (atención remota en toda Florida; dirección postal: 5500 SW Archer Road, Ste H103, sin atención al público)' : '📍 Based in Gainesville, FL (statewide remote service; mailing address: 5500 SW Archer Road, Ste H103, no walk-in office)'}
                             </p>
                         </div>
                     </section>

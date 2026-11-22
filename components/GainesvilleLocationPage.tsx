@@ -53,7 +53,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
     "name": isEs ? "Broker de Seguros en Gainesville, FL" : "Gainesville, FL Insurance Broker Services",
     "serviceType": "Independent Insurance Brokerage",
     "provider": {
-      "@type": "InsuranceAgency",
+      "@type": "Organization",
       "@id": "https://www.ahbinsurancesolutions.com/#organization"
     },
     "broker": {
@@ -63,6 +63,13 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
     "areaServed": [
       { "@type": "City", "name": "Gainesville" },
       { "@type": "AdministrativeArea", "name": "Alachua County" },
+      { "@type": "AdministrativeArea", "name": "Marion County" },
+      { "@type": "City", "name": "Ocala" },
+      { "@type": "AdministrativeArea", "name": "Lake County" },
+      { "@type": "City", "name": "Leesburg" },
+      { "@type": "City", "name": "Clermont" },
+      { "@type": "AdministrativeArea", "name": "Putnam County" },
+      { "@type": "City", "name": "Palatka" },
       { "@type": "City", "name": "Archer" },
       { "@type": "City", "name": "Newberry" },
       { "@type": "City", "name": "High Springs" },
@@ -298,7 +305,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-md mb-4 border border-amber-400/20">
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{isEs ? "Base Operativa en Gainesville, FL" : "Gainesville, FL Service Hub"}</span>
+                  <span>{isEs ? "Atención Local en Gainesville, FL" : "Gainesville, FL Local Service"}</span>
                 </div>
 
                 <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mb-4">
@@ -809,7 +816,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
             <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 hover:shadow-md transition-shadow">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-black text-slate-900 text-lg">Gainesville</h3>
-                <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">{isEs ? "Base Local" : "Local Hub"}</span>
+                <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">{isEs ? "Área Principal" : "Primary Area"}</span>
               </div>
               <p className="text-xs font-semibold text-slate-500 mb-2">ZIPs: 32601, 32605, 32607, 32608, 32653</p>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -890,6 +897,95 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
               </p>
             </div>
 
+          </div>
+
+          {/* Neighboring In-Person Service Counties */}
+          <div className="mt-12 max-w-6xl mx-auto bg-slate-50 rounded-2xl border border-slate-200 p-6 md:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-md">
+                  {isEs ? 'Condados Vecinos con Cita Presencial Programada' : 'Neighboring Counties with Scheduled In-Person Visits'}
+                </span>
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 mt-2">
+                  {isEs
+                    ? 'Atención Presencial Programada en Marion, Lake y Putnam'
+                    : 'Scheduled Local Coverage Across Marion, Lake & Putnam Counties'}
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 max-w-md">
+                {isEs
+                  ? 'Además de Alachua, atendemos citas presenciales programadas en estos tres condados vecinos y asesoría remota por teléfono o videollamada en los 67 condados de Florida.'
+                  : 'Alongside Alachua County, Andres conducts scheduled in-person visits in these three neighboring counties and remote phone/video consultations across all 67 Florida counties.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <a
+                href={isEs ? '/es/ciudades/ocala' : '/cities/ocala'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const target = isEs ? '/es/ciudades/ocala' : '/cities/ocala';
+                  window.history.pushState({}, '', target);
+                  window.dispatchEvent(new Event('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="group bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all"
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-black text-slate-900 group-hover:text-amber-700">Ocala &amp; Marion County</span>
+                  <ArrowRight className="w-4 h-4 text-amber-600" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {isEs
+                    ? 'Ocala, Belleview, Dunnellon y On Top of the World · AdventHealth Ocala y HCA Florida Ocala.'
+                    : 'Ocala, Belleview, Dunnellon & On Top of the World · AdventHealth Ocala & HCA Florida Ocala.'}
+                </p>
+              </a>
+
+              <a
+                href={isEs ? '/es/ciudades/leesburg-clermont' : '/cities/leesburg-clermont'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const target = isEs ? '/es/ciudades/leesburg-clermont' : '/cities/leesburg-clermont';
+                  window.history.pushState({}, '', target);
+                  window.dispatchEvent(new Event('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="group bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all"
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-black text-slate-900 group-hover:text-amber-700">Leesburg, Clermont &amp; Lake</span>
+                  <ArrowRight className="w-4 h-4 text-amber-600" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {isEs
+                    ? 'Leesburg, Clermont, Mount Dora, Tavares y Eustis · UF Health Leesburg y Orlando Health South Lake.'
+                    : 'Leesburg, Clermont, Mount Dora, Tavares & Eustis · UF Health Leesburg & Orlando Health South Lake.'}
+                </p>
+              </a>
+
+              <a
+                href={isEs ? '/es/ciudades/palatka' : '/cities/palatka'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const target = isEs ? '/es/ciudades/palatka' : '/cities/palatka';
+                  window.history.pushState({}, '', target);
+                  window.dispatchEvent(new Event('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="group bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all"
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="font-black text-slate-900 group-hover:text-amber-700">Palatka &amp; Putnam County</span>
+                  <ArrowRight className="w-4 h-4 text-amber-600" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {isEs
+                    ? 'Palatka, East Palatka, Interlachen y Crescent City · HCA Florida Putnam Hospital.'
+                    : 'Palatka, East Palatka, Interlachen & Crescent City · HCA Florida Putnam Hospital.'}
+                </p>
+              </a>
+            </div>
           </div>
         </div>
       </section>

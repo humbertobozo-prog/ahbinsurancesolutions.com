@@ -14,12 +14,12 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const title = isEs 
-        ? 'Anualidades Fijas en Florida: MYGA y FIA | AHB Insurance' 
-        : 'Florida Fixed Annuities: MYGA & FIA | AHB Insurance';
+        ? 'Anualidades Fijas Florida: MYGA, FIA y Retiro | AHB' 
+        : 'Florida Fixed Annuities: MYGA & FIA Income | AHB Solutions';
 
     const description = isEs 
-        ? 'Compare anualidades fijas, MYGA y FIA en Florida, reglas de liquidez e ingresos vitalicios con el broker licenciado Andrés H. Bozo (NPN 21228432).' 
-        : 'Compare Florida fixed annuities, MYGA & FIA options, liquidity rules, and retirement income riders with licensed broker Andres H. Bozo (NPN 21228432).';
+        ? 'Compare anualidades fijas MYGA (3–10 años), FIA e ingresos vitalicios en Florida con protección contractual de capital. Cotice gratis hoy.' 
+        : 'Compare 3–10 yr Florida MYGA fixed annuities, FIA 0% index protection & lifetime income riders. Free multi-carrier rate comparison: NPN 21228432.';
 
     const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -99,7 +99,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
         "category": "RetirementPlanning",
         "description": description,
         "provider": {
-            "@type": "InsuranceAgency",
+            "@type": "Organization",
             "@id": "https://www.ahbinsurancesolutions.com/#organization"
         },
         "broker": {
@@ -160,7 +160,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                 ogImage="https://www.ahbinsurancesolutions.com/og/annuities-og.jpg"
                 ogImageAlt={isEs ? "Anualidades Fijas e Indexadas en Florida (MYGA, FIA y Retiro Vitalicio)" : "Florida Fixed & Indexed Annuities (MYGA, FIA and Guaranteed Lifetime Income)"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
+                dateModified="2026-11-21"
                 schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
 
@@ -177,7 +177,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                         </span>
                     </div>
                     <span className="text-[11px] text-gray-600 font-semibold">
-                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 18 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 18, 2026'}
+                        {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
             </nav>
@@ -794,7 +794,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                                     : 'As an independent licensed Florida insurance broker, I provide impartial multi-carrier comparisons across multiple top state-licensed carriers. I help you evaluate fixed yields, index crediting, liquidity provisions, and lifetime income options at zero cost to you.'}
                             </p>
                             <p className="text-xs font-semibold text-primary pt-1">
-                                {isEs ? '📍 Base operativa en Gainesville, Florida | Servicio a residentes en todos los condados de Florida' : '📍 Based in Gainesville, FL | Serving clients across all 67 Florida counties'}
+                                {isEs ? '📍 Con sede administrativa en Gainesville, Florida | Servicio a residentes en todos los condados de Florida' : '📍 Based in Gainesville, FL | Serving clients across all 67 Florida counties'}
                             </p>
                         </div>
                     </section>
@@ -867,7 +867,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
             </div>
 
             {/* Related Services Navigation */}
-            <RelatedServices currentService="iul-retirement" language={language} />
+            <RelatedServices currentService="annuities" language={language} />
         </div>
     );
 };

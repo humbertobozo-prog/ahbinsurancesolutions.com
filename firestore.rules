@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // -------------------------------------------------------------------------
+    // Global Safety Net (Default-Deny)
+    // -------------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Hardened Global Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'humbertobozo@gmail.com';
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // -------------------------------------------------------------------------
+    function isValidLeadBase(data) {
+      return (
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+          data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30 &&
+        (!('zipCode' in data) || (data.zipCode is string && data.zipCode.size() <= 5 && data.zipCode.matches('^(|[0-9]{5})$'))) &&
+        data.county is string && data.county.size() >= 2 && data.county.size() <= 60 &&
+        (!('birthYear' in data) || (data.birthYear is string && data.birthYear.size() <= 4 && data.birthYear.matches('^(|[0-9]{4})$'))) &&
+        (!('region' in data) || (data.region is string && data.region.size() <= 120)) &&
+        data.product in ['medicare', 'final-expense', 'iul', 'annuities', 'dental-vision', 'general'] &&
+        data.consultationMode in ['in_person_scheduled', 'phone', 'video'] &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 2000)) &&
+        data.language in ['en', 'es'] &&
+        data.sourceForm in ['eligibility_wizard', 'direct_contact'] &&
+        (!('sourcePath' in data) || (data.sourcePath is string && data.sourcePath.size() <= 160)) &&
+        data.emailDeliveryStatus in ['pending', 'sent', 'failed']
+      );
+    }
+
+    function isValidLeadCreate(data) {
+      return (
+        data.keys().hasAll([
+          'name', 'email', 'phone', 'county', 'product',
+          'consultationMode', 'language', 'sourceForm',
+          'emailDeliveryStatus', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'email', 'phone', 'zipCode', 'county',
+          'birthYear', 'region', 'product', 'consultationMode',
+          'message', 'language', 'sourceForm', 'sourcePath',
+          'emailDeliveryStatus', 'status', 'createdAt'
+        ]) &&
+        isValidLeadBase(data) &&
+        data.status == 'new' &&
+        data.createdAt == request.time
+      );
+    }
+
+    function isValidLeadUpdate(data) {
+      return (
+        data.keys().hasAll([
+          'name', 'email', 'phone', 'county', 'product',
+          'consultationMode', 'language', 'sourceForm',
+          'emailDeliveryStatus', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'email', 'phone', 'zipCode', 'county',
+          'birthYear', 'region', 'product', 'consultationMode',
+          'message', 'language', 'sourceForm', 'sourcePath',
+          'emailDeliveryStatus', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidLeadBase(data) &&
+        data.status in ['new', 'contacted', 'closed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+    match /leads/{leadId} {
+      // Strictly PII-isolated: only verified admin may read, list, update, or delete leads
+      allow get: if isAdmin() && isValidId(leadId);
+      allow list: if isAdmin();
+
+      // Visitors can submit immutable new leads adhering strictly to blueprint & server timestamp
+      allow create: if isValidId(leadId) && isValidLeadCreate(incoming());
+
+      // Only verified admin can update workflow status & updatedAt
+      allow update: if (
+        isAdmin() &&
+        isValidId(leadId) &&
+        isValidLeadUpdate(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().updatedAt == request.time
+      );
+
+      allow delete: if isAdmin() && isValidId(leadId);
+    }
+
+    match /admins/{adminId} {
+      // Read-only self-check; no client writes or list queries permitted
+      allow get: if isVerified() && (request.auth.uid == adminId || isAdmin()) && isValidId(adminId);
+      allow list, create, update, delete: if false;
+    }
+  }
+}

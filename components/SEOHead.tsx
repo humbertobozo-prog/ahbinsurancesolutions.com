@@ -147,7 +147,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
             "name": "AHB Insurance Solutions",
             "description": "Licensed Medicare and Life Insurance Brokerage",
             "publisher": {
-                "@type": "InsuranceAgency",
+                "@type": "Organization",
                 "@id": "https://www.ahbinsurancesolutions.com/#organization"
             },
             "inLanguage": ["en-US", "es-US"]
@@ -164,7 +164,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
                 "@id": "https://www.ahbinsurancesolutions.com/#website"
             },
             "about": {
-                "@type": "InsuranceAgency",
+                "@type": "Organization",
                 "@id": "https://www.ahbinsurancesolutions.com/#organization"
             },
             "inLanguage": langTag
@@ -179,7 +179,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         }
 
         const organizationSchema = {
-            "@type": "InsuranceAgency",
+            "@type": "Organization",
             "@id": "https://www.ahbinsurancesolutions.com/#organization",
             "name": "AHB Insurance Solutions",
             "legalName": "AHB Insurance Solutions LLC",
@@ -194,9 +194,6 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
                 : "Independent licensed insurance brokerage in Florida specializing in Medicare Supplement Plans (Medigap), Final Expense Life Insurance, Indexed Universal Life (IUL), and Annuities.",
             "telephone": "+1-352-225-8389",
             "email": "andreshbozo@ahbinsurancesolutions.com",
-            "priceRange": "$$",
-            "currenciesAccepted": "USD",
-            "publicAccess": false,
             "identifier": {
                 "@type": "PropertyValue",
                 "name": "National Producer Number (NPN)",
@@ -295,7 +292,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
             "sameAs": [
                 "https://www.facebook.com/ahbinsurancesolutions",
                 "https://www.instagram.com/ahbinsurancesolutions",
-                "https://www.linkedin.com/in/andres-bozo-npn-21228432"
+                "https://www.linkedin.com/in/andres-bozo-npn-21228432",
+                "https://licenseesearch.fldfs.com/",
+                "https://nipr.com/licensing-center/look-up-a-national-producer-number"
             ],
             "founder": {
                 "@type": "Person",
@@ -313,7 +312,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
                 ? "Broker independiente de seguros en Florida especializado en Medicare, Seguro de Gastos Finales, Vida Universal Indexada (IUL) y Anualidades. NPN: 21228432."
                 : "Independent Florida insurance broker specializing in Medicare, Final Expense Burial Insurance, Indexed Universal Life (IUL), and Annuities. NPN: 21228432.",
             "worksFor": {
-                "@type": "InsuranceAgency",
+                "@type": "Organization",
                 "@id": "https://www.ahbinsurancesolutions.com/#organization"
             },
             "telephone": "+1-352-225-8389",

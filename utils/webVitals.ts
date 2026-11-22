@@ -304,7 +304,7 @@ export function initWebVitals(customHandler?: ReportHandler) {
         const color = metric.rating === 'good' ? '#10B981' : metric.rating === 'needs-improvement' ? '#F59E0B' : '#EF4444';
         const unit = metric.name === 'CLS' ? '' : 'ms';
         
-        if (import.meta.env?.DEV) {
+        if ((import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV) {
             console.log(
                 `%c[AHB Web Vitals] %c${metric.name}: ${metric.value}${unit} (${metric.rating.toUpperCase()})`,
                 'color: #002855; font-weight: bold;',

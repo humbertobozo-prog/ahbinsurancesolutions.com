@@ -6,8 +6,9 @@ import expressStaticGzip from 'express-static-gzip';
 import { getSeoMetadata, rewriteHtmlForSeo } from './server-seo';
 
 const app = express();
-const PORT = 3000;
-const ALT_PORT = process.env.PORT && process.env.PORT !== '3000' ? Number(process.env.PORT) : null;
+const PORT = Number(process.env.DEFAULT_APP_PORT) || 3000;
+const ENV_PORT = process.env.PORT ? Number(process.env.PORT) : null;
+const NGINX_PORT = process.env.NGINX_PORT ? Number(process.env.NGINX_PORT) : null;
 
 app.use(compression());
 app.use(express.json());
@@ -17,7 +18,11 @@ const ROOT_PATH = process.cwd();
 const DIST_PATH = path.resolve(ROOT_PATH, 'dist');
 const INDEX_HTML_PATH = path.resolve(DIST_PATH, 'index.html');
 
-const isProd = process.env.NODE_ENV === 'production' || (fs.existsSync(INDEX_HTML_PATH) && process.env.npm_lifecycle_event !== 'dev');
+const isProd =
+  process.env.NODE_ENV === 'production' ||
+  (process.env.NODE_ENV !== 'development' &&
+    fs.existsSync(INDEX_HTML_PATH) &&
+    process.env.npm_lifecycle_event !== 'dev');
 
 // 1. API Endpoints
 app.get('/api/health', (_req: Request, res: Response) => {
@@ -30,22 +35,55 @@ app.get('/api/health', (_req: Request, res: Response) => {
 });
 
 app.post('/api/contact', (req: Request, res: Response) => {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const cleanStr = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+  const name = cleanStr(body.name, 120);
+  const email = cleanStr(body.email, 160).toLowerCase();
+  const phone = cleanStr(body.phone, 30);
+  const county = cleanStr(body.county, 60);
+  const product = cleanStr(body.product || body.topic, 60);
+  const consultationMode = cleanStr(body.consultationMode, 40);
+  const leadId = cleanStr(body.leadId, 128);
+
+  if (name.length < 2 || phone.replace(/\D/g, '').length < 7) {
+    return res.status(400).json({ success: false, error: 'Valid name and phone number are required.' });
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ success: false, error: 'Invalid email address format.' });
+  }
+
   console.log(
     'Lead submission received:',
-    req.body?.name,
-    req.body?.phone,
-    req.body?.topic ? `[${req.body.topic}]` : '',
-    req.body?.message ? '(with message)' : ''
+    leadId || 'no-doc-id',
+    '| County:',
+    county || 'N/A',
+    '| Product:',
+    product || 'N/A',
+    '| Mode:',
+    consultationMode || 'N/A'
   );
-  res.status(200).json({ success: true, message: 'Lead received successfully' });
+
+  return res.status(200).json({
+    success: true,
+    leadId: leadId || undefined,
+    county: county || undefined,
+    product: product || undefined,
+    consultationMode: consultationMode || undefined,
+    timestamp: new Date().toISOString(),
+    message: 'Lead intake logged successfully',
+  });
 });
 
 async function startServer() {
   if (!isProd) {
-    // DEVELOPMENT: Mount Vite middleware for live development & HMR
+    // DEVELOPMENT: Mount Vite middleware
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : undefined,
+      },
       appType: 'custom',
     });
 
@@ -124,15 +162,17 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 AHB Insurance Server running on http://0.0.0.0:${PORT} [${isProd ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
+  const listenPort =
+    isProd && ENV_PORT && ENV_PORT !== NGINX_PORT ? ENV_PORT : PORT;
+
+  const server = app.listen(listenPort, '0.0.0.0', () => {
+    console.log(`🚀 AHB Insurance Server running on http://0.0.0.0:${listenPort} [${isProd ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
   });
 
-  if (ALT_PORT && ALT_PORT !== PORT) {
-    app.listen(ALT_PORT, '0.0.0.0', () => {
-      console.log(`🚀 AHB Insurance Server also running on http://0.0.0.0:${ALT_PORT}`);
-    });
-  }
+  server.on('error', (err) => {
+    console.error(`Failed to bind port ${listenPort}:`, err);
+    process.exit(1);
+  });
 }
 
 startServer().catch((err) => {

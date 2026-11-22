@@ -14,12 +14,12 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const title = isEs 
-        ? 'Medicare Suplementario (Medigap) Florida | AHB Insurance' 
-        : 'Medicare Supplement (Medigap) Florida | AHB Insurance';
+        ? 'Medicare Florida Plan G y N (2026–2027) | AHB Insurance' 
+        : 'Florida Medicare Plan G & N (2026–2027) | AHB Insurance';
 
     const description = isEs 
-        ? 'Guía de Medicare Florida 2026–2027. Compare Medigap Plan G y N, Advantage y Parte D con el broker Andrés Bozo (NPN 21228432). Asesoría sin costo.' 
-        : '2026–2027 Florida Medicare guide. Compare Medigap Plan G & N, Advantage & Part D ($2,100 cap 2026; $2,400 in 2027). Free help: Andres Bozo NPN 21228432.';
+        ? 'Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432).' 
+        : '2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.';
 
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -75,7 +75,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
         "category": "HealthInsurance",
         "description": description,
         "provider": {
-            "@type": "InsuranceAgency",
+            "@type": "Organization",
             "@id": "https://www.ahbinsurancesolutions.com/#organization"
         },
         "broker": {
@@ -171,7 +171,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                 ogImage="https://www.ahbinsurancesolutions.com/og/medicare-og.jpg"
                 ogImageAlt={isEs ? "Planes de Medicare Suplementario Medigap Plan G y Plan N en Florida - Andrés Bozo" : "Florida Medicare Supplement Plans Medigap Plan G and Plan N - Andres Bozo"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-20"
+                dateModified="2026-11-21"
                 schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
 
@@ -187,8 +187,8 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                     </div>
                     <span className="text-[11px] text-gray-600 font-semibold">
                         {isEs
-                            ? 'Por Andrés H. Bozo (NPN 21228432) · Publicado originalmente: 15 Ene 2024 · Revisado y actualizado: 20 Nov 2026 (cifras CMS 2026–2027)'
-                            : 'By Andres H. Bozo (NPN 21228432) · Originally published: Jan 15, 2024 · Revised & updated: Nov 20, 2026 (2026–2027 CMS figures)'}
+                            ? 'Por Andrés H. Bozo (NPN 21228432) · Publicado originalmente: 15 Ene 2024 · Revisado y actualizado: 21 Nov 2026 (cifras CMS 2026–2027)'
+                            : 'By Andres H. Bozo (NPN 21228432) · Originally published: Jan 15, 2024 · Revised & updated: Nov 21, 2026 (2026–2027 CMS figures)'}
                     </span>
                 </div>
             </div>

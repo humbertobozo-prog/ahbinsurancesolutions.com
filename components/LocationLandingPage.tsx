@@ -8,6 +8,7 @@ import { BackToTopButton } from './BackToTopButton';
 import Footer from './Footer';
 import { TapToCallButton } from './TapToCallButton';
 import { WhatsAppButton } from './WhatsAppButton';
+import { RelatedServices } from './RelatedServices';
 
 interface LocationLandingPageProps {
     path: string;
@@ -37,11 +38,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             case '/es/seguro-medicare-florida':
                 return {
                     title: activeLang === 'es' 
-                        ? "Planes Suplementarios Medicare Florida | AHB Insurance" 
-                        : "Florida Medicare Supplement Plans 2026–2027 | AHB",
+                        ? "Medicare Florida Plan G y N (2026–2027) | AHB Insurance" 
+                        : "Florida Medicare Plan G & N (2026–2027) | AHB Insurance",
                     description: activeLang === 'es' 
-                        ? "Compare planes Suplementarios de Medicare (Medigap) Plan G y N en Florida con tarifas competitivas. Asesoría gratuita en español (NPN 21228432)." 
-                        : "Compare Florida Medigap Plan G and Plan N rates side-by-side with nationwide Medicare provider access. Free guidance from Andres Bozo (NPN 21228432).",
+                        ? "Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432)." 
+                        : "2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.",
                     heading: activeLang === 'es' ? "Seguro Medicare en Florida 2026–2027" : "Medicare Supplement Insurance in Florida",
                     subheading: activeLang === 'es' 
                         ? "Asesoría especializada 100% en español para la comunidad hispana de Florida. Comparamos opciones de Suplementos de Medicare (Medigap Plan G y N) para cobertura 2026 y la transición AEP 2027." 
@@ -107,11 +108,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             case '/es/anualidades-florida':
                 return {
                     title: activeLang === 'es'
-                        ? "Anualidades Fijas e Indexadas FL | AHB Insurance"
-                        : "Florida Fixed & Indexed Annuities | AHB Insurance",
+                        ? "Anualidades Fijas Florida: MYGA, FIA y Retiro | AHB"
+                        : "Florida Fixed Annuities: MYGA & FIA Income | AHB Solutions",
                     description: activeLang === 'es'
-                        ? "Compare anualidades fijas, MYGA y FIA en Florida. Términos contractuales de protección del capital con el broker licenciado Andrés H. Bozo."
-                        : "Compare Florida fixed annuities, MYGAs & Fixed Indexed Annuities (FIA). Contractual principal protection terms with licensed broker Andres H. Bozo.",
+                        ? "Compare anualidades fijas MYGA (3–10 años), FIA e ingresos vitalicios en Florida con protección contractual de capital. Cotice gratis hoy."
+                        : "Compare 3–10 yr Florida MYGA fixed annuities, FIA 0% index protection & lifetime income riders. Free multi-carrier rate comparison: NPN 21228432.",
                     heading: activeLang === 'es' ? "Anualidades Fijas e Indexadas en Florida" : "Fixed & Indexed Annuities in Florida",
                     subheading: activeLang === 'es'
                         ? "Las anualidades fijas pueden brindar términos de interés contractualmente garantizados, sujetos a la solidez financiera de la aseguradora emisora."
@@ -130,11 +131,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             case '/es/dental-vision-florida':
                 return {
                     title: activeLang === 'es'
-                        ? "Planes Dentales y Visión Florida | AHB Insurance"
-                        : "Florida Senior Dental & Vision Plans | AHB Insurance",
+                        ? "Seguro Dental, Visión y Audición Florida | AHB Insurance"
+                        : "Florida Dental, Vision & Hearing (Seniors) | AHB Insurance",
                     description: activeLang === 'es'
-                        ? "Seguros dentales, visión y audición en Florida para mayores de 65. Compare planes para limpiezas, coronas y lentes con Andrés Bozo."
-                        : "Dental, vision & hearing insurance for Florida seniors. Compare preventive care, crowns, dentures & eyewear plans with Andres Bozo (NPN 21228432).",
+                        ? "Planes dentales, de visión y audición para adultos mayores en Florida: limpiezas, coronas, prótesis, lentes y audífonos. Compare gratis hoy."
+                        : "Senior dental, vision & hearing insurance in Florida: cleanings, crowns, dentures, eyeglasses & hearing aids not covered by Medicare. Free comparison.",
                     heading: activeLang === 'es'
                         ? "Seguros Dentales, de Visión y Audición en Florida"
                         : "Senior Dental, Vision & Hearing Insurance in Florida",
@@ -192,39 +193,49 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
     const canonical = `${baseUrl}${path}`;
 
-    const localBusinessSchema = {
+    const getRegionAreaServed = () => {
+        if (path.includes('miami')) {
+            return [
+                { "@type": "City", "name": "Miami" },
+                { "@type": "AdministrativeArea", "name": "Miami-Dade County, Florida" },
+                { "@type": "State", "name": "Florida" }
+            ];
+        }
+        if (path.includes('tampa') || path.includes('burial') || path.includes('gastos-finales-tampa')) {
+            return [
+                { "@type": "City", "name": "Tampa" },
+                { "@type": "AdministrativeArea", "name": "Hillsborough County, Florida" },
+                { "@type": "AdministrativeArea", "name": "Pinellas County, Florida" },
+                { "@type": "State", "name": "Florida" }
+            ];
+        }
+        if (path.includes('orlando')) {
+            return [
+                { "@type": "City", "name": "Orlando" },
+                { "@type": "AdministrativeArea", "name": "Orange County, Florida" },
+                { "@type": "AdministrativeArea", "name": "Osceola County, Florida" },
+                { "@type": "AdministrativeArea", "name": "Seminole County, Florida" },
+                { "@type": "State", "name": "Florida" }
+            ];
+        }
+        return [{ "@type": "State", "name": "Florida" }];
+    };
+
+    const serviceSchema = {
         "@context": "https://schema.org",
-        "@type": "InsuranceAgency",
-        "@id": `${baseUrl}/#organization`,
-        "name": "AHB Insurance Solutions",
-        "url": canonical,
-        "telephone": "+1-352-225-8389",
-        "email": "andreshbozo@ahbinsurancesolutions.com",
+        "@type": "Service",
+        "name": details.heading,
+        "serviceType": "Independent Insurance Brokerage",
         "description": details.description,
-        "publicAccess": false,
-        "areaServed": {
-            "@type": "State",
-            "name": "Florida"
+        "provider": {
+            "@type": "Organization",
+            "@id": `${baseUrl}/#organization`
         },
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Gainesville",
-            "addressRegion": "FL",
-            "postalCode": "32607",
-            "addressCountry": "US"
+        "broker": {
+            "@type": "Person",
+            "@id": `${baseUrl}/#person`
         },
-        "identifier": {
-            "@type": "PropertyValue",
-            "name": "NPN",
-            "value": "21228432"
-        },
-        "sameAs": [
-            "https://www.facebook.com/ahbinsurancesolutions",
-            "https://www.instagram.com/ahbinsurancesolutions",
-            "https://www.linkedin.com/in/andres-bozo-npn-21228432",
-            "https://licenseesearch.fldfs.com/",
-            "https://nipr.com/licensing-center/look-up-a-national-producer-number"
-        ]
+        "areaServed": getRegionAreaServed()
     };
 
     const breadcrumbSchema = {
@@ -368,6 +379,20 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
 
     const extendedGuide = getExtendedGuide();
 
+    const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        "mainEntity": extendedGuide.faqs.map(faq => ({
+            "@type": "Question",
+            "name": faq.q,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.a
+            }
+        }))
+    };
+
     return (
         <div className="bg-white text-dark-gray font-sans flex flex-col min-h-screen pb-20 md:pb-0">
             <SEOHead 
@@ -392,8 +417,8 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 }
                 ogImageAlt={details.title}
                 datePublished="2024-01-15"
-                dateModified="2026-11-18"
-                schema={[localBusinessSchema, breadcrumbSchema]}
+                dateModified="2026-11-21"
+                schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
             {/* Header / Sub Nav */}
             <header className="sticky top-0 bg-primary z-50 text-white border-b border-white/5 shadow-md">
@@ -470,8 +495,8 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                             </div>
                             <p className="text-xs text-gray-300 mt-4 font-mono">
                                 {activeLang === 'es'
-                                    ? 'Andrés H. Bozo · Broker Licenciado Florida (NPN: 21228432) · Actualizado: 18 Nov 2026'
-                                    : 'Andres H. Bozo · Licensed Florida Broker (NPN: 21228432) · Updated: Nov 18, 2026'}
+                                    ? 'Andrés H. Bozo · Broker Licenciado Florida (NPN: 21228432) · Actualizado: 21 Nov 2026'
+                                    : 'Andres H. Bozo · Licensed Florida Broker (NPN: 21228432) · Updated: Nov 21, 2026'}
                             </p>
                         </div>
                     </div>
@@ -563,6 +588,20 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                         </div>
                     </div>
                 </section>
+
+                {/* Cross-links to core statewide pillar guides */}
+                <RelatedServices
+                    currentService={
+                        path.includes('dental') || path.includes('vision')
+                            ? 'dental-vision'
+                            : path.includes('miami') || path.includes('burial') || path.includes('gastos-finales')
+                            ? 'final-expense'
+                            : path.includes('iul')
+                            ? 'iul'
+                            : 'all'
+                    }
+                    language={activeLang}
+                />
 
                 {/* Embedded Contact form with progress indicators */}
                 {renderContactForm()}
