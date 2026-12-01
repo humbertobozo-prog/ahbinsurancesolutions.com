@@ -23,9 +23,6 @@ if (typeof window !== 'undefined') {
       import('./utils/webVitals').then(({ initWebVitals }) => {
         initWebVitals();
       }).catch(() => {});
-      import('./utils/firebase').then(({ testConnection }) => {
-        testConnection();
-      }).catch(() => {});
     });
   };
 

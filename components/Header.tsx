@@ -134,10 +134,10 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
             <div className="container mx-auto px-4 md:px-6 flex justify-between items-center h-full">
                 <a 
                     href={homePath} 
-                    aria-label="AHB Insurance Solutions"
                     onClick={(e) => navigateTo(e, homePath)}
                     className="flex-shrink-0 focus-visible:ring-2 focus-visible:ring-accent outline-none rounded-lg p-1"
                 >
+                    <span className="sr-only">AHB Insurance Solutions</span>
                     <Logo variant="light" aria-hidden="true" />
                 </a>
 
@@ -193,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                             type="button"
                             onClick={() => handleLanguageSwitch('en')} 
                             className={`flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none ${currentLang === 'en' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
-                            aria-label="Switch to English"
+                            aria-label="EN - Switch to English"
                             aria-pressed={currentLang === 'en'}
                         >
                             EN
@@ -202,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                             type="button"
                             onClick={() => handleLanguageSwitch('es')} 
                             className={`flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none ${currentLang === 'es' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
-                            aria-label="Cambiar a Español"
+                            aria-label="ES - Cambiar a Español"
                             aria-pressed={currentLang === 'es'}
                         >
                             ES

@@ -30,7 +30,17 @@ export function prerenderAllPages(): void {
     return;
   }
 
-  const baseHtml = fs.readFileSync(templatePath, 'utf-8');
+  let baseHtml = fs.readFileSync(templatePath, 'utf-8');
+  const cssLinkMatch = baseHtml.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/i);
+  if (cssLinkMatch) {
+    const cssRelPath = cssLinkMatch[1].startsWith('/') ? cssLinkMatch[1].slice(1) : cssLinkMatch[1];
+    const cssFilePath = path.join(distDir, cssRelPath);
+    if (fs.existsSync(cssFilePath)) {
+      const cssContent = fs.readFileSync(cssFilePath, 'utf-8');
+      baseHtml = baseHtml.replace(cssLinkMatch[0], `<style data-inlined-css="true">${cssContent}</style>`);
+      console.log(`[SSG] Inlined ${cssRelPath} (${(cssContent.length / 1024).toFixed(1)} KB) to eliminate render-blocking CSS.`);
+    }
+  }
   console.log(`[SSG] Pre-rendering ${ALL_ROUTES.length} static HTML & Markdown pages for SEO & Agent discovery...`);
 
   let count = 0;

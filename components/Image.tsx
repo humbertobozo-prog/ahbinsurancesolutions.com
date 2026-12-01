@@ -79,6 +79,8 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(({
     );
 
     const effectiveFetchPriority = fetchPriority ?? (loading === 'eager' ? 'high' : 'auto');
+    const isPriorityImage = loading === 'eager' || effectiveFetchPriority === 'high';
+    const isReady = isPriorityImage || isLoaded;
 
     const imageElement = (
         <img
@@ -95,10 +97,14 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(({
             onLoad={handleLoad}
             onError={handleError}
             style={style}
-            className={`w-full h-full transition-all duration-700 ease-out ${
-                isLoaded
-                    ? 'blur-0 scale-100 opacity-100'
-                    : 'blur-md scale-105 opacity-80'
+            className={`w-full h-full ${
+                isPriorityImage
+                    ? ''
+                    : `transition-all duration-700 ease-out ${
+                        isReady
+                            ? 'blur-0 scale-100 opacity-100'
+                            : 'blur-md scale-105 opacity-80'
+                    }`
             } ${className}`}
             {...rest}
         />
@@ -114,8 +120,8 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(({
                     : {})
             }}
         >
-            {/* Blur-up placeholder layer */}
-            {!isLoaded && !hasError && (
+            {/* Blur-up placeholder layer (skipped for eager/LCP images to prevent LCP render delay) */}
+            {!isPriorityImage && !isLoaded && !hasError && (
                 <div 
                     className="absolute inset-0 bg-slate-200/90 animate-pulse pointer-events-none transition-opacity duration-700 z-0 overflow-hidden"
                     style={{

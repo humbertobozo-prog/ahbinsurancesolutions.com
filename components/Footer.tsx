@@ -223,7 +223,7 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                                         href={WHATSAPP_URL} 
                                         target="_blank" 
                                         rel="noopener noreferrer" 
-                                        aria-label="Abrir conversación de WhatsApp con Andrés Bozo de AHB Insurance Solutions"
+                                        aria-label={`${content.whatsapp} - Andrés Bozo, AHB Insurance Solutions`}
                                         className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none p-0.5 rounded transition-colors flex items-center text-xs font-bold"
                                     >
                                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 flex-shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">

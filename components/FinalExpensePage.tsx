@@ -209,13 +209,16 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         <div className="w-full md:w-5/12">
                             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/25 aspect-[4/3] bg-gray-800">
                                 <Image
-                                    src="/images/final-expense-family.webp"
+                                    src="/images/final-expense-family-sm.webp"
+                                    srcSet="/images/final-expense-family-sm.webp 640w, /images/final-expense-family.webp 1200w"
+                                    sizes="(max-width: 767px) 95vw, 550px"
                                     alt={isEs ? "Seguro de Gastos Finales y Protección Familiar en Florida" : "Florida Final Expense & Family Protection"}
                                     className="w-full h-full object-cover"
                                     containerClassName="w-full h-full"
                                     width="800"
                                     height="600"
-                                    loading="lazy"
+                                    loading="eager"
+                                    fetchPriority="high"
                                 />
                             </div>
                         </div>

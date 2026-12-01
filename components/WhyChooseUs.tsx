@@ -13,11 +13,14 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ content }) => {
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
                 <div className="md:w-1/2">
                     <Image 
-                        src="/images/final-expense-family.webp"
+                        src="/images/final-expense-family-sm.webp"
+                        srcSet="/images/final-expense-family-sm.webp 640w, /images/final-expense-family.webp 1200w"
+                        sizes="(max-width: 767px) 95vw, 592px"
                         alt="A diverse, multicultural group of smiling seniors" 
                         className="w-full h-auto object-cover" 
                         containerClassName="rounded-lg shadow-2xl overflow-hidden w-full"
-                        loading="eager"
+                        loading="lazy"
+                        fetchPriority="low"
                         width="800"
                         height="533"
                     />

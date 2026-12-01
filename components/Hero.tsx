@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { TranslationContent } from '../types';
 import { Image } from './Image';
@@ -9,28 +9,6 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
-    const imgRef = React.useRef<HTMLImageElement>(null);
-
-    useEffect(() => {
-        let ticking = false;
-        const handleScroll = () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    if (imgRef.current && window.innerWidth >= 768) {
-                        const translateY = Math.min(window.scrollY * 0.08, 40);
-                        imgRef.current.style.transform = `translateY(${translateY}px) scale(1.03)`;
-                    }
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        };
-
-        if (window.innerWidth >= 768) {
-            window.addEventListener('scroll', handleScroll, { passive: true });
-        }
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
 
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
         e.preventDefault();
@@ -49,8 +27,10 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
 
     // High-performance self-hosted responsive WebP images
     const imageSm = "/hero-seniors-medicare-sm.webp";
+    const imageMd600 = "/hero-seniors-medicare-md.webp";
     const imageMd = "/hero-seniors-medicare.webp";
     const imageLg = "/hero-seniors-medicare-lg.webp";
+    const heroSrcSet = `${imageSm} 480w, ${imageMd600} 600w, ${imageMd} 800w, ${imageLg} 1200w`;
 
     const heroAlt = language === 'es'
         ? "Andrés Bozo asesorando en seguros de Medicare y vida en Florida"
@@ -77,8 +57,8 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
                     </p>
                     <p className="text-xs sm:text-sm text-slate-600 font-semibold mb-4">
                         {language === 'es'
-                            ? 'Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 20 Nov 2026'
-                            : 'By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 20, 2026'}
+                            ? 'Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 21 Nov 2026'
+                            : 'By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 21, 2026'}
                     </p>
 
                     {/* 3 Pillars: Generous & Legible Micro-Grid for Desktop & 15" Displays */}
@@ -228,21 +208,20 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
                 <div className="w-full lg:w-5/12 hero-img-container relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-slate-100 max-h-[320px] sm:max-h-[360px] md:max-h-[420px] lg:max-h-[460px]">
                     <div className="w-full h-full overflow-hidden">
                         <Image
-                            ref={imgRef}
-                            src={imageMd}
-                            srcSet={`${imageSm} 480w, ${imageMd} 800w, ${imageLg} 1200w`}
+                            src={imageMd600}
+                            srcSet={heroSrcSet}
                             sizes="(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px"
                             alt={heroAlt}
-                            className="w-full h-full object-cover transition-transform duration-100 ease-out"
+                            className="w-full h-full object-cover"
                             containerClassName="w-full h-full"
-                            style={{ willChange: 'transform', transform: 'scale(1.03)' }}
                             width="800"
                             height="600"
                             loading="eager"
+                            decoding="sync"
                             fetchPriority="high"
                             sources={[{
                                 type: "image/webp",
-                                srcSet: `${imageSm} 480w, ${imageMd} 800w, ${imageLg} 1200w`,
+                                srcSet: heroSrcSet,
                                 sizes: "(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px"
                             }]}
                         />

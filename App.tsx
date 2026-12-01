@@ -59,12 +59,13 @@ const AdminLeadsPage = React.lazy(() => import('./components/AdminLeadsPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
 
 import { Services } from './components/Services';
-import { WhyChooseUs } from './components/WhyChooseUs';
 import { AboutUs } from './components/AboutUs';
-import { Testimonials } from './components/Testimonials';
-import { TrustBadges } from './components/TrustBadges';
-import { ComplianceLinks } from './components/ComplianceLinks';
-import { ContactForm } from './components/ContactForm';
+
+const WhyChooseUs = React.lazy(() => import('./components/WhyChooseUs'));
+const Testimonials = React.lazy(() => import('./components/Testimonials'));
+const TrustBadges = React.lazy(() => import('./components/TrustBadges'));
+const ComplianceLinks = React.lazy(() => import('./components/ComplianceLinks'));
+const ContactForm = React.lazy(() => import('./components/ContactForm'));
 
 const getInitialLanguage = (): Language => {
     if (typeof window === 'undefined') return 'en';
@@ -345,23 +346,33 @@ const App: React.FC = () => {
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="WhyChooseUs">
-                    <WhyChooseUs content={content.whyChooseUs} />
+                    <Suspense fallback={<div className="min-h-[420px] bg-white" />}>
+                        <WhyChooseUs content={content.whyChooseUs} />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="Testimonials">
-                    <Testimonials content={content.testimonials} language={language} />
+                    <Suspense fallback={<div className="min-h-[360px] bg-light-gray" />}>
+                        <Testimonials content={content.testimonials} language={language} />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="TrustBadges">
-                    <TrustBadges content={content.trustBadges} />
+                    <Suspense fallback={<div className="min-h-[220px] bg-white" />}>
+                        <TrustBadges content={content.trustBadges} />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="ContactForm">
-                    <ContactForm content={content.contactForm} language={language} onOpenLegalModal={handleOpenLegalModal} />
+                    <Suspense fallback={<div className="min-h-[540px] bg-light-gray" />}>
+                        <ContactForm content={content.contactForm} language={language} onOpenLegalModal={handleOpenLegalModal} />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="ComplianceLinks">
-                    <ComplianceLinks content={content.authoritativeLinks} language={language} />
+                    <Suspense fallback={<div className="min-h-[240px] bg-white" />}>
+                        <ComplianceLinks content={content.authoritativeLinks} language={language} />
+                    </Suspense>
                 </ErrorBoundary>
             </>
         );

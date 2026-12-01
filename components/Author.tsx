@@ -35,7 +35,7 @@ export const Author: React.FC<AuthorProps> = ({
     };
 
     const imageSrc = "/andresbozoofi.webp";
-    const imageSm = "/andresbozoofi-sm.webp";
+    const imageSm = "/andresbozoofi-xs.webp";
     const aboutHref = isEn ? '/about-andres-bozo' : '/es/sobre-andres-bozo';
 
     if (variant === 'compact') {
@@ -137,7 +137,7 @@ export const Author: React.FC<AuthorProps> = ({
                 >
                     <Image 
                         src={imageSrc}
-                        srcSet={`${imageSm} 480w, ${imageSrc} 1000w`}
+                        srcSet={`${imageSm} 160w, ${imageSrc} 447w`}
                         sizes="(max-width: 640px) 100vw, 300px"
                         alt={content.name}
                         width="400"
