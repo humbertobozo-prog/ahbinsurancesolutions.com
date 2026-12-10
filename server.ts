@@ -1,4 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
+import type { ServerResponse } from 'http';
 import path from 'path';
 import fs from 'fs';
 import compression from 'compression';
@@ -77,6 +78,52 @@ app.post('/api/contact', (req: Request, res: Response) => {
 
 async function startServer() {
   if (!isProd) {
+    // Clear any stale production Service Worker cached on the dev preview origin
+    app.get('/sw.js', (_req: Request, res: Response) => {
+      res
+        .status(200)
+        .set({
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        })
+        .end(
+          `self.addEventListener('install', () => self.skipWaiting());` +
+            `self.addEventListener('activate', (event) => {` +
+            `event.waitUntil((async () => {` +
+            `try { await self.clients.claim(); } catch (_) {}` +
+            `try { const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); } catch (_) {}` +
+            `let clients = [];` +
+            `try { clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); } catch (_) {}` +
+            `try { await self.registration.unregister(); } catch (_) {}` +
+            `await Promise.all(clients.map((c) => {` +
+            `try { c.postMessage({ type: 'SW_CLEARED' }); } catch (_) {}` +
+            `return c.navigate ? c.navigate(c.url).catch(() => {}) : Promise.resolve();` +
+            `}));` +
+            `})());});`
+        );
+    });
+
+    app.get('/registerSW.js', (_req: Request, res: Response) => {
+      res
+        .status(200)
+        .set({
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        })
+        .end(
+          `(function(){` +
+            `if (!('serviceWorker' in navigator)) return;` +
+            `var hadCtrl = Boolean(navigator.serviceWorker.controller);` +
+            `Promise.all([` +
+            `navigator.serviceWorker.getRegistrations().then(function(regs){ return Promise.all(regs.map(function(r){ return r.unregister(); })); }),` +
+            `'caches' in window ? caches.keys().then(function(keys){ return Promise.all(keys.map(function(k){ return caches.delete(k); })); }) : Promise.resolve([])` +
+            `]).then(function(){` +
+            `if (hadCtrl) { try { if (!sessionStorage.getItem('__ahb_sw_reset__')) { sessionStorage.setItem('__ahb_sw_reset__', '1'); location.reload(); } } catch(_) {} }` +
+            `}).catch(function(){});` +
+            `})();`
+        );
+    });
+
     // DEVELOPMENT: Mount Vite middleware
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -107,25 +154,42 @@ async function startServer() {
         const metadata = getSeoMetadata(req.path);
         const rendered = rewriteHtmlForSeo(template, metadata, false);
         const status = metadata.is404 ? 404 : 200;
-        res.status(status).set({ 'Content-Type': 'text/html' }).end(rendered);
+        res
+          .status(status)
+          .set({
+            'Content-Type': 'text/html',
+            'Cache-Control': 'no-store, no-cache, must-revalidate',
+          })
+          .end(rendered);
       } catch (e) {
         vite.ssrFixStacktrace(e as Error);
         next(e);
       }
     });
   } else {
-    // PRODUCTION: Serve pre-rendered static assets (Brotli/Gzip first) and dynamic fallback
+    // PRODUCTION: Never long-cache sw.js, registerSW.js, manifest, or HTML documents
+    const setProdCacheHeaders = (res: ServerResponse, filePath: string) => {
+      if (/(?:^|\/)(?:sw\.js|registerSW\.js|workbox-[^/]+\.js)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      } else if (/\.html$/i.test(filePath) || /\.webmanifest$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      }
+    };
+
     app.use(expressStaticGzip(DIST_PATH, {
       enableBrotli: true,
       orderPreference: ['br', 'gz'],
+      index: false,
       serveStatic: {
-        index: 'index.html',
-        maxAge: '1y'
+        index: false,
+        maxAge: '1y',
+        setHeaders: setProdCacheHeaders,
       }
     }));
     app.use(express.static(DIST_PATH, { 
-      index: 'index.html',
-      maxAge: '1y'
+      index: false,
+      maxAge: '1y',
+      setHeaders: setProdCacheHeaders,
     }));
 
     app.use((req: Request, res: Response, next: NextFunction) => {
@@ -147,14 +211,26 @@ async function startServer() {
         const prerenderedPath = path.join(DIST_PATH, cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath, 'index.html');
         if (cleanPath !== '' && cleanPath !== '/' && fs.existsSync(prerenderedPath)) {
           const prerenderedHtml = fs.readFileSync(prerenderedPath, 'utf8');
-          return res.status(200).set({ 'Content-Type': 'text/html' }).end(prerenderedHtml);
+          return res
+            .status(200)
+            .set({
+              'Content-Type': 'text/html',
+              'Cache-Control': 'public, max-age=0, must-revalidate',
+            })
+            .end(prerenderedHtml);
         }
 
         const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
         const metadata = getSeoMetadata(req.path);
         const rendered = rewriteHtmlForSeo(html, metadata, true);
         const status = metadata.is404 ? 404 : 200;
-        res.status(status).set({ 'Content-Type': 'text/html' }).end(rendered);
+        res
+          .status(status)
+          .set({
+            'Content-Type': 'text/html',
+            'Cache-Control': 'public, max-age=0, must-revalidate',
+          })
+          .end(rendered);
       } catch (error) {
         console.error('Error serving route:', error);
         res.status(500).send('Internal Server Error');

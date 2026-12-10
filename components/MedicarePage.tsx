@@ -198,9 +198,6 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                 <div className="container mx-auto px-4 md:px-6 relative z-10">
                     <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
                         <div className="w-full md:w-7/12">
-                            <span className="inline-block bg-accent text-primary font-black text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4">
-                                {isEs ? '⚡ Período Abierto de Inscripción 2027 | Asesoría Licenciada en Florida' : '⚡ 2027 Open Enrollment Active | Licensed Florida Broker'}
-                            </span>
                             <h1 className="text-3xl md:text-5xl font-black font-heading mb-6 leading-tight">
                                 {isEs 
                                     ? 'Planes de Medicare Suplementario (Medigap) en Florida 2026–2027' 
@@ -714,11 +711,11 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
 
                             <div className="bg-white p-5 rounded-xl border border-gray-200">
                                 <span className="text-primary font-black text-xs uppercase tracking-wider block mb-1">AEP</span>
-                                <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Inscripción Anual (15 Oct – 7 Dic 2026)' : 'Annual Enrollment (Oct 15 – Dec 7, 2026)'}</h3>
+                                <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Inscripción Anual (15 Oct – 7 Dic)' : 'Annual Enrollment (Oct 15 – Dec 7)'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
-                                        ? 'Período anual de otoño (15 oct – 7 dic 2026) para modificar planes de medicamentos Parte D o Medicare Advantage con cobertura vigente desde el 1 de enero de 2027.' 
-                                        : 'Annual fall window (Oct 15 – Dec 7, 2026) to join, drop, or switch Medicare Advantage and Part D drug plans effective Jan 1, 2027.'}
+                                        ? 'Período anual de otoño (15 oct – 7 dic de cada año) para modificar planes de medicamentos Parte D o Medicare Advantage para el año siguiente.' 
+                                        : 'Annual fall window (Oct 15 – Dec 7 each year) to join, drop, or switch Medicare Advantage and Part D drug plans for the upcoming plan year.'}
                                 </p>
                             </div>
                         </div>

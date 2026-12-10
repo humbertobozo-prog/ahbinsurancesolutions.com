@@ -1367,7 +1367,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <h2>Verified Topic Clusters for Florida Seniors & Families</h2>
           <p>Every guide published in the AHB Insurance Solutions Knowledge Hub is authored and reviewed for regulatory clarity against CMS, IRS, and Florida Department of Financial Services (DFS) standards by independent broker Andres H. Bozo (NPN: 21228432; Gainesville, FL 32607 mailing/administrative address).</p>
           <ul>
-            <li><strong>Medicare Annual Enrollment (AEP Oct 15 – Dec 7, 2026):</strong> Clear preparation checklists ahead of December 7, 2026, covering 2026 vs. 2027 deductibles ($1,736/$1,776 Part A; $283/$292 Part B; $209.40/mo 2027 std. premium) alongside Part D prescription drug caps ($2,100 in 2026; $2,400 in 2027).</li>
+            <li><strong>Medicare Annual Enrollment (AEP Oct 15 – Dec 7 Annually):</strong> Year-round planning checklists covering 2026 vs. 2027 deductibles ($1,736/$1,776 Part A; $283/$292 Part B; $209.40/mo 2027 std. premium) alongside Part D prescription drug caps ($2,100 in 2026; $2,400 in 2027).</li>
             <li><strong>Final Expense & Burial Insurance:</strong> Comparing permanent $5,000 to $35,000 whole life policies against real Florida burial and cremation invoices without unexpected family debt.</li>
             <li><strong>IUL & Fixed Annuities:</strong> Unbiased breakdowns of how a contractual 0% index crediting floor interacts with internal policy charges, alongside IRS Section 7702 policy loan rules.</li>
           </ul>
@@ -1588,7 +1588,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <li><strong>Seguro de Gastos Finales y Entierro:</strong> Cotizaciones personalizadas de $5,000 a $35,000 sin costo por servicio de corretaje.</li>
           <li><strong>Vida Universal Indexada (IUL) y Anualidades Fijas:</strong> Revisión de objetivos patrimoniales, tasas vigentes y reglas fiscales aplicables.</li>
         </ul>
-        <p><strong>Cómo Funciona su Consulta Gratuita en Florida:</strong> Ya sea que revise planes Medicare 2026–2027 antes del cierre de AEP el 7 de diciembre de 2026 (tope Parte D de $2,100 en 2026 y $2,400 en 2027; Medigap Plan G/N), pólizas de Gastos Finales ($5,000–$35,000) o ilustraciones IUL, cada análisis se adapta a su condado en Florida (Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval o Alachua). Tenga a la mano su código postal, lista general de recetas y médicos preferidos (UF Health, Baptist Health, AdventHealth o Moffitt). Nunca vendemos sus datos a terceros ni cobramos honorarios de corretaje.</p>
+        <p><strong>Cómo Funciona su Consulta Gratuita en Florida:</strong> Ya sea que revise planes Medicare 2026–2027 (tope Parte D de $2,100 en 2026 y $2,400 en 2027; Medigap Plan G/N), pólizas de Gastos Finales ($5,000–$35,000) o ilustraciones IUL, cada análisis se adapta a su condado en Florida (Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval o Alachua). Tenga a la mano su código postal, lista general de recetas y médicos preferidos (UF Health, Baptist Health, AdventHealth o Moffitt). Nunca vendemos sus datos a terceros ni cobramos honorarios de corretaje.</p>
         <p><small>Aviso CMS: No ofrecemos todos los planes disponibles en su área. Comuníquese con <a href="https://www.medicare.gov/" target="_blank" rel="noopener noreferrer">Medicare.gov</a> o 1-800-MEDICARE para conocer todas las opciones.</small></p>
       </section>
     ` : `
@@ -1614,7 +1614,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <li><strong>Burial & Final Expense Quotes:</strong> Compare level-premium whole life options ($5,000–$35,000) across multiple licensed Florida carriers.</li>
           <li><strong>IUL & Fixed Annuities:</strong> Request transparent policy illustrations or multi-year fixed yield comparisons tailored to your retirement timeline.</li>
         </ul>
-        <p><strong>Service Scope & Cost:</strong> Consultations and multi-carrier comparisons carry zero service fees across all 67 Florida counties, including Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval, and Alachua County. Whether you prefer bilingual English/Spanish guidance by phone, video conference, or a scheduled local appointment ahead of the December 7, 2026 Medicare Annual Enrollment Period deadline ($2,100 Part D cap in 2026; $2,400 in 2027), every policy option and underwriting rule is explained step by step prior to enrollment. We never sell or share personal details with lead aggregators.</p>
+        <p><strong>Service Scope & Cost:</strong> Consultations and multi-carrier comparisons carry zero service fees across all 67 Florida counties, including Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval, and Alachua County. Whether you prefer bilingual English/Spanish guidance by phone, video conference, or a scheduled local appointment for 2026–2027 Medicare coverage ($2,100 Part D cap in 2026; $2,400 in 2027), every policy option and underwriting rule is explained step by step prior to enrollment. We never sell or share personal details with lead aggregators.</p>
         <p><small>CMS Notice: We do not offer every plan available in your area. Please contact <a href="https://www.medicare.gov/" target="_blank" rel="noopener noreferrer">Medicare.gov</a> or 1-800-MEDICARE to obtain information on all of your options.</small></p>
       </section>
     `;
@@ -2033,7 +2033,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <li><strong>Correcciones y Transparencia:</strong> Cualquier actualización normativa o corrección se fecha visiblemente con atribución al corredor principal Andrés H. Bozo (NPN 21228432). Para reportar observaciones, comuníquese al <a href="tel:+13522258389">(352) 225-8389</a> o <a href="mailto:andreshbozo@ahbinsurancesolutions.com">andreshbozo@ahbinsurancesolutions.com</a>.</li>
         </ul>
         <h3>Ciclo de Revisión Anual y Aviso Regulatorio</h3>
-        <p>Cada otoño previo al Periodo Anual de Inscripción de Medicare (AEP, que culmina el 7 de diciembre de 2026), auditamos nuestras guías de Florida para actualizar límites federales, normas de suscripción de vida entera y divulgaciones de cumplimiento sin prometer aprobaciones automáticas ni rendimientos garantizados fuera de contrato.</p>
+        <p>Cada otoño previo al Periodo Anual de Inscripción de Medicare (AEP, del 15 de octubre al 7 de diciembre cada año), auditamos nuestras guías de Florida para actualizar límites federales, normas de suscripción de vida entera y divulgaciones de cumplimiento sin prometer aprobaciones automáticas ni rendimientos garantizados fuera de contrato.</p>
       </section>
     ` : `
       <header>
@@ -2051,7 +2051,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <li><strong>Corrections & Transparency:</strong> Published and last-modified dates alongside author credentials (Andres H. Bozo, NPN 21228432) appear on guides across our site. Direct feedback or correction inquiries may be sent to <a href="mailto:andreshbozo@ahbinsurancesolutions.com">andreshbozo@ahbinsurancesolutions.com</a> or <a href="tel:+13522258389">+1 (352) 225-8389</a>.</li>
         </ul>
         <h3>Annual Regulatory Review Cadence & Consumer Standards</h3>
-        <p>Prior to each Medicare Annual Enrollment Period (closing December 7, 2026), our team audits all Florida insurance guides, county city pages, blog comparisons, and rate tables to verify accurate CMS cost-sharing figures, Florida Department of Financial Services licensing disclosures, and clear underwriting expectations without exaggerated return claims. Every review is signed off by licensed Florida broker Andres H. Bozo (NPN 21228432).</p>
+        <p>Prior to each Medicare Annual Enrollment Period (Oct 15 – Dec 7 annually), our team audits all Florida insurance guides, county city pages, blog comparisons, and rate tables to verify accurate CMS cost-sharing figures, Florida Department of Financial Services licensing disclosures, and clear underwriting expectations without exaggerated return claims. Every review is signed off by licensed Florida broker Andres H. Bozo (NPN 21228432).</p>
       </section>
     `;
   }
@@ -2323,7 +2323,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             <h2>Orientación Bilingüe en Orlando, Kissimmee y Condado de Orange</h2>
             <p>Las familias y adultos mayores de Orlando, Kissimmee, Lake Nona y Winter Park enfrentan decisiones importantes de salud y retiro entre redes hospitalarias locales como AdventHealth Orlando y Orlando Health. Como broker independiente completamente bilingüe (español e inglés), Andrés H. Bozo explica cada término de su cobertura con claridad y sin intermediarios ni costos de corretaje.</p>
             <ul>
-              <li><strong>Medicare Suplementario y Advantage (2026–2027):</strong> Revisión de Medigap Plan G y Plan N, deducible de Parte B ($283 en 2026; $292 en 2027 con prima estándar de $209.40/mes), deducible de Parte A ($1,736 en 2026; $1,776 en 2027) y tope de medicamentos Parte D ($2,100 en 2026; $2,400 en 2027) antes del cierre del AEP el 7 de diciembre de 2026.</li>
+              <li><strong>Medicare Suplementario y Advantage (2026–2027):</strong> Revisión de Medigap Plan G y Plan N, deducible de Parte B ($283 en 2026; $292 en 2027 con prima estándar de $209.40/mes), deducible de Parte A ($1,736 en 2026; $1,776 en 2027) y tope de medicamentos Parte D ($2,100 en 2026; $2,400 en 2027).</li>
               <li><strong>Seguro de Gastos Finales:</strong> Pólizas permanentes de vida entera ($5,000 a $35,000) con primas niveladas sujetas a contrato y emisión simplificada para muchas solicitudes.</li>
               <li><strong>Vida Universal Indexada (IUL) y Anualidades Fijas:</strong> Estrategias patrimoniales explicando claramente tanto el piso contractual del 0% como los cargos administrativos aplicables.</li>
             </ul>
@@ -2331,8 +2331,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <section>
             <h2>Preguntas Frecuentes en Orlando y Kissimmee</h2>
             <dl>
-              <dt><strong>¿Cuál es la fecha límite clave del periodo AEP de Medicare?</strong></dt>
-              <dd>El Periodo Anual de Inscripción (AEP) culmina el 7 de diciembre de 2026 para cambios efectivos a partir del 1 de enero de 2027, incluyendo cobertura de recetas Parte D (tope de $2,100 en 2026 y $2,400 en 2027) y el tope legal federal Advantage en red ($9,250 en 2026 y $9,850 en 2027; cada plan puede fijar un límite menor).</dd>
+              <dt><strong>¿Cuál es el calendario anual del periodo AEP de Medicare?</strong></dt>
+              <dd>El Periodo Anual de Inscripción (AEP) se celebra cada año del 15 de octubre al 7 de diciembre para cambios efectivos a partir del 1 de enero siguiente, incluyendo cobertura de recetas Parte D (tope de $2,100 en 2026 y $2,400 en 2027) y el tope legal federal Advantage en red ($9,250 en 2026 y $9,850 en 2027; cada plan puede fijar un límite menor).</dd>
               <dt><strong>¿Tiene algún costo hablar en español con Andrés Bozo?</strong></dt>
               <dd>Ninguno. Nuestra asesoría y comparativa independiente entre aseguradoras licenciadas en Florida es 100% gratuita para usted.</dd>
             </dl>
@@ -2352,7 +2352,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
             <h2>English & Spanish Brokerage for Orlando, Kissimmee & Orange County</h2>
             <p>Retirees and bilingual households across Orlando, Kissimmee, Lake Nona, and Winter Park rely on major regional healthcare systems including AdventHealth Orlando and Orlando Health. Independent licensed broker Andres H. Bozo works directly in both English and Spanish—eliminating translation barriers and broker fees so you understand deductibles, networks, and policy provisions before enrolling.</p>
             <ul>
-              <li><strong>2026–2027 Medicare Plan Reviews:</strong> Side-by-side Medigap Plan G & Plan N comparisons alongside Part D formulary checks covering the Part B deductible ($283 in 2026; $292 in 2027 with $209.40/mo 2027 standard premium), Part A deductible ($1,736 in 2026; $1,776 in 2027), and $2,100 / $2,400 Part D prescription caps ahead of December 7, 2026 AEP.</li>
+              <li><strong>2026–2027 Medicare Plan Reviews:</strong> Side-by-side Medigap Plan G & Plan N comparisons alongside Part D formulary checks covering the Part B deductible ($283 in 2026; $292 in 2027 with $209.40/mo 2027 standard premium), Part A deductible ($1,736 in 2026; $1,776 in 2027), and $2,100 / $2,400 Part D prescription caps.</li>
               <li><strong>Burial & Final Expense Coverage:</strong> Permanent whole life options ($5,000–$35,000) with locked issue-age rates and simplified underwriting where eligible.</li>
               <li><strong>IUL & Fixed Annuity Guidance:</strong> Clear explanations of contractual 0% index crediting floors, policy charges, and IRS Section 7702 rules.</li>
             </ul>
@@ -2360,8 +2360,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <section>
             <h2>Orlando & Central Florida Insurance FAQs</h2>
             <dl>
-              <dt><strong>When does the Medicare Annual Enrollment Period (AEP) end?</strong></dt>
-              <dd>AEP runs through December 7, 2026 for plan elections taking effect on January 1, 2027, including Part D prescription caps ($2,100 in 2026; $2,400 in 2027) and CMS mandatory Advantage in-network MOOP ceilings ($9,250 in 2026; $9,850 in 2027; plans may set lower limits).</dd>
+              <dt><strong>When does the Medicare Annual Enrollment Period (AEP) take place?</strong></dt>
+              <dd>AEP runs every year from October 15 through December 7 for plan elections taking effect on January 1 of the following year, including Part D prescription caps ($2,100 in 2026; $2,400 in 2027) and CMS mandatory Advantage in-network MOOP ceilings ($9,250 in 2026; $9,850 in 2027; plans may set lower limits).</dd>
               <dt><strong>Do I pay higher premiums when working with bilingual broker Andres Bozo?</strong></dt>
               <dd>No. Florida insurance rates are regulated and identical whether you apply directly or work with our licensed agency at zero broker service fee.</dd>
             </dl>

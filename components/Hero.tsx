@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import type { TranslationContent } from '../types';
 import { Image } from './Image';
 
@@ -41,11 +40,6 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
             <div id="main-content" className="container mx-auto px-4 sm:px-6 md:px-8 pt-2.5 pb-4 sm:pt-3 sm:pb-5 md:pt-4 md:pb-6 lg:pt-5 lg:pb-7 flex flex-col lg:flex-row items-center gap-5 lg:gap-8 xl:gap-10">
                 
                 <div className="w-full lg:w-7/12 z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
-                    <div className="inline-flex items-center gap-2 bg-primary text-accent px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider mb-3 shadow-xs border border-accent/40">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-                        <span>{language === 'es' ? 'Inscripción Abierta Medicare (15 Oct – 7 Dic 2026 · Cobertura 2027)' : 'Active: Medicare Open Enrollment (Oct 15 – Dec 7, 2026 · 2027 Plans)'}</span>
-                    </div>
-
                     <h1 id="hero-heading" className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-[3.25rem] font-black font-heading text-primary mb-3 leading-[1.12] tracking-tight">
                         {content.heading}
                     </h1>
@@ -133,7 +127,9 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
                             className="inline-flex items-center justify-center bg-accent text-primary border-b-4 border-primary/20 hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none px-7 sm:px-9 py-3 sm:py-3.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 group shrink-0" 
                         >
                             <span>{content.cta.replace(/➔|->|▯/g, '').trim()}</span>
-                            <ArrowRight className="w-5 h-5 ml-2.5 transform group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                            <svg className="w-5 h-5 ml-2.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14m-6-6 6 6-6 6" />
+                            </svg>
                         </a>
 
                         <div className="flex items-center gap-3 text-dark-gray font-bold">

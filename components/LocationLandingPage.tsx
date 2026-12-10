@@ -45,7 +45,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                         : "2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.",
                     heading: activeLang === 'es' ? "Seguro Medicare en Florida 2026–2027" : "Medicare Supplement Insurance in Florida",
                     subheading: activeLang === 'es' 
-                        ? "Asesoría especializada 100% en español para la comunidad hispana de Florida. Comparamos opciones de Suplementos de Medicare (Medigap Plan G y N) para cobertura 2026 y la transición AEP 2027." 
+                        ? "Asesoría especializada 100% en español para la comunidad hispana de Florida. Comparamos opciones de Suplementos de Medicare (Medigap Plan G y N) para cobertura 2026–2027." 
                         : "Florida Seniors: Compare monthly rates for Medicare Supplement (Medigap) Plan G & Plan N with nationwide provider flexibility.",
                     highlights: activeLang === 'es' ? [
                         { title: "Planes Medigap Plan G y Plan N", desc: "Compare coberturas y primas sin sorpresas ni costos ocultos en Florida." },
@@ -54,7 +54,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                     ] : [
                         { title: "Medigap Plan G & N Comparison", desc: "Compare Plan G and Plan N premiums side-by-side across top Florida carriers." },
                         { title: "Nationwide Provider Flexibility", desc: "See any provider nationwide who accepts Medicare assignment, subject to Medicare and Medigap rules." },
-                        { title: "CMS 2026–2027 Clarity", desc: "Compare 2026 vs. 2027 Part B ($283/$292) & Part D ($2,100/$2,400) rules before Dec 7, 2026." }
+                        { title: "CMS 2026–2027 Clarity", desc: "Compare 2026 vs. 2027 Part B ($283/$292) & Part D ($2,100/$2,400) CMS cost-sharing rules." }
                     ]
                 };
             case '/final-expense-miami':
@@ -357,21 +357,21 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
         return activeLang === 'es' ? {
             heading: 'Asesoría Bilingüe en Florida Central (2026–2027) y Comparativa de Redes',
             paragraphs: [
-                'En Orlando, Kissimmee, Lake Nona y Winter Park, elegir correctamente entre sistemas como AdventHealth Orlando y Orlando Health depende de revisar redes médicas, deducibles vigentes y formularios de medicamentos antes del 7 de diciembre de 2026. Para 2026, Medicare contempla un deducible de Parte B de $283, prima estándar de $202.90/mes, deducible hospitalario Parte A de $1,736, tope Parte D de $2,100 y tope máximo federal Advantage en red de $9,250; para cobertura 2027, CMS estableció un deducible Parte B de $292, prima estándar Parte B de $209.40/mes, deducible Parte A de $1,776, tope Parte D de $2,400 y tope máximo federal Advantage en red de $9,850 (cada plan puede fijar un límite menor).',
+                'En Orlando, Kissimmee, Lake Nona y Winter Park, elegir correctamente entre sistemas como AdventHealth Orlando y Orlando Health depende de revisar redes médicas, deducibles vigentes y formularios de medicamentos bajo las reglas 2026–2027. Para 2026, Medicare contempla un deducible de Parte B de $283, prima estándar de $202.90/mes, deducible hospitalario Parte A de $1,736, tope Parte D de $2,100 y tope máximo federal Advantage en red de $9,250; para cobertura 2027, CMS estableció un deducible Parte B de $292, prima estándar Parte B de $209.40/mes, deducible Parte A de $1,776, tope Parte D de $2,400 y tope máximo federal Advantage en red de $9,850 (cada plan puede fijar un límite menor).',
                 'Para quienes buscan protección familiar y planificación de retiro, comparamos pólizas permanentes de Gastos Finales ($5,000–$35,000), Dental y Visión, Anualidades Fijas e IUL con explicaciones transparentes de cargos contractuales y sin honorarios de corretaje. Aviso CMS: No ofrecemos todos los planes disponibles en su área; visite Medicare.gov o llame al 1-800-MEDICARE para conocer todas sus opciones.'
             ],
             faqs: [
-                { q: '¿Cuál es la fecha límite clave del periodo AEP de Medicare?', a: 'El Periodo Anual de Inscripción (AEP) culmina el 7 de diciembre de 2026 (y cada año del 15 de octubre al 7 de diciembre) para cambios efectivos el 1 de enero de 2027.' },
+                { q: '¿Cuál es el calendario anual del periodo AEP de Medicare?', a: 'El Periodo Anual de Inscripción (AEP) se celebra cada año del 15 de octubre al 7 de diciembre para cambios efectivos el 1 de enero del año siguiente.' },
                 { q: '¿Tiene algún costo hablar en español con Andrés Bozo en Orlando o Kissimmee?', a: 'Ninguno. Nuestra asesoría y comparativa independiente entre aseguradoras licenciadas en Florida es 100% gratuita para usted.' }
             ]
         } : {
             heading: 'Central Florida Bilingual Medicare & Life Planning (2026–2027 Guide)',
             paragraphs: [
-                'Across Orlando, Kissimmee, Lake Nona, and Winter Park, coordinating coverage around AdventHealth Orlando and Orlando Health begins with verifying hospital acceptance, prescription formularies, and out-of-pocket caps before December 7, 2026. For 2026, CMS sets the Part B deductible at $283 ($202.90/mo standard premium), Part A deductible at $1,736, Part D Rx cap at $2,100, and mandatory Advantage in-network MOOP ceiling at $9,250; for 2027 coverage, CMS finalized a $292 Part B deductible, $209.40/mo Part B standard premium, $1,776 Part A deductible, $2,400 Part D cap, and $9,850 federal Advantage MOOP ceiling (individual plans may set lower limits).',
+                'Across Orlando, Kissimmee, Lake Nona, and Winter Park, coordinating coverage around AdventHealth Orlando and Orlando Health begins with verifying hospital acceptance, prescription formularies, and out-of-pocket caps under 2026–2027 rules. For 2026, CMS sets the Part B deductible at $283 ($202.90/mo standard premium), Part A deductible at $1,736, Part D Rx cap at $2,100, and mandatory Advantage in-network MOOP ceiling at $9,250; for 2027 coverage, CMS finalized a $292 Part B deductible, $209.40/mo Part B standard premium, $1,776 Part A deductible, $2,400 Part D cap, and $9,850 federal Advantage MOOP ceiling (individual plans may set lower limits).',
                 'Beyond Medicare, bilingual consultations cover permanent Final Expense policies ($5,000–$35,000), Senior Dental & Vision plans, Fixed Annuities, and IUL policies with transparent explanations of policy charges and zero broker fees. CMS Notice: We do not offer every plan available in your area; please contact Medicare.gov or 1-800-MEDICARE for information on all your options.'
             ],
             faqs: [
-                { q: 'When does the Medicare Annual Enrollment Period (AEP) end?', a: 'AEP runs from October 15 through December 7, 2026 for 2027 coverage changes taking effect on January 1, 2027.' },
+                { q: 'When does the Medicare Annual Enrollment Period (AEP) take place?', a: 'AEP runs every year from October 15 through December 7 for plan changes taking effect on January 1 of the following year.' },
                 { q: 'Do I pay higher premiums when working with bilingual broker Andres Bozo?', a: 'No. Florida insurance rates are regulated and identical whether you enroll directly or through our agency at zero service fee.' }
             ]
         };

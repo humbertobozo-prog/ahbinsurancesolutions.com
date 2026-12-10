@@ -801,8 +801,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
             </h2>
             <p>
               {isEs
-                ? 'Ya sea que compare planes de Medicare 2026–2027 antes del cierre de AEP el 7 de diciembre de 2026, evalúe pólizas de Gastos Finales ($5,000 a $35,000) o revise ilustraciones de Vida Universal Indexada (IUL) y anualidades fijas, cada análisis se prepara de forma individual según su condado en Florida (Alachua, Marion, Lake, Putnam, Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval y los 67 condados).'
-                : 'Whether you are comparing 2026–2027 Medicare plans ahead of the December 7, 2026 Annual Enrollment Period deadline, evaluating Final Expense whole life policies ($5,000–$35,000), or reviewing Indexed Universal Life (IUL) and fixed annuity illustrations, every consultation is tailored to your Florida county, budget, and health profile.'}
+                ? 'Ya sea que compare planes de Medicare 2026–2027, evalúe pólizas de Gastos Finales ($5,000 a $35,000) o revise ilustraciones de Vida Universal Indexada (IUL) y anualidades fijas, cada análisis se prepara de forma individual según su condado en Florida (Alachua, Marion, Lake, Putnam, Miami-Dade, Broward, Palm Beach, Orange, Hillsborough, Duval y los 67 condados).'
+                : 'Whether you are comparing 2026–2027 Medicare plans, evaluating Final Expense whole life policies ($5,000–$35,000), or reviewing Indexed Universal Life (IUL) and fixed annuity illustrations, every consultation is tailored to your Florida county, budget, and health profile.'}
             </p>
             <ul className="list-disc pl-5 space-y-2 text-xs md:text-sm">
               <li>

@@ -58,9 +58,8 @@ const EditorialPolicyPage = React.lazy(() => import('./components/EditorialPolic
 const AdminLeadsPage = React.lazy(() => import('./components/AdminLeadsPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
 
-import { Services } from './components/Services';
-import { AboutUs } from './components/AboutUs';
-
+const Services = React.lazy(() => import('./components/Services'));
+const AboutUs = React.lazy(() => import('./components/AboutUs'));
 const WhyChooseUs = React.lazy(() => import('./components/WhyChooseUs'));
 const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const TrustBadges = React.lazy(() => import('./components/TrustBadges'));
@@ -335,14 +334,18 @@ const App: React.FC = () => {
                 </div>
                 
                 <ErrorBoundary componentName="Services">
-                    <Services 
-                        content={content.services} 
-                        language={language} 
-                    />
+                    <Suspense fallback={<div className="min-h-[680px] bg-light-gray" />}>
+                        <Services 
+                            content={content.services} 
+                            language={language} 
+                        />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="AboutUs">
-                    <AboutUs content={content.aboutUs} common={content.common} priority={true} />
+                    <Suspense fallback={<div className="min-h-[620px] bg-white" />}>
+                        <AboutUs content={content.aboutUs} common={content.common} priority={false} />
+                    </Suspense>
                 </ErrorBoundary>
 
                 <ErrorBoundary componentName="WhyChooseUs">
