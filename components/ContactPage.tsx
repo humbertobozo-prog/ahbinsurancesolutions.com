@@ -293,7 +293,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
   };
 
   return (
-    <div className="bg-white min-h-screen text-dark-gray font-sans pb-16">
+    <div className="bg-white min-h-screen text-dark-gray font-sans pb-24 md:pb-16">
       <SEOHead
         title={title}
         description={description}
@@ -320,7 +320,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
               {isEs ? 'Hablar con Andrés Bozo' : 'Talk With Andres Bozo'}
             </span>
           </div>
-          <span className="text-gray-500 font-semibold">
+          <span className="text-gray-700 font-semibold">
             {isEs
               ? 'Andrés H. Bozo · NPN 21228432 · Actualizado: 18 Nov 2026'
               : 'Andres H. Bozo · NPN 21228432 · Updated: Nov 18, 2026'}
@@ -362,10 +362,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-accent shrink-0 group-hover:scale-105 transition-transform bg-slate-100">
                 <img
                   src="/andresbozoofi-sm.webp"
-                  alt="Andres H. Bozo"
+                  alt={isEs ? 'Andrés H. Bozo, broker independiente de seguros en Florida (NPN 21228432)' : 'Andres H. Bozo, independent licensed Florida insurance broker (NPN 21228432)'}
                   className="w-full h-full object-cover"
                   width="48"
                   height="48"
+                  loading="eager"
+                  decoding="async"
                 />
               </div>
               <div className="text-left">
@@ -720,7 +722,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                       </div>
                     )}
 
-                    <p className="text-[11px] text-gray-500 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
+                    <p className="text-[11px] text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
                       {content.contactForm.steps[3].legalText}
                     </p>
 
@@ -731,11 +733,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     >
                       {directStatus === 'loading'
                         ? isEs
-                          ? 'Enviando Mensaje...'
-                          : 'Sending Message...'
+                          ? 'Enviando Solicitud...'
+                          : 'Sending Request...'
                         : isEs
-                        ? 'Enviar Mensaje a Andrés ➔'
-                        : 'Send Message to Andres ➔'}
+                        ? 'Solicitar Asesoría con Andrés ➔'
+                        : 'Send & Request Consultation ➔'}
                     </button>
                   </form>
                 </>

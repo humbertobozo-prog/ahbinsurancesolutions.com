@@ -296,7 +296,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                         </div>
 
                         <div className="mt-8 pt-6 border-t border-white/10 text-center">
-                            <p className="text-gray-400 text-xs font-black uppercase tracking-widest mb-2">Direct Contact</p>
+                            <p className="text-gray-200 text-xs font-black uppercase tracking-widest mb-2">Direct Contact</p>
                             <a href="tel:+13522258389" className="text-xl font-black text-accent tracking-tighter">+1 (352) 225-8389</a>
                         </div>
                     </nav>

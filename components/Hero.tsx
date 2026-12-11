@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
                             href="#contact"
                             onClick={(e) => handleNavClick(e, 'contact')}
                             aria-label={`${content.cta.replace(/➔|->|▯/g, '').trim()} - Medicare, Final Expense & IUL Florida`}
-                            className="inline-flex items-center justify-center bg-accent text-primary border-b-4 border-primary/20 hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none px-7 sm:px-9 py-3 sm:py-3.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 group shrink-0" 
+                            className="inline-flex items-center justify-center min-h-[48px] bg-accent text-primary border-b-4 border-primary/20 hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none px-7 sm:px-9 py-3.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 group shrink-0" 
                         >
                             <span>{content.cta.replace(/➔|->|▯/g, '').trim()}</span>
                             <svg className="w-5 h-5 ml-2.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

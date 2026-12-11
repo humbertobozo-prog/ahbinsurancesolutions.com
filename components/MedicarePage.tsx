@@ -237,7 +237,9 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                     containerClassName="w-full h-full"
                                     width="800"
                                     height="600"
-                                    loading="lazy"
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="sync"
                                     sources={[{
                                         type: "image/webp",
                                         srcSet: `${imageSm} 480w, ${imageMd} 800w, ${imageLg} 1200w`,
@@ -541,11 +543,11 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                 <span className="text-amber-700 font-bold text-base leading-none mt-0.5" aria-hidden="true">ℹ</span>
                                 <div className="space-y-2">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <h4 className="font-bold text-amber-950 text-xs md:text-sm">
+                                        <h3 className="font-bold text-amber-950 text-xs md:text-sm">
                                             {isEs 
                                                 ? '*Aviso Legal y Factores de Tarificación de Medigap en Florida:' 
                                                 : '*Pricing Disclaimer & Medigap Rating Factors in Florida:'}
-                                        </h4>
+                                        </h3>
                                         <span className="inline-block px-2 py-0.5 bg-amber-100/90 text-amber-900 text-[11px] font-semibold rounded border border-amber-300/60">
                                             {isEs ? 'Actualizado: 20 Nov 2026' : 'Updated: Nov 20, 2026'}
                                         </span>
@@ -690,7 +692,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="bg-white p-5 rounded-xl border border-gray-200">
-                                <span className="text-accent font-black text-xs uppercase tracking-wider block mb-1">IEP</span>
+                                <span className="text-[#8A6000] font-black text-xs uppercase tracking-wider block mb-1">IEP</span>
                                 <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Período Inicial (7 Meses)' : 'Initial Enrollment (7 Months)'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
@@ -739,7 +741,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                             className="w-full text-left p-5 md:p-6 font-bold text-primary hover:text-secondary flex justify-between items-center gap-4 cursor-pointer focus:outline-none"
                                         >
                                             <span className="text-base md:text-lg">{faq.q}</span>
-                                            <span className="text-2xl font-black text-accent shrink-0">
+                                            <span className="text-2xl font-black text-[#8A6000] shrink-0">
                                                 {isOpen ? '−' : '+'}
                                             </span>
                                         </button>

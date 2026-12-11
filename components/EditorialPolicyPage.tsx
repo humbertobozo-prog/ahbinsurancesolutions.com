@@ -14,10 +14,32 @@ export const EditorialPolicyPage: React.FC<EditorialPolicyPageProps> = ({ langua
     const content = translations[language];
     const isEs = language === 'es';
     
-    const seoTitle = `${content.editorialPolicy.title} | AHB`;
+    const baseUrl = 'https://www.ahbinsurancesolutions.com';
+    const seoTitle = isEs
+        ? 'Política Editorial y Estándares | AHB'
+        : 'Editorial Policy & Review Standards | AHB';
     const seoDescription = isEs
         ? 'Política editorial y revisión independiente de guías de Medicare, Gastos Finales e IUL en Florida por Andrés H. Bozo (NPN 21228432).'
         : 'Editorial review standards and Florida licensing disclosures for Medicare, Final Expense, and IUL guides by Andres H. Bozo (NPN 21228432).';
+
+    const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": isEs ? "Inicio" : "Home",
+                "item": `${baseUrl}${isEs ? '/es' : '/'}`
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": content.editorialPolicy.title,
+                "item": `${baseUrl}${isEs ? '/es/politica-editorial' : '/editorial-policy'}`
+            }
+        ]
+    };
 
     return (
         <div className="bg-white text-dark-gray font-sans flex flex-col min-h-screen">
@@ -29,11 +51,12 @@ export const EditorialPolicyPage: React.FC<EditorialPolicyPageProps> = ({ langua
                 ogImageAlt={content.editorialPolicy.title}
                 datePublished="2024-10-20"
                 dateModified="2026-10-27"
+                schema={breadcrumbSchema}
             />
             <Header content={content.header} currentLang={language} setLanguage={setLanguage} />
             <main className="flex-grow pt-16 pb-20 container mx-auto px-6 max-w-4xl">
                 <h1 className="text-4xl font-black mb-4">{content.editorialPolicy.title}</h1>
-                <p className="text-xs font-semibold text-gray-500 mb-8 border-b border-gray-200 pb-4">
+                <p className="text-xs font-semibold text-gray-600 mb-8 border-b border-gray-200 pb-4">
                     {isEs
                         ? 'Por Andrés H. Bozo, Broker Licenciado en Florida (NPN 21228432) · Publicado: 20 Oct 2024 · Actualizado: 27 Oct 2026'
                         : 'By Andres H. Bozo, Licensed Florida Broker (NPN 21228432) · Published: Oct 20, 2024 · Updated: Oct 27, 2026'}

@@ -249,7 +249,9 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                                     containerClassName="w-full h-full"
                                     width="800"
                                     height="600"
-                                    loading="lazy"
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="sync"
                                 />
                             </div>
                         </div>
@@ -284,7 +286,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                             </div>
 
                             <div className="bg-light-gray p-6 rounded-2xl border border-gray-200">
-                                <span className="text-accent font-black text-2xl block mb-2">02.</span>
+                                <span className="text-[#8A6000] font-black text-2xl block mb-2">02.</span>
                                 <h3 className="font-bold text-primary mb-2 text-base">{isEs ? 'Participación en Mercados Alcistas' : 'Upside Growth Potential'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
@@ -407,7 +409,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                                 </tbody>
                             </table>
                         </div>
-                        <p className="text-[11px] text-gray-500 mt-4 italic">
+                        <p className="text-[11px] text-gray-700 mt-4 italic">
                             {isEs 
                                 ? '*Nota importante de compliance: Los préstamos sobre póliza reducen el valor neto y el beneficio por fallecimiento, y acumulan intereses. Si la póliza caduca con préstamos pendientes que superen las primas pagadas, el saldo en exceso se vuelve gravable como ingreso ordinario.' 
                                 : '*Important compliance note: Policy loans reduce net cash value and death benefit, and accrue interest. If a policy lapses with outstanding loans exceeding the cumulative premiums paid, the excess loan balance becomes taxable ordinary income.'}
@@ -566,7 +568,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                                             className="w-full text-left p-5 md:p-6 font-bold text-primary hover:text-secondary flex justify-between items-center gap-4 cursor-pointer focus:outline-none"
                                         >
                                             <span className="text-base md:text-lg">{faq.q}</span>
-                                            <span className="text-2xl font-black text-accent shrink-0">
+                                            <span className="text-2xl font-black text-[#8A6000] shrink-0">
                                                 {isOpen ? '−' : '+'}
                                             </span>
                                         </button>

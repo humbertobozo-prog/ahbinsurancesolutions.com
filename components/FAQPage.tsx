@@ -77,7 +77,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
     };
 
     return (
-        <div className="bg-white min-h-screen text-dark-gray font-sans">
+        <div className="bg-white min-h-screen text-dark-gray font-sans pb-24 md:pb-0">
             <SEOHead 
                 title={title}
                 description={description}
@@ -101,7 +101,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                             {isEs ? 'Preguntas Frecuentes' : 'FAQ'}
                         </span>
                     </div>
-                    <span className="text-xs text-gray-500 font-semibold">
+                    <span className="text-xs text-gray-700 font-semibold">
                         {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026 (2026–2027 AEP)' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026 (2026–2027 AEP)'}
                     </span>
                 </div>
@@ -139,7 +139,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                         {searchTerm && (
                             <button 
                                 onClick={() => setSearchTerm('')}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-600 bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-700 hover:text-primary bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded"
                             >
                                 {isEs ? 'Borrar' : 'Clear'}
                             </button>
@@ -169,7 +169,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
 
             {/* FAQs Accordion Section */}
             <section className="py-12 md:py-16 container mx-auto px-4 md:px-6 max-w-4xl min-h-[600px]">
-                <div className="mb-6 flex items-center justify-between text-xs text-gray-500 font-semibold">
+                <div className="mb-6 flex items-center justify-between text-xs text-gray-700 font-semibold">
                     <span>
                         {isEs 
                             ? `Mostrando ${filteredFaqs.length} de ${faqs.length} preguntas` 
@@ -234,7 +234,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language, onOpenQuote }) => {
                             <p className="text-gray-600 font-bold mb-2">
                                 {isEs ? 'No se encontraron preguntas para su búsqueda.' : 'No matching questions found.'}
                             </p>
-                            <p className="text-xs text-gray-500 mb-4">
+                            <p className="text-xs text-gray-600 mb-4">
                                 {isEs ? 'Intente con otros términos o consulte directamente con nuestro broker.' : 'Try different keywords or ask our licensed broker directly.'}
                             </p>
                             <button

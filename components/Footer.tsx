@@ -57,7 +57,7 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                         </div>
                     </div>
                     <div className="lg:col-span-3">
-                        <h3 className="font-bold font-heading text-lg mb-4 text-white uppercase tracking-wider">{content.linksTitle}</h3>
+                        <h2 className="font-bold font-heading text-lg mb-4 text-white uppercase tracking-wider">{content.linksTitle}</h2>
                         <ul className="space-y-1.5 text-xs font-bold uppercase tracking-wider">
                             <li><a href="/medicare-florida" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/medicare-florida'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }} className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block">Medicare Plan G & N</a></li>
                             <li><a href="/final-expense" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/final-expense'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }} className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block">Final Expense / Burial</a></li>
@@ -110,7 +110,7 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                         </ul>
                     </div>
                     <div className="lg:col-span-2">
-                        <h3 className="font-bold font-heading text-lg mb-4 text-accent uppercase tracking-wider">En Español</h3>
+                        <h2 className="font-bold font-heading text-lg mb-4 text-accent uppercase tracking-wider">En Español</h2>
                         <ul className="space-y-1.5 text-xs font-bold uppercase tracking-wider">
                             <li><a href="/es" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/es'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }} className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block">Seguros Florida</a></li>
                             <li><a href="/es/seguro-medicare-florida" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/es/seguro-medicare-florida'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }} className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block">Medicare Medigap</a></li>
@@ -162,7 +162,7 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                         </ul>
                     </div>
                     <div className="lg:col-span-3">
-                        <h3 className="font-heading font-bold text-lg mb-4 text-white uppercase tracking-wider">{content.contactTitle}</h3>
+                        <h2 className="font-heading font-bold text-lg mb-4 text-white uppercase tracking-wider">{content.contactTitle}</h2>
                         <ul className="space-y-3 text-gray-200">
                             <li>
                                 <div className="flex items-start p-1">
@@ -214,9 +214,9 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
 
                         {/* Social Media Links relocated directly under Email */}
                         <div className="pt-4 mt-3 border-t border-white/15">
-                            <h4 className="font-bold font-heading text-xs mb-3 text-accent uppercase tracking-wider">
+                            <h3 className="font-bold font-heading text-xs mb-3 text-accent uppercase tracking-wider">
                                 {content.followUsTitle}
-                            </h4>
+                            </h3>
                             <ul className="space-y-2.5">
                                 <li>
                                     <a 

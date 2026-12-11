@@ -483,7 +483,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                                     href="#contact" 
                                     className="inline-flex justify-center items-center bg-accent text-primary text-lg font-black px-8 py-5 rounded-xl uppercase tracking-widest hover:bg-[#FFB81C] hover:scale-105 active:scale-95 transition-all shadow-xl group"
                                 >
-                                    <span>{activeLang === 'es' ? 'Hablar con Andrés' : 'Talk With Andres'}</span>
+                                    <span>{activeLang === 'es' ? 'Solicitar Cotización Gratis' : 'Request Free Quote'}</span>
                                     <ArrowRight className="w-5 h-5 ml-2.5 transform group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                                 </a>
                                 <a 
@@ -520,7 +520,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                             {details.highlights.map((item, index) => (
                                 <div key={index} className="bg-white p-8 md:p-10 rounded-[1.5rem] shadow-md border border-gray-100 flex flex-col justify-between hover:scale-[1.02] transition-transform">
                                     <div>
-                                        <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6">
+                                        <div className="w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center text-[#8A6000] mb-6">
                                             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                                                 <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
                                             </svg>
@@ -528,13 +528,13 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                                         <h3 className="text-xl md:text-2xl font-black text-primary mb-3 leading-tight">
                                             {item.title}
                                         </h3>
-                                        <p className="text-base text-gray-600 font-semibold leading-relaxed">
+                                        <p className="text-base text-gray-700 font-semibold leading-relaxed">
                                             {item.desc}
                                         </p>
                                     </div>
                                     <div className="mt-8 pt-4 border-t border-gray-100">
-                                        <a href="#contact" className="text-xs font-black uppercase text-accent tracking-widest hover:text-[#FFB81C]">
-                                            {activeLang === 'es' ? 'Verificar Cobertura ➔' : 'Verify Coverage ➔'}
+                                        <a href="#contact" className="text-xs font-black uppercase text-primary tracking-widest underline decoration-accent decoration-2 underline-offset-4 hover:text-secondary transition-colors">
+                                            {activeLang === 'es' ? 'Solicitar Cotización ➔' : 'Request Free Quote ➔'}
                                         </a>
                                     </div>
                                 </div>

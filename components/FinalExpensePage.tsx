@@ -539,9 +539,9 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         </p>
                         <div className="space-y-3 text-xs md:text-sm">
                             <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-                                <h4 className="font-bold text-primary mb-1">
+                                <h3 className="font-bold text-primary mb-1">
                                     {isEs ? '1. Cobertura Inmediata (Level Benefit - Día 1):' : '1. Immediate Day-One Payout (Level Benefit):'}
-                                </h4>
+                                </h3>
                                 <p className="text-gray-600 leading-relaxed">
                                     {isEs 
                                         ? 'Si califica para emisión simplificada con salud controlada, su familia está protegida por el 100% de la suma asegurada desde el primer día en que entra en vigor la póliza, ya sea por causas naturales o accidentes.' 
@@ -549,9 +549,9 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                 </p>
                             </div>
                             <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-                                <h4 className="font-bold text-primary mb-1">
+                                <h3 className="font-bold text-primary mb-1">
                                     {isEs ? '2. Período Graduado de 2 Años (Solo en Emisión Garantizada o Riesgo Alto):' : '2. Two-Year Graded Waiting Period (Guaranteed Issue Only):'}
-                                </h4>
+                                </h3>
                                 <p className="text-gray-600 leading-relaxed">
                                     {isEs 
                                         ? 'En pólizas de emisión garantizada sin preguntas de salud, si el asegurado fallece por enfermedad o causa natural durante los primeros 24 meses, la aseguradora reembolsa el 100% de las primas pagadas más un interés adicional (usualmente entre 10% y 20%). A partir del mes 25, se paga el 100% del capital asegurado. Las muertes accidentales siempre están cubiertas al 100% desde el Día 1.' 
@@ -574,17 +574,17 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="text-xl font-black text-primary block mb-1">0%</span>
-                                <h4 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Aumentos por Edad' : 'Age Increases'}</h4>
+                                <h3 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Aumentos por Edad' : 'Age Increases'}</h3>
                                 <p className="text-xs text-gray-600">{isEs ? 'En pólizas estándar, las cuotas mensuales se fijan en su edad de emisión y generalmente no aumentan con la edad, sujetas a los términos del contrato.' : 'In standard policies, monthly rates are locked at issue age and generally do not increase as you age, subject to policy terms.'}</p>
                             </div>
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="text-xl font-black text-primary block mb-1">0%</span>
-                                <h4 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Cambios por Salud' : 'Health Deterioration'}</h4>
+                                <h3 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Cambios por Salud' : 'Health Deterioration'}</h3>
                                 <p className="text-xs text-gray-600">{isEs ? 'Una vez aprobada la póliza, cambios posteriores en su salud no alterarán su tarifa ni cancelarán su plan.' : 'New diagnoses after approval cannot alter your rate or cancel your plan.'}</p>
                             </div>
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="text-xl font-black text-primary block mb-1">100%</span>
-                                <h4 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Permanencia' : 'Lifetime Permanence'}</h4>
+                                <h3 className="font-bold text-gray-900 text-sm mb-1">{isEs ? 'Permanencia' : 'Lifetime Permanence'}</h3>
                                 <p className="text-xs text-gray-600">{isEs ? 'Cobertura estructurada para ser permanente durante toda su vida, siempre y cuando se mantengan los pagos requeridos de primas y sujeta a las disposiciones del contrato.' : 'Whole life coverage is structured to remain in force throughout your lifetime, provided required premiums are paid and subject to policy contract provisions.'}</p>
                             </div>
                         </div>
@@ -666,22 +666,22 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="w-8 h-8 rounded-lg bg-accent text-primary font-black flex items-center justify-center text-sm mb-3">1</span>
-                                <h4 className="font-bold text-primary text-sm mb-1">{isEs ? 'Consulta Confidencial' : 'Free Consultation'}</h4>
+                                <h3 className="font-bold text-primary text-sm mb-1">{isEs ? 'Consulta Confidencial' : 'Free Consultation'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">{isEs ? 'Revisión sin costo de sus medicamentos y edad.' : 'Confidential review of your age and prescription history.'}</p>
                             </div>
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="w-8 h-8 rounded-lg bg-accent text-primary font-black flex items-center justify-center text-sm mb-3">2</span>
-                                <h4 className="font-bold text-primary text-sm mb-1">{isEs ? 'Comparación Multi-Aseguradora' : 'Multi-Carrier Quote'}</h4>
+                                <h3 className="font-bold text-primary text-sm mb-1">{isEs ? 'Comparación Multi-Aseguradora' : 'Multi-Carrier Quote'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">{isEs ? 'Comparamos diversas aseguradoras con licencia estatal según su presupuesto y objetivos.' : 'We compare available Final Expense options from multiple state-licensed insurance carriers based on your budget and goals.'}</p>
                             </div>
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="w-8 h-8 rounded-lg bg-accent text-primary font-black flex items-center justify-center text-sm mb-3">3</span>
-                                <h4 className="font-bold text-primary text-sm mb-1">{isEs ? 'Firma Electrónica o de Voz' : 'Voice or E-Sign'}</h4>
+                                <h3 className="font-bold text-primary text-sm mb-1">{isEs ? 'Firma Electrónica o de Voz' : 'Voice or E-Sign'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">{isEs ? 'Solicitud sencilla por teléfono o internet sin salir de casa.' : 'Effortless approval via phone signature or secure email link.'}</p>
                             </div>
                             <div className="p-4 bg-white rounded-xl border border-gray-200">
                                 <span className="w-8 h-8 rounded-lg bg-accent text-primary font-black flex items-center justify-center text-sm mb-3">4</span>
-                                <h4 className="font-bold text-primary text-sm mb-1">{isEs ? 'Emisión de Póliza' : 'Policy Delivered'}</h4>
+                                <h3 className="font-bold text-primary text-sm mb-1">{isEs ? 'Emisión de Póliza' : 'Policy Delivered'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">{isEs ? 'Aprobación rápida y entrega física de su póliza oficial.' : 'Fast approval decision and physical policy delivery.'}</p>
                             </div>
                         </div>
@@ -770,7 +770,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                             className="w-full text-left p-5 md:p-6 font-bold text-primary hover:text-secondary flex justify-between items-center gap-4 cursor-pointer focus:outline-none"
                                         >
                                             <span className="text-base md:text-lg">{faq.q}</span>
-                                            <span className="text-2xl font-black text-accent shrink-0">
+                                            <span className="text-2xl font-black text-[#8A6000] shrink-0">
                                                 {isOpen ? '−' : '+'}
                                             </span>
                                         </button>

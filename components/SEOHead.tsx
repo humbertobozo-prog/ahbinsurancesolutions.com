@@ -114,12 +114,33 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
             meta.setAttribute('content', content);
         };
 
+        const setMetaName = (name: string, content: string) => {
+            // Remove legacy property-based twitter tags to avoid duplicates
+            const legacy = document.querySelector(`meta[property="${name}"]`);
+            if (legacy) legacy.remove();
+            let meta = document.querySelector(`meta[name="${name}"]`);
+            if (!meta) {
+                meta = document.createElement('meta');
+                meta.setAttribute('name', name);
+                document.head.appendChild(meta);
+            }
+            meta.setAttribute('content', content);
+        };
+
+        const imgType = ogImage.endsWith('.webp')
+            ? 'image/webp'
+            : (ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg'))
+            ? 'image/jpeg'
+            : 'image/png';
+
+        setMetaProp('og:site_name', 'AHB Insurance Solutions');
         setMetaProp('og:title', title);
         setMetaProp('og:description', description);
         setMetaProp('og:url', effectiveCanonical);
         setMetaProp('og:type', type);
         setMetaProp('og:image', ogImage);
         setMetaProp('og:image:secure_url', ogImage);
+        setMetaProp('og:image:type', imgType);
         setMetaProp('og:image:width', '1200');
         setMetaProp('og:image:height', '630');
         const effectiveAlt = ogImageAlt || (language === 'es' 
@@ -128,11 +149,13 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         setMetaProp('og:image:alt', effectiveAlt);
         setMetaProp('og:locale', language === 'es' ? 'es_US' : 'en_US');
         setMetaProp('og:locale:alternate', language === 'es' ? 'en_US' : 'es_US');
-        setMetaProp('twitter:card', 'summary_large_image');
-        setMetaProp('twitter:title', title);
-        setMetaProp('twitter:description', description);
-        setMetaProp('twitter:image', ogImage);
-        setMetaProp('twitter:image:alt', effectiveAlt);
+
+        setMetaName('twitter:card', 'summary_large_image');
+        setMetaName('twitter:url', effectiveCanonical);
+        setMetaName('twitter:title', title);
+        setMetaName('twitter:description', description);
+        setMetaName('twitter:image', ogImage);
+        setMetaName('twitter:image:alt', effectiveAlt);
 
         // 7. Update Unified JSON-LD Schema (individual typed blocks so every block carries top-level @type)
         const existingLdScripts = document.querySelectorAll('script[type="application/ld+json"]');
@@ -179,11 +202,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         }
 
         const organizationSchema = {
-            "@type": "Organization",
+            "@type": ["Organization", "InsuranceAgency"],
             "@id": "https://www.ahbinsurancesolutions.com/#organization",
             "name": "AHB Insurance Solutions",
             "legalName": "AHB Insurance Solutions LLC",
             "url": "https://www.ahbinsurancesolutions.com/",
+            "priceRange": "$0 Consultation / Zero Broker Fees",
             "logo": {
                 "@type": "ImageObject",
                 "url": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg"

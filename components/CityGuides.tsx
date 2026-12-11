@@ -123,7 +123,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
   };
 
   return (
-    <div className="bg-white min-h-screen text-dark-gray font-sans pb-16">
+    <div className="bg-white min-h-screen text-dark-gray font-sans pb-24 md:pb-16">
       <SEOHead
         title={
           isHub
@@ -232,17 +232,17 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 bg-light-gray rounded-2xl border border-gray-200 text-center">
                 <span className="text-2xl mb-1 block">👥</span>
-                <p className="text-[10px] font-bold text-gray-500 uppercase">{isEs ? 'Población Senior (65+)' : 'Senior Population'}</p>
+                <p className="text-[10px] font-bold text-gray-600 uppercase">{isEs ? 'Población Senior (65+)' : 'Senior Population'}</p>
                 <p className="text-sm font-black text-primary mt-0.5">{activeCity.populationSeniors}</p>
               </div>
               <div className="p-4 bg-light-gray rounded-2xl border border-gray-200 text-center">
                 <span className="text-2xl mb-1 block">⚰️</span>
-                <p className="text-[10px] font-bold text-gray-500 uppercase">{isEs ? 'Costo Funeral Promedio' : 'Avg Funeral Cost'}</p>
+                <p className="text-[10px] font-bold text-gray-600 uppercase">{isEs ? 'Costo Funeral Promedio' : 'Avg Funeral Cost'}</p>
                 <p className="text-sm font-black text-emerald-700 mt-0.5">{activeCity.avgFuneralCost}</p>
               </div>
               <div className="p-4 bg-light-gray rounded-2xl border border-gray-200 text-center">
                 <span className="text-2xl mb-1 block">👨‍💼</span>
-                <p className="text-[10px] font-bold text-gray-500 uppercase">{isEs ? 'Broker Licenciado FL' : 'Licensed FL Broker'}</p>
+                <p className="text-[10px] font-bold text-gray-600 uppercase">{isEs ? 'Broker Licenciado FL' : 'Licensed FL Broker'}</p>
                 <p className="text-xs font-black text-primary mt-0.5">Andres Bozo (NPN 21228432)</p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                   <h3 className="text-xl font-bold font-heading text-primary">
                     {isEs ? `1. Cobertura de Medicare en ${activeCity.cityName}` : `1. Medicare Coverage in ${activeCity.cityName}, FL`}
                   </h3>
-                  <p className="text-xs text-gray-500 font-medium">{activeCity.county}</p>
+                  <p className="text-xs text-gray-600 font-medium">{activeCity.county}</p>
                 </div>
               </div>
               <p className="text-xs md:text-sm text-gray-700 leading-relaxed font-normal">
@@ -285,7 +285,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                   <h3 className="text-xl font-bold font-heading text-primary">
                     {isEs ? `2. Seguro de Gastos Finales y Funerales en ${activeCity.cityName}` : `2. Final Expense & Burial Insurance in ${activeCity.cityName}`}
                   </h3>
-                  <p className="text-xs text-gray-500 font-medium">{isEs ? 'Protección para su familia sin examen médico' : 'Whole life coverage with locked rates'}</p>
+                  <p className="text-xs text-gray-600 font-medium">{isEs ? 'Protección para su familia sin examen médico' : 'Whole life coverage with locked rates'}</p>
                 </div>
               </div>
               <p className="text-xs md:text-sm text-gray-700 leading-relaxed font-normal">
@@ -301,7 +301,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                   <h3 className="text-xl font-bold font-heading text-primary">
                     {isEs ? `3. Planificación IUL e Ingresos de Jubilación en ${activeCity.cityName}` : `3. IUL Retirement & Wealth Growth in ${activeCity.cityName}`}
                   </h3>
-                  <p className="text-xs text-gray-500 font-medium">{isEs ? 'Estrategia con piso contractual del 0% en acreditación' : 'Contractual 0% index crediting floor (policy charges apply)'}</p>
+                  <p className="text-xs text-gray-600 font-medium">{isEs ? 'Estrategia con piso contractual del 0% en acreditación' : 'Contractual 0% index crediting floor (policy charges apply)'}</p>
                 </div>
               </div>
               <p className="text-xs md:text-sm text-gray-700 leading-relaxed font-normal">
@@ -334,7 +334,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                   AB
                 </div>
                 <div>
-                  <h4 className="font-black text-sm text-white">Andres H. Bozo</h4>
+                  <p className="font-black text-sm text-white">Andres H. Bozo</p>
                   <p className="text-[11px] text-accent font-bold">Licensed FL Insurance Broker (NPN: 21228432)</p>
                 </div>
               </div>
@@ -363,7 +363,7 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
                     onClick={onOpenQuote}
                     className="w-full bg-accent text-primary font-black text-xs uppercase tracking-wider py-3 rounded-xl hover:bg-[#FFB81C] transition-all shadow"
                   >
-                    {isEs ? 'Cotizar Gratis en ' + activeCity.cityName : 'Get Free Quote in ' + activeCity.cityName}
+                    {isEs ? 'Solicitar Cotización en ' + activeCity.cityName : 'Request Free Quote in ' + activeCity.cityName}
                   </button>
                 )}
                 <a
@@ -377,9 +377,9 @@ export const CityGuides: React.FC<CityGuidesProps> = ({
 
             {/* Neighborhoods Served List */}
             <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-              <h4 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <h3 className="text-xs font-black uppercase tracking-wider text-primary flex items-center gap-1.5">
                 <span>📍</span> {isEs ? `Zonas y Vecindarios Atendidos:` : `Neighborhoods Served in ${activeCity.cityName}:`}
-              </h4>
+              </h3>
               <div className="flex flex-wrap gap-1.5">
                 {activeCity.neighborhoods.map((n, idx) => (
                   <span key={idx} className="bg-light-gray text-gray-700 text-xs font-medium px-2.5 py-1 rounded-lg border border-gray-200">

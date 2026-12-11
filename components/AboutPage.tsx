@@ -220,7 +220,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
                                             className="w-full h-full object-cover"
                                             containerClassName="w-full h-full"
                                             style={{ objectPosition: '50% 20%' }}
-                                            loading="lazy"
+                                            loading="eager"
+                                            fetchPriority="high"
+                                            decoding="sync"
                                             sources={[{
                                                 type: "image/webp",
                                                 srcSet: `${imageSm} 480w, ${imageSrc} 1000w`,
@@ -234,7 +236,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
                                         </div>
                                     </div>
                                     <div className="p-3.5 text-center bg-white text-dark-gray">
-                                        <h2 className="text-xl font-black text-primary font-heading">Andres H. Bozo</h2>
+                                        <p className="text-xl font-black text-primary font-heading">Andres H. Bozo</p>
                                         <p className="text-xs text-gray-600 font-bold uppercase tracking-wider mt-0.5">
                                             {isEs ? 'Broker Independiente Licenciado' : 'Licensed Independent Broker'}
                                         </p>
@@ -440,7 +442,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onOpenQuote }) =
 
                         {/* Direct Card */}
                         <div className="bg-gradient-to-br from-primary to-[#002244] text-white p-6 rounded-2xl shadow-lg">
-                            <h4 className="font-bold text-accent text-xs uppercase tracking-wider mb-1">{isEs ? 'Contacto Directo con Andrés' : 'Direct Line to Andres'}</h4>
+                            <h3 className="font-bold text-accent text-xs uppercase tracking-wider mb-1">{isEs ? 'Contacto Directo con Andrés' : 'Direct Line to Andres'}</h3>
                             <p className="text-lg font-black font-heading mb-3">{isEs ? 'Hable directamente con su broker' : 'Speak Directly with Your Broker'}</p>
                             <div className="space-y-2 text-xs text-gray-200">
                                 <p className="flex items-center gap-2">

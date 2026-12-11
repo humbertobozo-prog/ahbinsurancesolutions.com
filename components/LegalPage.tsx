@@ -46,6 +46,26 @@ export const LegalPage: React.FC<LegalPageProps> = ({ path, language, setLanguag
         window.print();
     };
 
+    const baseUrl = 'https://www.ahbinsurancesolutions.com';
+    const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": language === 'es' ? "Inicio" : "Home",
+                "item": `${baseUrl}${language === 'es' ? '/es' : '/'}`
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": doc.title,
+                "item": `${baseUrl}${language === 'es' ? (activeTab === 'terms' ? '/es/terminos' : '/es/privacidad') : (activeTab === 'terms' ? '/terms' : '/privacy')}`
+            }
+        ]
+    };
+
     return (
         <div className="bg-white text-dark-gray font-sans flex flex-col min-h-screen">
             <SEOHead 
@@ -56,6 +76,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ path, language, setLanguag
                 ogImageAlt={legalTitle}
                 datePublished="2024-01-15"
                 dateModified="2026-01-01"
+                schema={breadcrumbSchema}
             />
             <Header content={content.header} currentLang={language} setLanguage={setLanguage} />
 
@@ -138,9 +159,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({ path, language, setLanguag
                         {/* Table of Contents Sidebar */}
                         <aside className="lg:col-span-4 hidden lg:block">
                             <div className="sticky top-28 bg-light-gray p-6 rounded-3xl border border-gray-200 shadow-sm">
-                                <h3 className="text-xs font-black uppercase tracking-widest text-primary mb-4 border-b border-gray-300 pb-2">
+                                <p className="text-xs font-black uppercase tracking-widest text-primary mb-4 border-b border-gray-300 pb-2">
                                     {language === 'es' ? 'Índice de Secciones' : 'Table of Contents'}
-                                </h3>
+                                </p>
                                 <nav className="space-y-2">
                                     {doc.sections.map((section) => (
                                         <button

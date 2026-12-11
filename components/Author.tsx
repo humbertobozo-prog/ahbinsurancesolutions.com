@@ -111,7 +111,7 @@ export const Author: React.FC<AuthorProps> = ({
                 className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all hover:border-accent ${theme === 'dark' ? 'bg-slate-900/50 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'} ${className}`}
             >
                 <div className="w-6 h-6 rounded-full overflow-hidden bg-slate-200">
-                    <Image src={imageSm} alt={content.name} width="24" height="24" className="w-full h-full object-cover" />
+                    <Image src={imageSm} alt={isEn ? `${content.name}, Licensed Florida Insurance Broker (NPN ${content.npn})` : `${content.name}, Corredor Licenciado en Florida (NPN ${content.npn})`} width="24" height="24" loading="lazy" className="w-full h-full object-cover" />
                 </div>
                 <span className="text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
                     {content.name} · {content.npnLabel} {content.npn}

@@ -1010,7 +1010,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
                   <Award className="w-5 h-5" />
                 </span>
               </div>
-              <h3 className="text-2xl font-black text-white">Andres H. Bozo</h3>
+              <p className="text-2xl font-black text-white">Andres H. Bozo</p>
               <p className="text-amber-400 font-bold text-sm">Licensed Insurance Broker</p>
               <p className="text-slate-400 text-xs mt-1">NPN: 21228432 | Florida DFS</p>
             </div>

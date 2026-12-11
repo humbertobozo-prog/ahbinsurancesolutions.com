@@ -36,7 +36,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ language }) => {
           <AlertCircle className="w-10 h-10" />
         </div>
 
-        <span className="text-sm font-black uppercase tracking-widest text-accent block mb-2">
+        <span className="text-sm font-black uppercase tracking-widest text-[#8A6000] block mb-2">
           Error 404
         </span>
 

@@ -120,7 +120,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
         };
 
         return (
-            <div className="bg-white min-h-screen text-dark-gray font-sans pb-16">
+            <div className="bg-white min-h-screen text-dark-gray font-sans pb-24 md:pb-16">
                 <SEOHead 
                     title={`${postTitle} | AHB`}
                     description={postExcerpt}
@@ -169,7 +169,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                                 />
                                 <div>
                                     <p className="font-bold text-gray-900">
-                                        <span className="text-gray-500 font-normal">Written by </span> 
+                                        <span className="text-gray-600 font-normal">Written by </span> 
                                         {currentPost.author.name}
                                     </p>
                                     <p className="text-xs text-primary font-bold uppercase tracking-wider">
@@ -178,12 +178,12 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                                 </div>
                             </div>
                             <div className="h-8 w-px bg-gray-300 hidden sm:block"></div>
-                            <div className="text-gray-600">
-                                <p className="text-[10px] uppercase font-bold text-gray-400">Published</p>
+                            <div className="text-gray-700">
+                                <p className="text-[10px] uppercase font-bold text-gray-600">Published</p>
                                 <p className="font-medium">{currentPost.date}</p>
                             </div>
-                            <div className="text-gray-600">
-                                <p className="text-[10px] uppercase font-bold text-gray-400">Read Time</p>
+                            <div className="text-gray-700">
+                                <p className="text-[10px] uppercase font-bold text-gray-600">Read Time</p>
                                 <p className="font-medium">{currentPost.readTime}</p>
                             </div>
                         </div>
@@ -287,9 +287,9 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                             height="80"
                         />
                         <div className="text-center sm:text-left flex-grow">
-                            <h3 className="font-black text-primary text-lg">{currentPost.author.name}</h3>
-                            <p className="text-xs text-accent-dark font-bold uppercase tracking-wider mb-2">{currentPost.author.title} | NPN: {currentPost.author.npn}</p>
-                            <p className="text-xs text-gray-600 leading-relaxed">
+                            <p className="font-black text-primary text-lg">{currentPost.author.name}</p>
+                            <p className="text-xs text-[#8A6000] font-bold uppercase tracking-wider mb-2">{currentPost.author.title} | NPN: {currentPost.author.npn}</p>
+                            <p className="text-xs text-gray-700 leading-relaxed">
                                 {isEs 
                                     ? 'Especialista independiente en Medicare y seguros de vida en Florida. Ofrece orientación profesional sin costo ni compromiso.' 
                                     : 'Independent Medicare and life insurance specialist in Florida. Providing objective guidance with no hidden fees.'}
@@ -299,7 +299,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                             onClick={onOpenQuote}
                             className="bg-accent text-primary font-black text-xs uppercase tracking-widest px-5 py-3 rounded-xl hover:bg-[#FFB81C] transition-all whitespace-nowrap shadow-sm"
                         >
-                            {isEs ? 'Hablar con Andrés' : 'Talk With Andres'}
+                            {isEs ? 'Solicitar Asesoría Gratis' : 'Request Free Consultation'}
                         </button>
                     </div>
                 </article>
@@ -356,7 +356,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
     ];
 
     return (
-        <div className="bg-white min-h-screen text-dark-gray font-sans pb-16">
+        <div className="bg-white min-h-screen text-dark-gray font-sans pb-24 md:pb-16">
             <SEOHead 
                 title={title}
                 description={description}
@@ -377,7 +377,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                         <span>/</span>
                         <span className="text-primary font-bold">{isEs ? 'Blog y Artículos' : 'Blog & Articles'}</span>
                     </div>
-                    <span className="text-gray-500 font-semibold">
+                    <span className="text-gray-700 font-semibold">
                         {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
@@ -477,14 +477,14 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                                 </div>
                                 <div className="p-6 flex-grow flex flex-col justify-between">
                                     <div>
-                                        <div className="flex items-center gap-2 text-xs text-gray-400 mb-2 font-medium">
+                                        <div className="flex items-center gap-2 text-xs text-gray-600 mb-2 font-medium">
                                             <span>{post.date}</span>
                                             <span>•</span>
                                             <span>{post.readTime}</span>
                                         </div>
-                                        <h3 className="font-bold text-lg text-primary group-hover:text-secondary transition-colors mb-2 leading-snug">
+                                        <h2 className="font-bold text-lg text-primary group-hover:text-secondary transition-colors mb-2 leading-snug">
                                             {postTitle}
-                                        </h3>
+                                        </h2>
                                         <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed mb-4">
                                             {postExcerpt}
                                         </p>

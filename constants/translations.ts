@@ -15,19 +15,19 @@ export const translations: Record<Language, TranslationContent> = {
         expertise: "EXPERTISE",
         benefits: "BENEFITS",
         results: "RESULTS",
-        getQuote: "Talk With Andres",
+        getQuote: "Request Free Quote",
         services: "SOLUTIONS",
         about: "EXPERTISE",
         whyUs: "BENEFITS",
         testimonials: "RESULTS",
-        contact: "Talk With Andres",
+        contact: "Request Free Quote",
       },
       language: "Español",
     },
     hero: {
       heading: "Medicare, Final Expense & Indexed Universal Life (IUL) Insurance in Florida",
       subheading: "At AHB Insurance Solutions, we represent you, not the insurance companies. As independent licensed brokers, we compare available options from multiple insurance carriers to find the perfect plan for your unique needs. With Medigap, you can generally see any healthcare provider nationwide who accepts Medicare, subject to Medicare and Medigap rules. Our Final Expense options include permanent whole life policies from $5,000 to $35,000, including policies that may offer level premiums subject to contract terms. We also offer fixed and fixed indexed annuity strategies designed to provide contract-based interest-crediting and income options without directly investing premiums in the stock market.",
-      cta: "Check 2027 Florida Eligibility ➔",
+      cta: "Request Free 2027 Quote & Eligibility ➔",
       trustText: "🔒 Licensed Professional | NPN: 21228432 | Florida Licensed Broker"
     },
     cta: {
@@ -35,7 +35,7 @@ export const translations: Record<Language, TranslationContent> = {
       finalExpense: "Get Final Expense Quote",
       iul: "Request IUL Analysis",
       annuities: "Review Retirement Income Options",
-      general: "Talk With Andres"
+      general: "Schedule Free Consultation"
     },
     keyTakeaways: {
       title: "Key Takeaways",
@@ -207,7 +207,7 @@ export const translations: Record<Language, TranslationContent> = {
             phone: "Phone Number",
             email: "Email Address"
           },
-          legalText: 'By clicking "GET MY QUOTE", I consent to be contacted via phone, SMS, or email by AHB Insurance Solutions. This may include automated technology. Standard rates apply. No purchase necessary.',
+          legalText: 'By clicking "GET MY FREE QUOTE", I consent to be contacted via phone, SMS, or email by AHB Insurance Solutions. This may include automated technology. Standard rates apply. No purchase necessary.',
           submit: "GET MY FREE QUOTE ➔"
         }
       },
@@ -279,27 +279,27 @@ export const translations: Record<Language, TranslationContent> = {
         expertise: "EXPERIENCIA",
         benefits: "BENEFICIOS",
         results: "RESULTADOS",
-        getQuote: "Hablar con Andrés",
+        getQuote: "Solicitar Cotización",
         services: "SOLUCIONES",
         about: "EXPERIENCIA",
         whyUs: "BENEFICIOS",
         testimonials: "RESULTADOS",
-        contact: "Hablar con Andrés",
+        contact: "Solicitar Cotización",
       },
       language: "English",
     },
     hero: {
       heading: "Medicare, Gastos Finales y Seguro de Vida Universal Indexada (IUL) en Florida",
       subheading: "En AHB Insurance Solutions representamos sus intereses, no a las aseguradoras. Como corredores independientes licenciados en Florida, comparamos opciones disponibles entre múltiples compañías aseguradoras líderes para encontrar el plan idóneo para sus necesidades. Con Medigap, generalmente puede consultar a cualquier proveedor de salud a nivel nacional que acepte Medicare, conforme a las normas de Medicare y Medigap. Nuestras opciones de Gastos Finales incluyen pólizas permanentes de vida entera de $5,000 a $35,000, incluyendo pólizas que pueden ofrecer primas niveladas sujetas a los términos del contrato. También ofrecemos estrategias de anualidades fijas e indexadas diseñadas para brindar acreditación de intereses y opciones de ingresos basadas en contrato sin invertir directamente sus primas en el mercado de valores.",
-      cta: "Verificar Elegibilidad en Florida 2027 ➔",
+      cta: "Solicitar Cotización Gratis 2027 ➔",
       trustText: "🔒 Broker Bilingüe Licenciado | NPN: 21228432 | Asesoría Sin Costo"
     },
     cta: {
       medicare: "Solicitar una comparación de planes de Medicare",
-      finalExpense: "Obtener cotización",
+      finalExpense: "Solicitar cotización de Gastos Finales",
       iul: "Solicitar análisis de IUL",
       annuities: "Analizar opciones de ingreso para retiro",
-      general: "Hablar con Andrés"
+      general: "Agendar asesoría gratuita"
     },
     keyTakeaways: {
       title: "Resumen de Valor",
@@ -471,8 +471,8 @@ export const translations: Record<Language, TranslationContent> = {
             phone: "Teléfono Celular",
             email: "Correo Electrónico"
           },
-          legalText: 'Al hacer clic en "VER MI TARIFA", doy mi consentimiento para ser contactado por AHB Insurance Solutions vía teléfono, SMS o email.',
-          submit: "VER MI TARIFA GRATIS ➔"
+          legalText: 'Al hacer clic en "SOLICITAR COTIZACIÓN GRATIS", doy mi consentimiento para ser contactado por AHB Insurance Solutions vía teléfono, SMS o email.',
+          submit: "SOLICITAR COTIZACIÓN GRATIS ➔"
         }
       },
       errors: {

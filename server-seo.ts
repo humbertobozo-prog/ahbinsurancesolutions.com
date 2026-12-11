@@ -2008,8 +2008,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   // 8.5 Editorial Policy
   else if (cleanPath === "/editorial-policy" || cleanPath === "/es/politica-editorial") {
     title = isEs 
-      ? "Política Editorial | AHB" 
-      : "Editorial Policy | AHB";
+      ? "Política Editorial y Estándares | AHB" 
+      : "Editorial Policy & Review Standards | AHB";
     description = isEs
       ? "Política editorial y revisión independiente de guías de Medicare, Gastos Finales e IUL en Florida por Andrés H. Bozo (NPN 21228432)."
       : "Editorial review standards and Florida licensing disclosures for Medicare, Final Expense, and IUL guides by Andres H. Bozo (NPN 21228432).";
@@ -2810,11 +2810,12 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
   }
 
   const organizationSchema = {
-    "@type": "Organization",
+    "@type": ["Organization", "InsuranceAgency"],
     "@id": "https://www.ahbinsurancesolutions.com/#organization",
     "name": "AHB Insurance Solutions",
     "legalName": "AHB Insurance Solutions LLC",
     "url": "https://www.ahbinsurancesolutions.com/",
+    "priceRange": "$0 Consultation / Zero Broker Fees",
     "logo": {
       "@type": "ImageObject",
       "url": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg"
@@ -3380,6 +3381,9 @@ export function rewriteHtmlForSeo(indexHtml: string, metadata: SeoMetaData, incl
   rewritten = rewritten.replace(/<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/?>/, `<link rel="alternate" hreflang="x-default" href="${metadata.enUrl}">`);
 
   // 6. Update Open Graph fields
+  if (!/<meta property="og:site_name"/i.test(rewritten)) {
+    rewritten = rewritten.replace("</head>", `    <meta property="og:site_name" content="AHB Insurance Solutions">\n</head>`);
+  }
   rewritten = rewritten.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${metadata.canonicalUrl}">`);
   rewritten = rewritten.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeHtml(metadata.title)}">`);
   rewritten = rewritten.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeHtml(metadata.description)}">`);
@@ -3424,23 +3428,24 @@ export function rewriteHtmlForSeo(indexHtml: string, metadata: SeoMetaData, incl
     rewritten = rewritten.replace(ogTypeRegex, `<meta property="og:image:type" content="${imgType}">`);
   }
 
-  // 6b. Update Twitter Card fields
-  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${metadata.canonicalUrl}">`);
-  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${escapeHtml(metadata.title)}">`);
-  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${escapeHtml(metadata.description)}">`);
+  // 6b. Update Twitter Card fields using standard name attribute
+  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:card" content="[^"]*"\s*\/?>/, `<meta name="twitter:card" content="summary_large_image">`);
+  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${metadata.canonicalUrl}">`);
+  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeHtml(metadata.title)}">`);
+  rewritten = rewritten.replace(/<meta (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeHtml(metadata.description)}">`);
 
   const twImageRegex = /<meta (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/;
   if (twImageRegex.test(rewritten)) {
-    rewritten = rewritten.replace(twImageRegex, `<meta property="twitter:image" content="${ogImage}">`);
+    rewritten = rewritten.replace(twImageRegex, `<meta name="twitter:image" content="${ogImage}">`);
   } else {
-    rewritten = rewritten.replace("</head>", `    <meta property="twitter:image" content="${ogImage}">\n</head>`);
+    rewritten = rewritten.replace("</head>", `    <meta name="twitter:image" content="${ogImage}">\n</head>`);
   }
 
   const twAltRegex = /<meta (?:property|name)="twitter:image:alt" content="[^"]*"\s*\/?>/;
   if (twAltRegex.test(rewritten)) {
-    rewritten = rewritten.replace(twAltRegex, `<meta property="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">`);
+    rewritten = rewritten.replace(twAltRegex, `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">`);
   } else {
-    rewritten = rewritten.replace("</head>", `    <meta property="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">\n</head>`);
+    rewritten = rewritten.replace("</head>", `    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">\n</head>`);
   }
 
   // 6c. Ensure Social Media Profile Links (rel="me") exist in <head>

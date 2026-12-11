@@ -645,7 +645,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         >
                           {isSpanish ? 'Código Postal (ZIP)' : 'Florida ZIP Code'} *
                         </label>
-                        <span className="text-[10px] font-bold text-gray-500">32003–34997</span>
+                        <span className="text-[10px] font-bold text-gray-600">32003–34997</span>
                       </div>
                       <div className="relative">
                         <input
@@ -760,7 +760,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
                   {/* Quick Select Chips */}
                   <div className="pt-1 border-t border-gray-100">
-                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                    <p className="text-[10px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">
                       {isSpanish ? 'Acceso Rápido por Ciudad:' : 'Quick Florida Select:'}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -879,7 +879,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                             }}
                             className={`text-left p-3 rounded-xl border-2 transition-all ${
                               isInPersonDisabled
-                                ? 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-70'
+                                ? 'border-gray-200 bg-gray-100 text-gray-600 cursor-not-allowed opacity-70'
                                 : isSelected
                                 ? 'border-primary bg-primary text-white shadow-md'
                                 : 'border-gray-200 bg-gray-50 hover:border-accent text-gray-800'
@@ -892,10 +892,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                             <div
                               className={`text-[10px] mt-1 font-medium ${
                                 isInPersonDisabled
-                                  ? 'text-gray-400'
+                                  ? 'text-gray-600'
                                   : isSelected
                                   ? 'text-amber-300'
-                                  : 'text-gray-500'
+                                  : 'text-gray-600'
                               }`}
                             >
                               {isSpanish ? mode.noteEs : mode.noteEn}
@@ -919,7 +919,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                       disabled={!zipValidation.isValid || !yearValidation.isValid || !formData.county}
                       className="w-full bg-accent text-primary text-base md:text-lg font-black py-4 rounded-xl shadow-xl hover:bg-[#FFB81C] transition-all uppercase tracking-widest flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed border-b-4 border-primary/10"
                     >
-                      <span>{isSpanish ? 'Continuar y Ver Tarifas' : 'Continue to Rate Check'}</span>
+                      <span>{isSpanish ? 'Continuar a Mi Cotización' : 'Continue to Free Quote'}</span>
                       <span>➔</span>
                     </button>
                   </div>
@@ -1095,7 +1095,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   )}
 
                   {/* Legal & Consent Notice */}
-                  <div className="pt-2 text-[11px] text-gray-500 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
+                  <div className="pt-2 text-[11px] text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
                     <p>{content.steps[3].legalText}</p>
                     {onOpenLegalModal && (
                       <div className="mt-1.5 flex gap-3 text-secondary font-bold text-[11px]">
@@ -1133,7 +1133,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   </div>
 
                   <div className="text-center pt-2">
-                    <p className="text-xs text-gray-500 mb-2">
+                    <p className="text-xs text-gray-700 mb-2">
                       {isSpanish ? '¿Prefiere hablar directamente con Andrés H. Bozo?' : 'Prefer to talk directly with Andres H. Bozo?'}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1151,10 +1151,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         <div className="w-6 h-6 rounded-full overflow-hidden border border-accent shrink-0">
                           <img
                             src="/andresbozoofi-sm.webp"
-                            alt="Andres H. Bozo"
+                            alt={isSpanish ? 'Andrés H. Bozo, broker de seguros licenciado en Florida (NPN 21228432)' : 'Andres H. Bozo, licensed Florida insurance broker (NPN 21228432)'}
                             className="w-full h-full object-cover"
                             width="24"
                             height="24"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         <span className="text-xs font-black text-primary group-hover:text-secondary transition-colors">

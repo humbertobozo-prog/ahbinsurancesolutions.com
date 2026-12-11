@@ -228,7 +228,9 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                                     containerClassName="w-full h-full"
                                     width="800"
                                     height="600"
-                                    loading="lazy"
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="sync"
                                 />
                             </div>
                         </div>
@@ -817,7 +819,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                                             className="w-full text-left p-5 md:p-6 font-bold text-primary hover:text-secondary flex justify-between items-center gap-4 cursor-pointer focus:outline-none"
                                         >
                                             <span className="text-base md:text-lg">{faq.q}</span>
-                                            <span className="text-2xl font-black text-accent shrink-0">
+                                            <span className="text-2xl font-black text-[#8A6000] shrink-0">
                                                 {isOpen ? '−' : '+'}
                                             </span>
                                         </button>
