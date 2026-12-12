@@ -4,7 +4,7 @@ export const translations: Record<Language, TranslationContent> = {
   en: {
     meta: {
       title: "Florida Medicare, Burial & IUL Insurance | AHB Solutions",
-      description: "Compare Florida Medicare Supplement, Burial ($5K-$35K) & IUL plans with licensed broker Andres Bozo (NPN 21228432). Free quote!"
+      description: "Compare Florida Medicare Supplement, Burial ($5K-$35K) & IUL plans with licensed broker Andres Bozo (NPN 21228432). Free, no-obligation quote. Bilingual help!"
     },
     common: {
       npnTooltip: "National Producer Number - A unique NAIC identifier for licensed insurance professionals."
@@ -268,7 +268,7 @@ export const translations: Record<Language, TranslationContent> = {
   es: {
     meta: {
         title: "Seguro Medicare, Entierro e IUL Florida | AHB Broker",
-        description: "Compare planes de Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con el broker licenciado Andrés Bozo (NPN 21228432). Cotice gratis."
+        description: "Compare planes de Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con el broker licenciado Andrés Bozo (NPN 21228432). ¡Cotice gratis sin compromiso!"
     },
     common: {
       npnTooltip: "Número de Productor Nacional - Un identificador único de la NAIC para profesionales de seguros licenciados."

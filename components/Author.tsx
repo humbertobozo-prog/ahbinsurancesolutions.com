@@ -57,7 +57,7 @@ export const Author: React.FC<AuthorProps> = ({
                     <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/20 bg-slate-100">
                         <Image 
                             src={imageSm}
-                            alt={content.name}
+                            alt={isEn ? `${content.name}, licensed Florida Medicare and life insurance broker (NPN ${content.npn})` : `${content.name}, corredor de seguros Medicare y vida licenciado en Florida NPN ${content.npn}`}
                             width="48"
                             height="48"
                             className="w-full h-full object-cover group-hover/avatar:scale-105 transition-transform duration-300"
@@ -139,7 +139,7 @@ export const Author: React.FC<AuthorProps> = ({
                         src={imageSrc}
                         srcSet={`${imageSm} 160w, ${imageSrc} 447w`}
                         sizes="(max-width: 640px) 100vw, 300px"
-                        alt={content.name}
+                        alt={isEn ? `${content.name}, licensed Florida Medicare and life insurance broker (NPN ${content.npn})` : `${content.name}, corredor de seguros Medicare y vida licenciado en Florida NPN ${content.npn}`}
                         width="400"
                         height="500"
                         className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"

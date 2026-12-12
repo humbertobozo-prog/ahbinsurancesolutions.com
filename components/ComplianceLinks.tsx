@@ -1,6 +1,6 @@
-
 import React from 'react';
 import type { Language, TranslationContent } from '../types';
+import { HOME_FAQ_ITEMS } from '../constants/homeFaq';
 
 interface ComplianceLinksProps {
     content: TranslationContent['authoritativeLinks'];
@@ -9,9 +9,10 @@ interface ComplianceLinksProps {
 
 export const ComplianceLinks: React.FC<ComplianceLinksProps> = ({ content, language = 'en' }) => {
     const isEs = language === 'es';
+    const faqItems = HOME_FAQ_ITEMS[isEs ? 'es' : 'en'];
 
     return (
-        <section className="bg-white py-12 border-t border-gray-100" aria-labelledby="compliance-heading">
+        <section className="bg-white py-12 border-t border-gray-100 contain-section-defer" aria-labelledby="compliance-heading">
             <div className="container mx-auto px-6">
                 <div className="max-w-5xl mx-auto space-y-10">
                     {/* Clear, senior-friendly Coverage Guide to improve clarity and text ratio */}
@@ -28,49 +29,14 @@ export const ComplianceLinks: React.FC<ComplianceLinksProps> = ({ content, langu
                         </p>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
-                            <article>
-                                <h3 className="font-bold text-primary text-base mb-1.5">
-                                    {isEs ? '¿Cómo ayuda Medigap Plan G o Plan N?' : 'How does Medigap Plan G or Plan N protect you?'}
-                                </h3>
-                                <p>
-                                    {isEs
-                                        ? 'Medicare Original cubre el 80% de las visitas médicas. Usted paga el 20% restante sin límite anual. Un suplemento Medigap cubre ese 20% y los copagos hospitalarios. Puede visitar a cualquier médico del país que acepte Medicare.'
-                                        : 'Original Medicare pays 80% of approved medical visits, leaving a 20% share with no yearly limit. Medigap Plan G or Plan N steps in to pay those remaining bills. You keep freedom to visit any doctor nationwide who takes Medicare.'}
-                                </p>
-                            </article>
-
-                            <article>
-                                <h3 className="font-bold text-primary text-base mb-1.5">
-                                    {isEs ? '¿Quién califica para Gastos Finales?' : 'Who qualifies for Final Expense protection?'}
-                                </h3>
-                                <p>
-                                    {isEs
-                                        ? 'Las pólizas de gastos finales ofrecen montos de $5,000 a $35,000 para cubrir funeral, cremación o deudas médicas. La mayoría solo pide preguntas simples de salud, sin exámenes de sangre. También existen planes garantizados si tuvo condiciones previas.'
-                                        : 'Final expense policies offer $5,000 to $35,000 in whole life protection for funeral, cremation, and final bills. Most applicants answer simple health questions with no medical exam. Guaranteed options remain available for chronic health histories.'}
-                                </p>
-                            </article>
-
-                            <article>
-                                <h3 className="font-bold text-primary text-base mb-1.5">
-                                    {isEs ? '¿Cómo funciona una póliza IUL para retiro?' : 'How does an IUL policy build retirement value?'}
-                                </h3>
-                                <p>
-                                    {isEs
-                                        ? 'Una póliza IUL brinda protección de vida y acumulación vinculada a un índice bursátil que puede contar con un piso contractual del 0% en la acreditación indexada (los cargos internos de la póliza y el costo del seguro COI siguen aplicando). Los préstamos bajo la regla IRS 7702 requieren mantener la póliza activa.'
-                                        : 'An Indexed Universal Life policy pairs lifelong protection with cash accumulation linked to a market index. A contractual 0% floor on the index-crediting component limits negative index credits (internal policy charges and COI still apply). Policy loans under IRS Code 7702 require keeping the contract properly funded.'}
-                                </p>
-                            </article>
-
-                            <article>
-                                <h3 className="font-bold text-primary text-base mb-1.5">
-                                    {isEs ? '¿Por qué trabajar con un corredor independiente?' : 'Why work with an independent licensed broker?'}
-                                </h3>
-                                <p>
-                                    {isEs
-                                        ? 'Un agente exclusivo solo vende una marca. Como corredor independiente, Andrés Bozo compara opciones entre múltiples aseguradoras licenciadas en Florida para ajustar el plan a sus médicos, medicinas y presupuesto, sin honorarios adicionales (la aseguradora compensa al corredor tras la emisión).'
-                                        : 'A captive agent can only show one company. As an independent advisor, Andres Bozo compares rates across multiple Florida-licensed carriers to match your doctors, prescriptions, and budget with no consulting fee (insurers compensate the broker directly upon enrollment).'}
-                                </p>
-                            </article>
+                            {faqItems.map((item) => (
+                                <article key={item.question}>
+                                    <h3 className="font-bold text-primary text-base mb-1.5">
+                                        {item.question}
+                                    </h3>
+                                    <p>{item.answer}</p>
+                                </article>
+                            ))}
                         </div>
                     </div>
 

@@ -1,22 +1,24 @@
 
 import React from 'react';
-import type { TranslationContent } from '../types';
+import type { Language, TranslationContent } from '../types';
 import { Image } from './Image';
 
 interface WhyChooseUsProps {
     content: TranslationContent['whyChooseUs'];
+    language?: Language;
 }
 
-export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ content }) => {
+export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ content, language = 'en' }) => {
+    const isEs = language === 'es';
     return (
-        <section id="why-us" className="py-16 md:py-20 bg-white" aria-labelledby="why-us-heading">
+        <section id="why-us" className="py-16 md:py-20 bg-white contain-section-defer" aria-labelledby="why-us-heading">
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
                 <div className="md:w-1/2">
                     <Image 
                         src="/images/final-expense-family-sm.webp"
                         srcSet="/images/final-expense-family-sm.webp 640w, /images/final-expense-family.webp 1200w"
                         sizes="(max-width: 767px) 95vw, 592px"
-                        alt="A diverse, multicultural group of smiling seniors" 
+                        alt={isEs ? "Adultos mayores y familias en Florida asesorados en Medicare, gastos finales e IUL por AHB Insurance Solutions" : "Smiling Florida seniors and families guided on Medicare, final expense, and IUL coverage by AHB Insurance Solutions"} 
                         className="w-full h-auto object-cover" 
                         containerClassName="rounded-lg shadow-2xl overflow-hidden w-full"
                         loading="lazy"

@@ -97,7 +97,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, hig
 
 export const Services: React.FC<ServicesProps> = ({ content, language = 'en' }) => {
     return (
-        <section id="services" className="bg-light-gray py-16 md:py-20" aria-labelledby="services-heading">
+        <section id="services" className="bg-light-gray py-16 md:py-20 contain-section-defer" aria-labelledby="services-heading">
             <div className="container mx-auto px-6">
                 <div className="text-center mb-16">
                     <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">

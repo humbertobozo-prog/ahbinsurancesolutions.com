@@ -1,5 +1,6 @@
 import { BLOG_POSTS } from "./constants/blogPosts";
 import { faqsEs, faqsEn } from "./constants/faqData";
+import { HOME_FAQ_ITEMS } from "./constants/homeFaq";
 import { FLORIDA_CITIES, TAMPA_IUL_METADATA } from "./data/cityGuidesData";
 import { getRoutePairs } from "./utils/routePairs";
 
@@ -232,7 +233,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
 
   // Default Fallbacks (Home English)
   let title = "Florida Medicare, Burial & IUL Insurance | AHB Solutions";
-  let description = "Compare Florida Medicare Supplement, Burial ($5K-$35K) & IUL plans with licensed broker Andres Bozo (NPN 21228432). Free quote!";
+  let description = "Compare Florida Medicare Supplement, Burial ($5K-$35K) & IUL plans with licensed broker Andres Bozo (NPN 21228432). Free, no-obligation quote. Bilingual help!";
 
   // Get paired routes using shared utility
   const pairs = getRoutePairs(cleanPath);
@@ -254,7 +255,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   if (cleanPath === "" || cleanPath === "/" || cleanPath === "/es") {
     if (isEs) {
       title = "Seguro Medicare, Entierro e IUL Florida | AHB Broker";
-      description = "Compare planes de Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con el broker licenciado Andrés Bozo (NPN 21228432). Cotice gratis.";
+      description = "Compare planes de Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con el broker licenciado Andrés Bozo (NPN 21228432). ¡Cotice gratis sin compromiso!";
       bodyOutline = `
         <header>
           <h1>Medicare, Gastos Finales y Seguro de Vida Universal Indexada (IUL) en Florida</h1>
@@ -289,13 +290,17 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           </ul>
         </section>
         <section>
-          <h2>Preguntas Frecuentes sobre Seguros en Florida</h2>
-          <h3>¿Cuándo es el mejor momento para contratar un seguro suplementario Medigap en Florida?</h3>
-          <p>El momento más favorable es durante su Período de Inscripción Abierta de Medigap de 6 meses, que inicia automáticamente el primer día del mes en que tiene 65 años o más y está inscrito en la Parte B de Medicare. Durante esta ventana tiene Derechos de Emisión Garantizada, lo que impide que las aseguradoras rechacen su cobertura o aumenten su precio por antecedentes de salud.</p>
-          <h3>¿Puedo calificar para seguro de entierro si tengo enfermedades previas?</h3>
-          <p>Sí. Muchas pólizas de emisión simplificada no requieren un examen médico tradicional, aunque los requisitos de suscripción varían según la compañía aseguradora y el solicitante. Incluso adultos mayores con historial de condiciones preexistentes pueden calificar para cobertura de nivel inmediato o con beneficios graduados.</p>
-          <h3>¿Cómo funciona el piso del 0% en la acreditación indexada de un IUL?</h3>
-          <p>El componente de acreditación indexada de una póliza IUL puede incluir una cláusula de piso contractual del 0%. En los períodos en que el índice bursátil de referencia registra pérdidas, a la estrategia de índice seleccionada no se le acredita un rendimiento negativo; sin embargo, el valor en efectivo no está invertido directamente en la bolsa y continúa sujeto a los costos internos del seguro (COI), cargos administrativos de la póliza y a la solvencia financiera de la aseguradora emisora.</p>
+          <h2>Guía Rápida para Familias y Adultos Mayores</h2>
+          <dl>
+            <dt>¿Cómo ayuda Medigap Plan G o Plan N?</dt>
+            <dd>Medicare Original cubre el 80% de las visitas médicas. Usted paga el 20% restante sin límite anual. Un suplemento Medigap cubre ese 20% y los copagos hospitalarios. Puede visitar a cualquier médico del país que acepte Medicare.</dd>
+            <dt>¿Quién califica para Gastos Finales?</dt>
+            <dd>Las pólizas de gastos finales ofrecen montos de $5,000 a $35,000 para cubrir funeral, cremación o deudas médicas. La mayoría solo pide preguntas simples de salud, sin exámenes de sangre. También existen planes garantizados si tuvo condiciones previas.</dd>
+            <dt>¿Cómo funciona una póliza IUL para retiro?</dt>
+            <dd>Una póliza IUL brinda protección de vida y acumulación vinculada a un índice bursátil que puede contar con un piso contractual del 0% en la acreditación indexada (los cargos internos de la póliza y el costo del seguro COI siguen aplicando). Los préstamos bajo la regla IRS 7702 requieren mantener la póliza activa.</dd>
+            <dt>¿Por qué trabajar con un corredor independiente?</dt>
+            <dd>Un agente exclusivo solo vende una marca. Como corredor independiente, Andrés Bozo compara opciones entre múltiples aseguradoras licenciadas en Florida para ajustar el plan a sus médicos, medicinas y presupuesto, sin honorarios adicionales (la aseguradora compensa al corredor tras la emisión).</dd>
+          </dl>
         </section>
         <section>
           <h2>Dirección Administrativa en Gainesville, Servicios en Español y Enlaces Principales</h2>
@@ -353,13 +358,17 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           </ul>
         </section>
         <section>
-          <h2>Frequently Asked Questions</h2>
-          <h3>What is the best time to purchase a Medigap plan in Florida?</h3>
-          <p>The premier time is during your 6-month Medigap Open Enrollment window, which starts automatically on the first day of the month in which you are age 65 or older and enrolled in Medicare Part B. During this period, you have federal Guaranteed Issue rights, meaning insurance companies cannot deny you coverage or increase your premiums based on pre-existing medical conditions.</p>
-          <h3>Can seniors with health challenges qualify for burial insurance?</h3>
-          <p>Yes. Many simplified-issue policies do not require a traditional medical exam, although underwriting requirements vary by carrier and applicant. Guaranteed issue options are also available for applicants managing serious chronic health conditions.</p>
-          <h3>How does the 0% index crediting floor work in an IUL?</h3>
-          <p>The index-crediting component of an IUL may have a contractual 0% floor, meaning the selected index strategy is not credited with a negative index return when markets drop. However, policy charges, cost of insurance, loans, withdrawals and other contract provisions can affect overall cash value.</p>
+          <h2>Simple Answers About Medicare, Burial &amp; Life Coverage</h2>
+          <dl>
+            <dt>How does Medigap Plan G or Plan N protect you?</dt>
+            <dd>Original Medicare pays 80% of approved medical visits, leaving a 20% share with no yearly limit. Medigap Plan G or Plan N steps in to pay those remaining bills. You keep freedom to visit any doctor nationwide who takes Medicare.</dd>
+            <dt>Who qualifies for Final Expense protection?</dt>
+            <dd>Final expense policies offer $5,000 to $35,000 in whole life protection for funeral, cremation, and final bills. Most applicants answer simple health questions with no medical exam. Guaranteed options remain available for chronic health histories.</dd>
+            <dt>How does an IUL policy build retirement value?</dt>
+            <dd>An Indexed Universal Life policy pairs lifelong protection with cash accumulation linked to a market index. A contractual 0% floor on the index-crediting component limits negative index credits (internal policy charges and COI still apply). Policy loans under IRS Code 7702 require keeping the contract properly funded.</dd>
+            <dt>Why work with an independent licensed broker?</dt>
+            <dd>A captive agent can only show one company. As an independent advisor, Andres Bozo compares rates across multiple Florida-licensed carriers to match your doctors, prescriptions, and budget with no consulting fee (insurers compensate the broker directly upon enrollment).</dd>
+          </dl>
         </section>
         <section>
           <h2>Explore Coverage Options, Administrative Address &amp; Bilingual Assistance</h2>
@@ -3135,6 +3144,20 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
       },
       "areaServed": { "@type": "State", "name": "Florida" },
       "description": metadata.description
+    });
+  } else if (cleanPath === "" || cleanPath === "/" || cleanPath === "/es") {
+    const homeFaqs = HOME_FAQ_ITEMS[isEs ? "es" : "en"];
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      "mainEntity": homeFaqs.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
     });
   } else if (cleanPath === "/faq" || cleanPath === "/es/preguntas-frecuentes") {
     const activeFaqs = isEs ? faqsEs : faqsEn;

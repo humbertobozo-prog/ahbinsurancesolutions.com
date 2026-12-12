@@ -999,7 +999,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
               <div className="relative inline-block mx-auto mb-4">
                 <Image 
                   src="/andresbozoofi.webp" 
-                  alt="Andres Bozo - Gainesville FL Insurance Broker"
+                  alt={isEs ? "Andrés H. Bozo, corredor de seguros Medicare licenciado en Gainesville, Florida (NPN 21228432)" : "Andres H. Bozo, licensed Florida Medicare and life insurance broker in Gainesville, FL (NPN 21228432)"}
                   className="w-full h-full object-cover"
                   containerClassName="w-48 h-48 md:w-56 md:h-56 rounded-2xl border-4 border-amber-400 shadow-2xl mx-auto overflow-hidden"
                   loading="lazy"

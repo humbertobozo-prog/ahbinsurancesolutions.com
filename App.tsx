@@ -11,6 +11,7 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { TapToCallButton } from './components/TapToCallButton';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SEOHead } from './components/SEOHead';
+import { HOME_FAQ_ITEMS } from './constants/homeFaq';
 
 // Slugs for fast routing without bundling hundreds of KB of data into the main chunk
 const VALID_BLOG_SLUGS = new Set([
@@ -315,6 +316,20 @@ const App: React.FC = () => {
             ]
         };
 
+        const homeFaqSchema = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": `${baseUrl}${isEs ? '/es' : '/'}#faq`,
+            "mainEntity": HOME_FAQ_ITEMS[isEs ? 'es' : 'en'].map((item) => ({
+                "@type": "Question",
+                "name": item.question,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item.answer
+                }
+            }))
+        };
+
         mainContentComponent = (
             <>
                 <SEOHead 
@@ -326,7 +341,7 @@ const App: React.FC = () => {
                     ogImageAlt={isEs ? "AHB Insurance Solutions - Especialistas en Medicare, Gastos Finales e IUL en Florida" : "AHB Insurance Solutions - Florida Medicare, Final Expense and IUL Specialists"}
                     datePublished="2024-01-15"
                     dateModified="2026-11-21"
-                    schema={homeBreadcrumbSchema}
+                    schema={[homeBreadcrumbSchema, homeFaqSchema]}
                 />
                 <Hero content={content.hero} language={language} />
                 <div className="post-hero-container relative z-20">
@@ -350,7 +365,7 @@ const App: React.FC = () => {
 
                 <ErrorBoundary componentName="WhyChooseUs">
                     <Suspense fallback={<div className="min-h-[420px] bg-white" />}>
-                        <WhyChooseUs content={content.whyChooseUs} />
+                        <WhyChooseUs content={content.whyChooseUs} language={language} />
                     </Suspense>
                 </ErrorBoundary>
 

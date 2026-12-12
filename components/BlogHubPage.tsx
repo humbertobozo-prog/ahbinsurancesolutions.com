@@ -34,13 +34,20 @@ const renderInlineMarkdown = (text: string): React.ReactNode[] => {
         }
         const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (linkMatch) {
-            const isExternal = linkMatch[2].startsWith('http');
+            const href = linkMatch[2];
+            const isExternal = href.startsWith('http');
             return (
                 <a
                     key={idx}
-                    href={linkMatch[2]}
+                    href={href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
+                    onClick={!isExternal ? (e) => {
+                        e.preventDefault();
+                        window.history.pushState({}, '', href);
+                        window.dispatchEvent(new Event('popstate'));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } : undefined}
                     className="text-primary font-bold underline decoration-accent decoration-2 underline-offset-2 hover:text-secondary transition-colors"
                 >
                     {linkMatch[1]}
@@ -160,7 +167,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                             <div className="flex items-center gap-3">
                                 <Image 
                                     src={currentPost.author.image} 
-                                    alt={currentPost.author.name} 
+                                    alt={isEs ? `${currentPost.author.name}, corredor de seguros Medicare licenciado en Florida NPN ${currentPost.author.npn}` : `${currentPost.author.name}, licensed Florida Medicare insurance broker NPN ${currentPost.author.npn}`} 
                                     className="w-full h-full object-cover" 
                                     containerClassName="w-12 h-12 rounded-full border-2 border-primary overflow-hidden flex-shrink-0"
                                     loading="lazy"
@@ -196,7 +203,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                                 src={currentPost.image} 
                                 srcSet={responsiveProps.srcSet}
                                 sizes={responsiveProps.sizes}
-                                alt={postTitle} 
+                                alt={`${postTitle} — AHB Insurance Solutions Florida`} 
                                 width="800"
                                 height="450"
                                 loading="lazy"
@@ -279,7 +286,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                     <div className="mt-12 p-6 bg-light-gray rounded-2xl border border-gray-200 flex flex-col sm:flex-row items-center gap-6">
                         <Image 
                             src={currentPost.author.image} 
-                            alt={currentPost.author.name} 
+                            alt={isEs ? `${currentPost.author.name}, corredor de seguros Medicare licenciado en Florida NPN ${currentPost.author.npn}` : `${currentPost.author.name}, licensed Florida Medicare insurance broker NPN ${currentPost.author.npn}`} 
                             className="w-full h-full object-cover" 
                             containerClassName="w-20 h-20 rounded-full border-2 border-primary overflow-hidden flex-shrink-0"
                             loading="lazy"
@@ -462,7 +469,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
                                                 src={post.image} 
                                                 srcSet={responsiveProps.srcSet}
                                                 sizes={responsiveProps.sizes}
-                                                alt={postTitle} 
+                                                alt={`${postTitle} — AHB Insurance Solutions Florida`} 
                                                 width="400"
                                                 height="225"
                                                 loading="lazy"

@@ -32,8 +32,8 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
     const heroSrcSet = `${imageSm} 480w, ${imageMd600} 600w, ${imageMd} 800w, ${imageLg} 1200w`;
 
     const heroAlt = language === 'es'
-        ? "Andrés Bozo asesorando en seguros de Medicare y vida en Florida"
-        : "Licensed Florida insurance broker Andres Bozo guiding seniors on Medicare";
+        ? "Andrés H. Bozo, corredor de seguros Medicare y vida licenciado en Florida NPN 21228432"
+        : "Andres H. Bozo, licensed Florida Medicare, burial, and life insurance broker NPN 21228432";
 
     return (
         <section id="home" className="bg-gradient-to-b from-slate-50 via-light-gray to-white relative overflow-hidden" aria-labelledby="hero-heading">
