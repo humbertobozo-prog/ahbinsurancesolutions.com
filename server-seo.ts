@@ -537,7 +537,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <ul>
             <li><strong>IEP (Período Inicial de Inscripción):</strong> Ventana de 7 meses (3 meses antes del mes de cumpleaños 65, el mes del cumpleaños y 3 meses después) para solicitar Partes A y B.</li>
             <li><strong>MOEP (Ventana Abierta de Medigap):</strong> 6 meses continuos desde el primer día del mes en que tiene 65 años o más y está inscrito en la Parte B de Medicare. Inmunidad total contra cuestionarios médicos de salud y emisión garantizada por ley federal.</li>
-            <li><strong>AEP (Inscripción Anual - 15 Oct a 7 Dic 2026):</strong> Ventana anual de otoño para modificar planes de medicamentos Parte D o cambiar coberturas Advantage para el año de beneficios 2027.</li>
+            <li><strong>OEP Medicare Advantage (1 Ene – 31 Mar 2027):</strong> Ventana abierta para afiliados actuales de Medicare Advantage que necesiten hacer un cambio único de plan Advantage o regresar a Medicare Original con Parte D.</li>
+            <li><strong>AEP (Inscripción Anual - 15 Oct a 7 Dic):</strong> Ventana anual de otoño (el período para 2027 cerró el 7 de diciembre de 2026) para modificar planes Parte D o Advantage del año siguiente.</li>
           </ul>
         </section>
 
@@ -689,7 +690,8 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
           <ul>
             <li><strong>IEP (Initial Enrollment Period):</strong> 7-month window spanning 3 months before your 65th birthday month, your birthday month, and 3 months after.</li>
             <li><strong>MOEP (Medigap Open Enrollment Period):</strong> 6-month window starting automatically on the first day of the month in which you are age 65 or older and enrolled in Medicare Part B, with guaranteed acceptance and zero medical underwriting.</li>
-            <li><strong>AEP (Annual Enrollment Period - Oct 15 to Dec 7, 2026):</strong> Annual fall window to join, drop, or switch Medicare Advantage and Part D prescription drug plans for 2027 coverage.</li>
+            <li><strong>Medicare Advantage OEP (Jan 1 – Mar 31, 2027):</strong> One-time adjustment window for existing Medicare Advantage enrollees to switch Advantage plans or return to Original Medicare with standalone Part D.</li>
+            <li><strong>AEP (Annual Enrollment Period - Oct 15 to Dec 7):</strong> Annual fall window (2027 cycle closed Dec 7, 2026) to join, drop, or switch Medicare Advantage and Part D plans for the upcoming year.</li>
           </ul>
         </section>
 

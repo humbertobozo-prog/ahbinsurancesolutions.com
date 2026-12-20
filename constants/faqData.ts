@@ -38,8 +38,8 @@ export const faqsEs: FaqItem[] = [
   },
   {
     category: 'medicare',
-    q: '¿Qué es el Período Anual de Inscripción Abierta (AEP) de Medicare (15 oct – 7 dic 2026)?',
-    a: 'El Período Anual de Inscripción de Medicare (AEP) se celebra del 15 de octubre al 7 de diciembre de 2026. Durante este período, los beneficiarios en Florida pueden inscribirse o cambiarse de plan Medicare Advantage (Parte C) o de medicamentos (Parte D) para el año de beneficios 2027. Además, puede consultar con el corredor Andrés Bozo en cualquier momento del año para evaluar suplementos Medigap.'
+    q: '¿Qué es el Período de Inscripción Abierta de Medicare Advantage (OEP: 1 ene – 31 mar 2027)?',
+    a: 'Tras el cierre del AEP de otoño (15 oct – 7 dic 2026), los beneficiarios que ya cuentan con un plan Medicare Advantage (Parte C) al 1 de enero de 2027 tienen del 1 de enero al 31 de marzo de 2027 (OEP) para realizar un cambio: pasarse a otro plan Advantage (con o sin Parte D) o volver a Medicare Original y agregar un plan Parte D independiente. Además, puede evaluar pólizas Medigap en cualquier momento del año.'
   },
 
   // Final Expense (6)
@@ -217,8 +217,8 @@ export const faqsEn: FaqItem[] = [
   },
   {
     category: 'medicare',
-    q: 'What is the Medicare Annual Enrollment Period (AEP, Oct 15 – Dec 7, 2026)?',
-    a: 'The Medicare Annual Enrollment Period (AEP) runs from October 15 through December 7, 2026. During this crucial window, Florida beneficiaries can join, switch, or drop Medicare Advantage (Part C) and Part D drug plans for coverage starting January 1, 2027. Independent broker Andres Bozo is also available year-round to evaluate Medigap supplement policies.'
+    q: 'What is the 2027 Medicare Advantage Open Enrollment Period (OEP, Jan 1 – Mar 31, 2027)?',
+    a: 'Now that fall AEP (Oct 15 – Dec 7, 2026) has closed, seniors already enrolled in a Medicare Advantage (Part C) plan as of January 1, 2027 have from January 1 through March 31, 2027 to make one change: switch to another Medicare Advantage plan (with or without Part D), or return to Original Medicare and join a standalone Part D drug plan. Medigap supplement options can be reviewed year-round.'
   },
 
   // Final Expense (6)

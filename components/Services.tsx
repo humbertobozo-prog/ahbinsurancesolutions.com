@@ -86,7 +86,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, hig
                     href={targetUrl}
                     onClick={handleClick}
                     aria-label={`${ctaText.replace(/➔|->/g, '').trim()} - ${title} (AHB Insurance Solutions)`}
-                    className="inline-block w-full bg-primary hover:bg-secondary text-white font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-sm hover:shadow transition-all text-center cursor-pointer"
+                    className="inline-block w-full bg-primary hover:bg-secondary text-white font-bold text-xs lg:text-sm uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-sm hover:shadow transition-all text-center cursor-pointer"
                 >
                     {ctaText}
                 </a>
@@ -97,10 +97,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, hig
 
 export const Services: React.FC<ServicesProps> = ({ content, language = 'en' }) => {
     return (
-        <section id="services" className="bg-light-gray py-16 md:py-20 contain-section-defer" aria-labelledby="services-heading">
+        <section id="services" className="bg-light-gray py-16 md:py-20" aria-labelledby="services-heading">
             <div className="container mx-auto px-6">
                 <div className="text-center mb-16">
-                    <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">
+                    <span className="text-primary font-black uppercase tracking-[0.25em] text-xs lg:text-sm mb-4 block">
                         AHB Insurance Solutions
                     </span>
                     <h2 id="services-heading" className="text-4xl md:text-5xl font-black font-heading text-primary leading-tight">

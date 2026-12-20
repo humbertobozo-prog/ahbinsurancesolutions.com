@@ -22,16 +22,16 @@ export const ComplianceLinks: React.FC<ComplianceLinksProps> = ({ content, langu
                                 ? 'Guía Rápida para Familias y Adultos Mayores'
                                 : 'Simple Answers About Medicare, Burial & Life Coverage'}
                         </h2>
-                        <p className="text-sm text-slate-600 mb-6">
+                        <p className="text-sm lg:text-base text-slate-600 mb-6">
                             {isEs
                                 ? 'Escrito por Andrés H. Bozo (NPN 21228432) · Actualizado: 20 de noviembre de 2026'
                                 : 'Plain-language guide written by licensed broker Andres H. Bozo (NPN 21228432). Updated November 20, 2026.'}
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm lg:text-base text-slate-700 leading-relaxed">
                             {faqItems.map((item) => (
                                 <article key={item.question}>
-                                    <h3 className="font-bold text-primary text-base mb-1.5">
+                                    <h3 className="font-bold text-primary text-base lg:text-lg mb-1.5">
                                         {item.question}
                                     </h3>
                                     <p>{item.answer}</p>
@@ -47,8 +47,8 @@ export const ComplianceLinks: React.FC<ComplianceLinksProps> = ({ content, langu
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                                 </svg>
                             </div>
-                            <h2 id="compliance-heading" className="text-xl font-black font-heading text-primary mb-3 uppercase tracking-tight">{content.title}</h2>
-                            <p className="text-sm text-gray-700 leading-relaxed font-medium">
+                            <h2 id="compliance-heading" className="text-xl lg:text-2xl font-black font-heading text-primary mb-3 uppercase tracking-tight">{content.title}</h2>
+                            <p className="text-sm lg:text-base text-gray-700 leading-relaxed font-medium">
                                 {content.description}
                             </p>
                         </div>
@@ -63,17 +63,17 @@ export const ComplianceLinks: React.FC<ComplianceLinksProps> = ({ content, langu
                                     className="group p-5 bg-light-gray rounded-2xl border border-gray-100 hover:border-accent hover:shadow-md transition-all duration-300 flex flex-col"
                                 >
                                     <div className="flex justify-between items-center mb-2">
-                                        <span className="text-primary font-black text-sm uppercase tracking-wider group-hover:text-secondary">{item.label}</span>
+                                        <span className="text-primary font-black text-sm lg:text-base uppercase tracking-wider group-hover:text-secondary">{item.label}</span>
                                         <svg aria-hidden="true" className="w-4 h-4 text-gray-500 group-hover:text-accent transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                         </svg>
                                     </div>
-                                    <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em]">{item.source}</span>
+                                    <span className="text-xs font-black text-secondary uppercase tracking-[0.15em]">{item.source}</span>
                                 </a>
                             ))}
                             
                             {/* Visible CMS & Financial Disclaimers */}
-                            <div className="sm:col-span-2 p-4 bg-accent/10 rounded-2xl border border-accent/25 text-xs text-slate-700 leading-relaxed">
+                            <div className="sm:col-span-2 p-4 bg-accent/10 rounded-2xl border border-accent/25 text-sm text-slate-700 leading-relaxed">
                                 <p className="font-bold text-primary mb-1">
                                     {isEs ? 'Aviso Legal de Medicare y Cumplimiento' : 'Important Medicare & Policy Disclaimers'}
                                 </p>

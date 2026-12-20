@@ -1184,7 +1184,7 @@ export const GainesvilleLocationPage: React.FC<GainesvilleLocationPageProps> = (
       </section>
 
       {/* Embedded Contact Form & Final CTA */}
-      <section id="contact" className="py-16 bg-white border-t border-slate-200">
+      <section id="contact" className="py-12 md:py-16 bg-white border-t border-slate-200 scroll-mt-16 lg:scroll-mt-[4.75rem]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-md border border-emerald-200">

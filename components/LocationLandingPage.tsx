@@ -609,9 +609,9 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
 
             {/* Structured Local NAP Footer */}
             <Footer content={content.footer} common={content.common} language={activeLang} onOpenLegalModal={onOpenLegalModal} />
-            <WhatsAppButton ariaLabel={content.whatsappButton.ariaLabel} />
+            <WhatsAppButton ariaLabel={content.whatsappButton.ariaLabel} language={activeLang} />
             <BackToTopButton />
-            <TapToCallButton label={content.tapToCallButton.label} phone={content.tapToCallButton.phone} />
+            <TapToCallButton label={content.tapToCallButton.label} phone={content.tapToCallButton.phone} language={activeLang} />
         </div>
     );
 };

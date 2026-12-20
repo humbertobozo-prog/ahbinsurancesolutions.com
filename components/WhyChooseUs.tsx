@@ -11,7 +11,7 @@ interface WhyChooseUsProps {
 export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ content, language = 'en' }) => {
     const isEs = language === 'es';
     return (
-        <section id="why-us" className="py-16 md:py-20 bg-white contain-section-defer" aria-labelledby="why-us-heading">
+        <section id="why-us" className="py-16 md:py-20 bg-white" aria-labelledby="why-us-heading">
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
                 <div className="md:w-1/2">
                     <Image 

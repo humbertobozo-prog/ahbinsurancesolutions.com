@@ -176,7 +176,7 @@ export const AnnuitiesPage: React.FC<AnnuitiesPageProps> = ({ language, onOpenQu
                             {isEs ? 'Anualidades en Florida' : 'Florida Fixed Annuities'}
                         </span>
                     </div>
-                    <span className="text-[11px] text-gray-600 font-semibold">
+                    <span className="text-xs text-gray-600 font-semibold">
                         {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>

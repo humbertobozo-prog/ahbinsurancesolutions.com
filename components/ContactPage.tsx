@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Language } from '../types';
 import { SEOHead } from './SEOHead';
 import { ContactForm } from './ContactForm';
@@ -11,6 +11,8 @@ import {
   isLocalInPersonCounty,
   suggestCountyFromZip,
 } from '../utils/floridaZipValidator';
+import { trackLeadSubmission } from '../utils/analytics';
+import { consumeQuotePrefill, scrollToElementById } from '../utils/navigation';
 
 interface ContactPageProps {
   language: Language;
@@ -72,6 +74,27 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
   const [directStatus, setDirectStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [savedLeadId, setSavedLeadId] = useState<string | null>(null);
   const [countyNotice, setCountyNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const parsed = consumeQuotePrefill();
+    if (!parsed) return;
+    if (parsed.product) {
+      setSelectedService(parsed.product);
+    }
+    if (parsed.mode === 'quote' || parsed.mode === 'message') {
+      setActiveMode(parsed.mode);
+    } else if (parsed.summary) {
+      setActiveMode('message');
+    }
+    if (parsed.summary) {
+      setDirectForm((prev) => ({ ...prev, message: parsed.summary || prev.message }));
+    }
+    if (parsed.scrollToForm) {
+      window.setTimeout(() => {
+        scrollToElementById('contact-form-panel', { behavior: 'smooth', maxWaitMs: 800 });
+      }, 120);
+    }
+  }, []);
 
   const services: Array<{ id: ProductInterest; labelEn: string; labelEs: string }> = [
     { id: 'medicare', labelEn: 'Medicare Comparison', labelEs: 'Comparación Medicare' },
@@ -255,6 +278,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
     }).catch((err) => console.warn('Server contact backup ping failed:', err));
 
     if (persistedLeadId || emailDeliveryStatus === 'sent') {
+      trackLeadSubmission({
+        formType: 'direct_message',
+        product: selectedService,
+        county: safeCounty,
+        consultationMode: directForm.consultationMode,
+        language: isEs ? 'es' : 'en',
+      });
       setDirectStatus('success');
     } else {
       setDirectStatus('error');
@@ -371,14 +401,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                 />
               </div>
               <div className="text-left">
-                <div className="text-sm font-black text-white group-hover:text-accent transition-colors flex items-center gap-1">
+                <div className="text-sm lg:text-base font-black text-white group-hover:text-accent transition-colors flex items-center gap-1">
                   <span>Andres H. Bozo</span>
                   <span className="text-xs text-accent">➔</span>
                 </div>
-                <div className="text-[11px] font-bold text-gray-300">
+                <div className="text-xs font-bold text-gray-200">
                   {isEs ? 'Corredor Licenciado Florida · NPN: 21228432' : 'Licensed Florida Broker · NPN: 21228432'}
                 </div>
-                <div className="text-[10px] text-amber-300 font-black uppercase tracking-wider">
+                <div className="text-xs text-amber-300 font-black uppercase tracking-wider">
                   {isEs ? 'Acerca de Andrés Bozo' : 'About Andres Bozo'}
                 </div>
               </div>
@@ -387,7 +417,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
             <div className="flex flex-col sm:flex-row gap-2.5">
               <a
                 href="tel:+13522258389"
-                className="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-3 rounded-xl font-black text-xs md:text-sm transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-3 rounded-xl font-black text-sm lg:text-base transition-all shadow-md"
               >
                 <span>📞</span>
                 <span>(352) 225-8389</span>
@@ -396,7 +426,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                 href="https://wa.me/13522258389"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-4 py-3 rounded-xl font-black text-xs md:text-sm transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-4 py-3 rounded-xl font-black text-sm lg:text-base transition-all shadow-md"
               >
                 <span>💬</span>
                 <span>{isEs ? 'WhatsApp Directo' : 'WhatsApp Andres'}</span>
@@ -407,7 +437,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
       </section>
 
       {/* Topic Selector + Mode Toggle */}
-      <section className="pt-8 pb-4 bg-white">
+      <section id="contact-form-panel" className="pt-6 pb-4 bg-white scroll-mt-16 lg:scroll-mt-[4.75rem]">
         <div className="container mx-auto px-4 text-center max-w-4xl">
           <h2 className="text-lg md:text-xl font-black text-primary mb-4">
             {isEs ? '1. ¿Sobre qué tema desea hablar con Andrés?' : '1. What would you like to talk with Andres about?'}
@@ -518,14 +548,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     <h3 className="text-xl md:text-2xl font-black text-white">
                       {isEs ? 'Escriba su Mensaje Directo para Andrés' : 'Write Your Direct Message to Andres'}
                     </h3>
-                    <p className="text-xs md:text-sm text-gray-300 mt-1">
+                    <p className="text-sm lg:text-base text-gray-200 mt-1">
                       {isEs
                         ? 'Su solicitud queda registrada de forma segura y llega directamente a andreshbozo@ahbinsurancesolutions.com.'
                         : 'Your request is securely saved and routed directly to andreshbozo@ahbinsurancesolutions.com — zero call centers.'}
                     </p>
                   </div>
 
-                  <form onSubmit={handleDirectSubmit} className="bg-white text-dark-gray rounded-2xl p-6 md:p-8 space-y-4">
+                  <form onSubmit={handleDirectSubmit} className="bg-white text-dark-gray rounded-2xl p-6 md:p-8 lg:p-10 space-y-5">
                     <div className="hidden" aria-hidden="true">
                       <input
                         type="text"
@@ -539,7 +569,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="direct-name" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-name" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {content.contactForm.steps[3].inputs.name} *
                         </label>
                         <input
@@ -550,15 +580,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.name}
                           onChange={handleDirectChange}
                           placeholder={isEs ? 'Ej. María González' : 'e.g. Maria Gonzalez'}
-                          className={`w-full px-4 py-3 rounded-xl border-2 outline-none text-sm font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
                             directErrors.name ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
-                        {directErrors.name && <p className="mt-1 text-xs text-red-600 font-bold">{directErrors.name}</p>}
+                        {directErrors.name && <p className="mt-1 text-xs lg:text-sm text-red-600 font-bold">{directErrors.name}</p>}
                       </div>
 
                       <div>
-                        <label htmlFor="direct-phone" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-phone" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {content.contactForm.steps[3].inputs.phone} *
                         </label>
                         <input
@@ -569,17 +599,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.phone}
                           onChange={handleDirectChange}
                           placeholder="(352) 225-8389"
-                          className={`w-full px-4 py-3 rounded-xl border-2 outline-none text-sm font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
                             directErrors.phone ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
-                        {directErrors.phone && <p className="mt-1 text-xs text-red-600 font-bold">{directErrors.phone}</p>}
+                        {directErrors.phone && <p className="mt-1 text-xs lg:text-sm text-red-600 font-bold">{directErrors.phone}</p>}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="direct-email" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-email" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {content.contactForm.steps[3].inputs.email} *
                         </label>
                         <input
@@ -590,15 +620,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.email}
                           onChange={handleDirectChange}
                           placeholder="ejemplo@email.com"
-                          className={`w-full px-4 py-3 rounded-xl border-2 outline-none text-sm font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
                             directErrors.email ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
-                        {directErrors.email && <p className="mt-1 text-xs text-red-600 font-bold">{directErrors.email}</p>}
+                        {directErrors.email && <p className="mt-1 text-xs lg:text-sm text-red-600 font-bold">{directErrors.email}</p>}
                       </div>
 
                       <div>
-                        <label htmlFor="direct-zip" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-zip" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {isEs ? 'Código Postal en Florida (Opcional)' : 'Florida ZIP Code (Optional)'}
                         </label>
                         <input
@@ -611,7 +641,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.zipCode}
                           onChange={handleDirectChange}
                           placeholder={isEs ? 'Ej. 32607, 34471' : 'e.g. 32607, 34471'}
-                          className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-sm font-bold"
+                          className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-base lg:text-lg font-bold"
                         />
                       </div>
                     </div>
@@ -619,7 +649,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     {/* County + Consultation Modality */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="direct-county" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-county" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {isEs ? 'Condado en Florida' : 'Florida County'} *
                         </label>
                         <select
@@ -627,7 +657,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           name="county"
                           value={directForm.county}
                           onChange={handleDirectChange}
-                          className={`w-full px-3.5 py-3 rounded-xl border-2 outline-none text-sm font-bold ${
+                          className={`w-full px-3.5 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
                             directErrors.county ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         >
@@ -649,12 +679,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           </optgroup>
                         </select>
                         {directErrors.county && (
-                          <p className="mt-1 text-xs text-red-600 font-bold">{directErrors.county}</p>
+                          <p className="mt-1 text-xs lg:text-sm text-red-600 font-bold">{directErrors.county}</p>
                         )}
                       </div>
 
                       <div>
-                        <label htmlFor="direct-mode" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                        <label htmlFor="direct-mode" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                           {isEs ? 'Modalidad de Consulta' : 'Preferred Consultation Mode'} *
                         </label>
                         <select
@@ -662,7 +692,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           name="consultationMode"
                           value={directForm.consultationMode}
                           onChange={handleDirectChange}
-                          className="w-full px-3.5 py-3 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-sm font-bold"
+                          className="w-full px-3.5 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-base lg:text-lg font-bold"
                         >
                           {CONSULTATION_MODE_OPTIONS.map((m) => (
                             <option
@@ -683,13 +713,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     </div>
 
                     {countyNotice && (
-                      <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5 font-semibold">
+                      <p className="text-xs lg:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3 font-semibold">
                         {countyNotice}
                       </p>
                     )}
 
                     <div>
-                      <label htmlFor="direct-message" className="block text-xs font-black text-primary uppercase tracking-wider mb-1.5">
+                      <label htmlFor="direct-message" className="block text-sm lg:text-base font-black text-primary uppercase tracking-wide mb-1.5">
                         {isEs ? 'Su Mensaje para Andrés H. Bozo *' : 'Your Message for Andres H. Bozo *'}
                       </label>
                       <textarea
@@ -704,32 +734,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                             ? 'Escriba su pregunta sobre Medicare, Gastos Finales, IUL o Anualidades, su edad aproximada y el mejor horario para contactarle...'
                             : 'Write your question about Medicare, Final Expense, IUL, or Annuities, your approximate age, and the best time for Andres to reach out...'
                         }
-                        className={`w-full px-4 py-3 rounded-xl border-2 outline-none text-sm font-medium text-gray-900 resize-y ${
+                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base font-medium text-gray-900 resize-y ${
                           directErrors.message ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                         }`}
                       />
                       {directErrors.message && (
-                        <p className="mt-1 text-xs text-red-600 font-bold">{directErrors.message}</p>
+                        <p className="mt-1 text-xs lg:text-sm text-red-600 font-bold">{directErrors.message}</p>
                       )}
                     </div>
 
                     {directStatus === 'error' && (
                       <div
                         role="alert"
-                        className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-center"
+                        className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-bold text-center"
                       >
                         {content.contactForm.errorMessage}
                       </div>
                     )}
 
-                    <p className="text-[11px] text-gray-700 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
+                    <p className="text-xs lg:text-sm text-gray-700 leading-relaxed bg-gray-50 p-3.5 rounded-xl border border-gray-200">
                       {content.contactForm.steps[3].legalText}
                     </p>
 
                     <button
                       type="submit"
                       disabled={directStatus === 'loading'}
-                      className="w-full bg-accent text-primary text-base md:text-lg font-black py-4 rounded-xl shadow-lg hover:bg-[#FFB81C] transition-all uppercase tracking-widest active:scale-95 disabled:opacity-50"
+                      className="w-full bg-accent text-primary text-base md:text-lg lg:text-xl font-black py-4 rounded-xl shadow-lg hover:bg-[#FFB81C] transition-all uppercase tracking-widest active:scale-95 disabled:opacity-50"
                     >
                       {directStatus === 'loading'
                         ? isEs
@@ -748,6 +778,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
               content={content.contactForm}
               language={language}
               selectedService={selectedServiceLabel}
+              prefillMessage={directForm.message || null}
+              sectionId="contact-wizard-section"
             />
           )}
         </div>
@@ -758,12 +790,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
         <div className="container mx-auto px-4 md:px-6 max-w-4xl space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-700">
             <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
-              <h3 className="font-black text-primary uppercase tracking-wider text-xs mb-2">
+              <h3 className="font-black text-primary uppercase tracking-wider text-xs lg:text-sm mb-2">
                 {isEs
                   ? 'Dirección Postal / Administrativa — Gainesville, FL'
                   : 'Mailing & Administrative Address — Gainesville, FL'}
               </h3>
-              <p className="text-xs leading-relaxed">
+              <p className="text-xs lg:text-sm leading-relaxed">
                 5500 SW Archer Road, Ste H103
                 <br />
                 Gainesville, FL 32607
@@ -774,20 +806,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
               </p>
             </div>
             <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
-              <h3 className="font-black text-primary uppercase tracking-wider text-xs mb-2">
+              <h3 className="font-black text-primary uppercase tracking-wider text-xs lg:text-sm mb-2">
                 {isEs ? 'Licencia y Transparencia' : 'Licensing & Transparency'}
               </h3>
-              <p className="text-xs leading-relaxed">
+              <p className="text-xs lg:text-sm leading-relaxed">
                 {isEs
                   ? 'Andrés H. Bozo es un corredor independiente licenciado por el Departamento de Servicios Financieros de Florida (NPN 21228432). Sin honorarios de corretaje.'
                   : 'Andres H. Bozo is an independent broker licensed by the Florida Department of Financial Services (NPN 21228432). Zero broker consultation fees.'}
               </p>
             </div>
             <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
-              <h3 className="font-black text-primary uppercase tracking-wider text-xs mb-2">
+              <h3 className="font-black text-primary uppercase tracking-wider text-xs lg:text-sm mb-2">
                 {isEs ? 'Horario de Respuesta Directa' : 'Direct Response Hours'}
               </h3>
-              <p className="text-xs leading-relaxed">
+              <p className="text-xs lg:text-sm leading-relaxed">
                 {isEs
                   ? 'Lunes a Sábado de 8:00 AM a 8:00 PM EST. Llame al (352) 225-8389 o escriba directamente a andreshbozo@ahbinsurancesolutions.com.'
                   : 'Monday through Saturday, 8:00 AM – 8:00 PM EST. Call (352) 225-8389 or email andreshbozo@ahbinsurancesolutions.com directly.'}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { KeyTakeaways } from './components/KeyTakeaways';
@@ -12,6 +12,13 @@ import { TapToCallButton } from './components/TapToCallButton';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SEOHead } from './components/SEOHead';
 import { HOME_FAQ_ITEMS } from './constants/homeFaq';
+import type { ProductInterest } from './utils/floridaZipValidator';
+import { initGlobalClickTracking, trackPageView } from './utils/analytics';
+import {
+    inferProductFromPath,
+    navigateToQuotePage,
+    scrollToElementById,
+} from './utils/navigation';
 
 // Slugs for fast routing without bundling hundreds of KB of data into the main chunk
 const VALID_BLOG_SLUGS = new Set([
@@ -66,6 +73,7 @@ const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const TrustBadges = React.lazy(() => import('./components/TrustBadges'));
 const ComplianceLinks = React.lazy(() => import('./components/ComplianceLinks'));
 const ContactForm = React.lazy(() => import('./components/ContactForm'));
+const CoverageEstimator = React.lazy(() => import('./components/CoverageEstimator'));
 
 const getInitialLanguage = (): Language => {
     if (typeof window === 'undefined') return 'en';
@@ -78,16 +86,37 @@ const App: React.FC = () => {
     const [path, setPath] = useState(() => (typeof window !== 'undefined' ? window.location.pathname : '/'));
     const [legalModalOpen, setLegalModalOpen] = useState(false);
     const [legalModalTab, setLegalModalTab] = useState<'terms' | 'privacy'>('terms');
+    const [estimatorPrefill, setEstimatorPrefill] = useState<{
+        product: ProductInterest;
+        summary: string;
+        key: number;
+    } | null>(null);
 
     const handleOpenLegalModal = (tab: 'terms' | 'privacy') => {
         setLegalModalTab(tab);
         setLegalModalOpen(true);
     };
 
-    const handleNavigateToQuote = () => {
-        window.history.pushState({}, '', language === 'es' ? '/es/contacto' : '/contact');
-        window.dispatchEvent(new Event('popstate'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    const handleNavigateToQuote = (productOverride?: ProductInterest) => {
+        navigateToQuotePage(language, {
+            product: productOverride ?? inferProductFromPath(window.location.pathname),
+            mode: 'quote',
+            scrollToForm: true,
+        });
+    };
+
+    const handleEstimatorQuote = (product: ProductInterest, summary: string) => {
+        setEstimatorPrefill({ product, summary, key: Date.now() });
+        if (document.getElementById('contact')) {
+            scrollToElementById('contact', { behavior: 'smooth' });
+        } else {
+            navigateToQuotePage(language, {
+                product,
+                mode: 'message',
+                summary,
+                scrollToForm: true,
+            });
+        }
     };
 
     useEffect(() => {
@@ -148,6 +177,72 @@ const App: React.FC = () => {
     const baseUrl = 'https://www.ahbinsurancesolutions.com';
 
     const cleanPath = path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path;
+    const lastTrackedPathRef = useRef<string | null>(null);
+
+    useEffect(() => {
+        return initGlobalClickTracking();
+    }, []);
+
+    useEffect(() => {
+        if (lastTrackedPathRef.current === null) {
+            // Skip initial load because index.html already sends the initial GA4 page_view.
+            lastTrackedPathRef.current = cleanPath;
+            return;
+        }
+        if (lastTrackedPathRef.current === cleanPath) return;
+        lastTrackedPathRef.current = cleanPath;
+
+        const timer = window.setTimeout(() => {
+            trackPageView(cleanPath, document.title, language);
+        }, 120);
+
+        return () => window.clearTimeout(timer);
+    }, [cleanPath, language]);
+
+    useEffect(() => {
+        const handleHashScroll = () => {
+            const hash = window.location.hash.replace(/^#/, '');
+            if (hash === 'contact' || hash === 'estimator' || hash === 'contact-form-panel') {
+                scrollToElementById(hash, { behavior: 'smooth', maxWaitMs: 1800 });
+            } else if (hash === 'quote') {
+                // Legacy #quote alias redirects cleanly to estimator or contact section
+                if (document.getElementById('contact')) {
+                    scrollToElementById('contact', { behavior: 'smooth', maxWaitMs: 1200 });
+                } else if (document.getElementById('estimator')) {
+                    scrollToElementById('estimator', { behavior: 'smooth', maxWaitMs: 1200 });
+                }
+            }
+        };
+
+        const handleAnchorClick = (event: MouseEvent) => {
+            if (event.defaultPrevented) return;
+            const target = event.target as HTMLElement | null;
+            const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+            if (!anchor) return;
+            const id = (anchor.getAttribute('href') || '').replace(/^#/, '');
+            if (id !== 'contact' && id !== 'estimator' && id !== 'contact-form-panel' && id !== 'quote') {
+                return;
+            }
+            const resolvedId =
+                id === 'quote'
+                    ? document.getElementById('contact')
+                        ? 'contact'
+                        : 'estimator'
+                    : id;
+            if (document.getElementById(resolvedId)) {
+                event.preventDefault();
+                scrollToElementById(resolvedId, { behavior: 'smooth' });
+            }
+        };
+
+        handleHashScroll();
+        window.addEventListener('hashchange', handleHashScroll);
+        document.addEventListener('click', handleAnchorClick);
+        return () => {
+            window.removeEventListener('hashchange', handleHashScroll);
+            document.removeEventListener('click', handleAnchorClick);
+        };
+    }, [cleanPath]);
 
     const landingPaths = [
         '/final-expense-miami',
@@ -196,6 +291,7 @@ const App: React.FC = () => {
                                 <ContactForm 
                                     content={translations[cleanPath === '/spanish-insurance-orlando' ? 'es' : language].contactForm} 
                                     language={cleanPath === '/spanish-insurance-orlando' ? 'es' : language}
+                                    selectedService={inferProductFromPath(cleanPath) ?? null}
                                     onOpenLegalModal={handleOpenLegalModal}
                                 />
                             </Suspense>
@@ -223,9 +319,9 @@ const App: React.FC = () => {
         cleanPath === '/medicare-supplement-florida' ||
         cleanPath === '/es/suplemento-medicare-florida'
     ) {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><MedicarePage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><MedicarePage language={language} onOpenQuote={() => handleNavigateToQuote('medicare')} /></Suspense>;
     } else if (cleanPath === '/final-expense' || cleanPath === '/es/gastos-finales') {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><FinalExpensePage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><FinalExpensePage language={language} onOpenQuote={() => handleNavigateToQuote('final-expense')} /></Suspense>;
     } else if (
         cleanPath === '/iul-retirement' || 
         cleanPath === '/es/iul-jubilacion' ||
@@ -235,16 +331,17 @@ const App: React.FC = () => {
         cleanPath === '/es/iul-florida' ||
         cleanPath === '/iul-jubilacion'
     ) {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><IULPage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><IULPage language={language} onOpenQuote={() => handleNavigateToQuote('iul')} /></Suspense>;
     } else if (cleanPath === '/annuities-florida' || cleanPath === '/es/anualidades-florida' || cleanPath === '/annuities' || cleanPath === '/es/anualidades') {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><AnnuitiesPage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><AnnuitiesPage language={language} onOpenQuote={() => handleNavigateToQuote('annuities')} /></Suspense>;
     } else if (cleanPath === '/blog' || cleanPath === '/es/blog' || cleanPath.startsWith('/blog/') || cleanPath.startsWith('/es/blog/')) {
         const slug = cleanPath.startsWith('/blog/') ? cleanPath.replace('/blog/', '') : (cleanPath.startsWith('/es/blog/') ? cleanPath.replace('/es/blog/', '') : undefined);
         const postExists = !slug || VALID_BLOG_SLUGS.has(slug);
         if (!postExists) {
             mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><NotFoundPage language={language} /></Suspense>;
         } else {
-            mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><BlogHubPage language={language} slug={slug} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+            const blogProduct = slug ? inferProductFromPath(slug) : undefined;
+            mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><BlogHubPage language={language} slug={slug} onOpenQuote={() => handleNavigateToQuote(blogProduct)} /></Suspense>;
         }
     } else if (cleanPath === '/city-guides' || cleanPath === '/es/guias-ciudades' || cleanPath.startsWith('/cities/') || cleanPath.startsWith('/es/ciudades/')) {
         const citySlug = cleanPath.startsWith('/cities/') ? cleanPath.replace('/cities/', '') : (cleanPath.startsWith('/es/ciudades/') ? cleanPath.replace('/es/ciudades/', '') : undefined);
@@ -252,7 +349,7 @@ const App: React.FC = () => {
         if (!cityExists) {
             mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><NotFoundPage language={language} /></Suspense>;
         } else {
-            mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><CityGuides key={citySlug || 'hub'} language={language} initialCitySlug={citySlug} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+            mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><CityGuides key={citySlug || 'hub'} language={language} initialCitySlug={citySlug} onOpenQuote={() => handleNavigateToQuote()} /></Suspense>;
         }
     } else if (
         cleanPath === '/locations/gainesville-fl' || 
@@ -271,6 +368,7 @@ const App: React.FC = () => {
                             <ContactForm 
                                 content={translations[language].contactForm} 
                                 language={language}
+                                sectionId="gainesville-contact-form"
                                 onOpenLegalModal={handleOpenLegalModal}
                             />
                         </ErrorBoundary>
@@ -286,9 +384,9 @@ const App: React.FC = () => {
             </Suspense>
         );
     } else if (cleanPath === '/faq' || cleanPath === '/es/preguntas-frecuentes') {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><FAQPage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><FAQPage language={language} onOpenQuote={() => handleNavigateToQuote()} /></Suspense>;
     } else if (cleanPath === '/about-us' || cleanPath === '/es/nosotros' || cleanPath === '/about-andres-bozo' || cleanPath === '/es/sobre-andres-bozo') {
-        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><AboutPage language={language} onOpenQuote={handleNavigateToQuote} /></Suspense>;
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><AboutPage language={language} onOpenQuote={() => handleNavigateToQuote()} /></Suspense>;
     } else if (cleanPath === '/contact' || cleanPath === '/es/contacto') {
         mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><ContactPage language={language} /></Suspense>;
     } else if (cleanPath === '/editorial-policy' || cleanPath === '/es/politica-editorial') {
@@ -357,6 +455,15 @@ const App: React.FC = () => {
                     </Suspense>
                 </ErrorBoundary>
 
+                <ErrorBoundary componentName="CoverageEstimator">
+                    <Suspense fallback={<div className="min-h-[420px] bg-slate-50" />}>
+                        <CoverageEstimator
+                            language={language}
+                            onRequestComparison={handleEstimatorQuote}
+                        />
+                    </Suspense>
+                </ErrorBoundary>
+
                 <ErrorBoundary componentName="AboutUs">
                     <Suspense fallback={<div className="min-h-[620px] bg-white" />}>
                         <AboutUs content={content.aboutUs} common={content.common} priority={false} />
@@ -383,7 +490,14 @@ const App: React.FC = () => {
 
                 <ErrorBoundary componentName="ContactForm">
                     <Suspense fallback={<div className="min-h-[540px] bg-light-gray" />}>
-                        <ContactForm content={content.contactForm} language={language} onOpenLegalModal={handleOpenLegalModal} />
+                        <ContactForm
+                            content={content.contactForm}
+                            language={language}
+                            selectedService={estimatorPrefill?.product ?? null}
+                            prefillMessage={estimatorPrefill?.summary ?? null}
+                            prefillKey={estimatorPrefill?.key}
+                            onOpenLegalModal={handleOpenLegalModal}
+                        />
                     </Suspense>
                 </ErrorBoundary>
 
@@ -416,7 +530,12 @@ const App: React.FC = () => {
             <Footer content={content.footer} common={content.common} language={language} onOpenLegalModal={handleOpenLegalModal} />
             <WhatsAppButton ariaLabel={content.whatsappButton.ariaLabel} language={language} />
             <BackToTopButton />
-            <TapToCallButton label={content.tapToCallButton?.label || (isEs ? 'Llamar al Broker' : 'Call Licensed Broker')} phone={content.tapToCallButton?.phone || '+13522258389'} />
+            <TapToCallButton
+                label={content.tapToCallButton?.label || (isEs ? 'Llamar al Broker' : 'Call Licensed Broker')}
+                phone={content.tapToCallButton?.phone || '+13522258389'}
+                language={language}
+                onOpenQuote={handleNavigateToQuote}
+            />
             {legalModalOpen && (
                 <Suspense fallback={null}>
                     <TermsAndPrivacyModal 

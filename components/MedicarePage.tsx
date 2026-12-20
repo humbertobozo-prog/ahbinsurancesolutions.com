@@ -3,6 +3,8 @@ import type { Language } from '../types';
 import { SEOHead } from './SEOHead';
 import { RelatedServices } from './RelatedServices';
 import { Image } from './Image';
+import { CoverageEstimator } from './CoverageEstimator';
+import { navigateToQuotePage } from '../utils/navigation';
 
 interface MedicarePageProps {
     language: Language;
@@ -171,7 +173,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                 ogImage="https://www.ahbinsurancesolutions.com/og/medicare-og.jpg"
                 ogImageAlt={isEs ? "Planes de Medicare Suplementario Medigap Plan G y Plan N en Florida - Andrés Bozo" : "Florida Medicare Supplement Plans Medigap Plan G and Plan N - Andres Bozo"}
                 datePublished="2024-01-15"
-                dateModified="2026-11-21"
+                dateModified="2026-12-19"
                 schema={[serviceSchema, faqSchema, breadcrumbSchema]}
             />
 
@@ -185,10 +187,10 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                         <span>/</span>
                         <span className="text-primary font-bold">{isEs ? 'Medicare en Florida' : 'Medicare in Florida'}</span>
                     </div>
-                    <span className="text-[11px] text-gray-600 font-semibold">
+                    <span className="text-xs text-gray-600 font-semibold">
                         {isEs
-                            ? 'Por Andrés H. Bozo (NPN 21228432) · Publicado originalmente: 15 Ene 2024 · Revisado y actualizado: 21 Nov 2026 (cifras CMS 2026–2027)'
-                            : 'By Andres H. Bozo (NPN 21228432) · Originally published: Jan 15, 2024 · Revised & updated: Nov 21, 2026 (2026–2027 CMS figures)'}
+                            ? 'Por Andrés H. Bozo (NPN 21228432) · Publicado originalmente: 15 Ene 2024 · Actualizado: 19 Dic 2026 (cifras CMS 2027 y OEP Ene–Mar 2027)'
+                            : 'By Andres H. Bozo (NPN 21228432) · Originally published: Jan 15, 2024 · Updated: Dec 19, 2026 (2027 CMS figures & Jan–Mar OEP)'}
                     </span>
                 </div>
             </div>
@@ -415,7 +417,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                             : 'Private managed-care plans approved by CMS bundling Parts A, B, and often Part D (MAPD). They often feature $0 or low monthly premiums and extra benefits (dental, vision, gym), operating under specific provider networks, annual out-of-pocket maximums (MOOP), service copays, and prior authorization rules that vary by plan design, carrier, and county.'}
                                     </p>
                                 </div>
-                                <span className="text-[11px] font-bold text-gray-500 block pt-3 border-t border-gray-200">
+                                <span className="text-xs font-bold text-gray-500 block pt-3 border-t border-gray-200">
                                     {isEs ? '⚠️ Requiere mantener activa la Parte B y abonar su prima estándar.' : '⚠️ Requires maintaining active Part B enrollment and paying its standard premium.'}
                                 </span>
                             </div>
@@ -449,7 +451,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                         )}
                                     </p>
                                 </div>
-                                <span className="text-[11px] font-bold text-emerald-700 block pt-3 border-t border-gray-200">
+                                <span className="text-xs font-bold text-emerald-700 block pt-3 border-t border-gray-200">
                                     {isEs ? '🛡️ Protección legal contra denegaciones por condiciones de salud.' : '🛡️ Legal protection against health-based denials.'}
                                 </span>
                             </div>
@@ -488,19 +490,19 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                     <tr className="hover:bg-gray-50">
                                         <td className="p-4 font-bold text-primary">
                                             {isEs ? 'Rango de Primas Mensuales Ilustrativo*' : 'Illustrative Monthly Premium Range*'}
-                                            <span className="block text-[11px] font-normal text-gray-500 mt-0.5">
+                                            <span className="block text-xs font-normal text-gray-500 mt-0.5">
                                                 {isEs ? '(Ejemplo de muestra referencial)' : '(Sample illustrative reference)'}
                                             </span>
                                         </td>
                                         <td className="p-4 text-gray-700 font-medium">
                                             <span className="font-semibold text-gray-900">$140 – $185 / mes*</span>
-                                            <span className="block text-[11px] text-gray-500 mt-0.5 font-normal">
+                                            <span className="block text-xs text-gray-500 mt-0.5 font-normal">
                                                 {isEs ? 'Ejemplo ilustrativo (Edad 65, no fumador)' : 'Illustrative example (Age 65, non-smoker)'}
                                             </span>
                                         </td>
                                         <td className="p-4 text-emerald-800 font-bold">
                                             <span className="font-semibold text-emerald-900">$100 – $145 / mes*</span>
-                                            <span className="block text-[11px] text-emerald-700 mt-0.5 font-normal">
+                                            <span className="block text-xs text-emerald-700 mt-0.5 font-normal">
                                                 {isEs ? 'Estimación ilustrativa de diferencia: ~$30–$50/mes menos que el ejemplo de Plan G' : 'Illustrative estimate: ~$30–$50/mo lower than Plan G sample'}
                                             </span>
                                         </td>
@@ -548,7 +550,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                                 ? '*Aviso Legal y Factores de Tarificación de Medigap en Florida:' 
                                                 : '*Pricing Disclaimer & Medigap Rating Factors in Florida:'}
                                         </h3>
-                                        <span className="inline-block px-2 py-0.5 bg-amber-100/90 text-amber-900 text-[11px] font-semibold rounded border border-amber-300/60">
+                                        <span className="inline-block px-2.5 py-0.5 bg-amber-100/90 text-amber-900 text-xs font-semibold rounded border border-amber-300/60">
                                             {isEs ? 'Actualizado: 20 Nov 2026' : 'Updated: Nov 20, 2026'}
                                         </span>
                                     </div>
@@ -582,20 +584,12 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                                 : '“Illustrative premium ranges only. Actual premiums vary by ZIP code, age, carrier, rating method and eligibility. Request a personalized comparison.”'}
                                         </p>
                                         <a 
-                                            href="#quote" 
+                                            href={isEs ? '/es/contacto' : '/contact'}
                                             onClick={(e) => {
                                                 e.preventDefault();
-                                                const element = document.getElementById('quote');
-                                                if (element) {
-                                                    element.scrollIntoView({ behavior: 'smooth' });
-                                                } else {
-                                                    const target = isEs ? '/es/contacto' : '/contact';
-                                                    window.history.pushState({}, '', target);
-                                                    window.dispatchEvent(new Event('popstate'));
-                                                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                                                }
+                                                onOpenQuote();
                                             }}
-                                            className="inline-flex items-center justify-center whitespace-nowrap font-bold text-xs bg-primary hover:bg-primary/90 text-white px-3.5 py-2 rounded-lg transition-colors shadow-xs"
+                                            className="inline-flex items-center justify-center whitespace-nowrap font-bold text-xs lg:text-sm bg-primary hover:bg-primary/90 text-white px-4 py-2.5 rounded-lg transition-colors shadow-xs"
                                         >
                                             {isEs ? 'Solicitar Comparación Personalizada' : 'Request Personalized Comparison'}
                                         </a>
@@ -690,9 +684,9 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                         <h2 className="text-2xl font-black font-heading text-primary">
                             {isEs ? 'Fechas Clave de Inscripción de Medicare en Florida' : 'Key Florida Medicare Enrollment Windows'}
                         </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="bg-white p-5 rounded-xl border border-gray-200">
-                                <span className="text-[#8A6000] font-black text-xs uppercase tracking-wider block mb-1">IEP</span>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <div className="bg-white p-5 rounded-xl border border-slate-200">
+                                <span className="text-xs font-bold text-slate-500 block mb-1">IEP</span>
                                 <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Período Inicial (7 Meses)' : 'Initial Enrollment (7 Months)'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
@@ -701,8 +695,8 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                 </p>
                             </div>
 
-                            <div className="bg-white p-5 rounded-xl border border-gray-200">
-                                <span className="text-secondary font-black text-xs uppercase tracking-wider block mb-1">MOEP</span>
+                            <div className="bg-white p-5 rounded-xl border border-slate-200">
+                                <span className="text-xs font-bold text-secondary block mb-1">MOEP</span>
                                 <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Ventana Abierta de Medigap' : 'Medigap Open Enrollment'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
@@ -711,16 +705,45 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
                                 </p>
                             </div>
 
-                            <div className="bg-white p-5 rounded-xl border border-gray-200">
-                                <span className="text-primary font-black text-xs uppercase tracking-wider block mb-1">AEP</span>
+                            <div className="bg-amber-50/70 p-5 rounded-xl border border-amber-300">
+                                <span className="text-xs font-black text-amber-900 block mb-1">
+                                    {isEs ? 'OEP 2027 · Próximo' : '2027 OEP · Upcoming'}
+                                </span>
+                                <h3 className="font-bold text-primary mb-2 text-sm">
+                                    {isEs ? 'Advantage OEP (1 Ene – 31 Mar 2027)' : 'Advantage OEP (Jan 1 – Mar 31, 2027)'}
+                                </h3>
+                                <p className="text-xs text-gray-700 leading-relaxed">
+                                    {isEs 
+                                        ? 'Exclusivo para afiliados actuales de Medicare Advantage: permite hacer un único cambio a otro plan Advantage o volver a Medicare Original con Parte D.' 
+                                        : 'Exclusively for current Medicare Advantage enrollees: allows one switch to another Advantage plan or back to Original Medicare with Part D.'}
+                                </p>
+                            </div>
+
+                            <div className="bg-white p-5 rounded-xl border border-slate-200">
+                                <span className="text-xs font-bold text-slate-500 block mb-1">AEP</span>
                                 <h3 className="font-bold text-primary mb-2 text-sm">{isEs ? 'Inscripción Anual (15 Oct – 7 Dic)' : 'Annual Enrollment (Oct 15 – Dec 7)'}</h3>
                                 <p className="text-xs text-gray-600 leading-relaxed">
                                     {isEs 
-                                        ? 'Período anual de otoño (15 oct – 7 dic de cada año) para modificar planes de medicamentos Parte D o Medicare Advantage para el año siguiente.' 
-                                        : 'Annual fall window (Oct 15 – Dec 7 each year) to join, drop, or switch Medicare Advantage and Part D drug plans for the upcoming plan year.'}
+                                        ? 'Período anual de otoño (el ciclo para 2027 cerró el 7 de diciembre de 2026) para modificar planes Parte D o Advantage del año siguiente.' 
+                                        : 'Annual fall window (2027 cycle closed Dec 7, 2026) to join, drop, or switch Medicare Advantage and Part D plans for the upcoming year.'}
                                 </p>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="-mx-4 md:-mx-6">
+                        <CoverageEstimator
+                            language={language}
+                            initialMode="medigap"
+                            onRequestComparison={(product, summary) => {
+                                navigateToQuotePage(language, {
+                                    product,
+                                    mode: 'message',
+                                    summary,
+                                    scrollToForm: true,
+                                });
+                            }}
+                        />
                     </div>
 
                     {/* Interactive FAQ Section with Schema */}

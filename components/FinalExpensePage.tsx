@@ -3,6 +3,8 @@ import type { Language } from '../types';
 import { SEOHead } from './SEOHead';
 import { RelatedServices } from './RelatedServices';
 import { Image } from './Image';
+import { CoverageEstimator } from './CoverageEstimator';
+import { navigateToQuotePage } from '../utils/navigation';
 
 interface FinalExpensePageProps {
     language: Language;
@@ -164,7 +166,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                             {isEs ? 'Seguro de Entierro y Gastos Finales en Florida' : 'Burial Insurance Florida'}
                         </span>
                     </div>
-                    <span className="text-[11px] text-gray-600 font-semibold">
+                    <span className="text-xs text-gray-600 font-semibold">
                         {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
@@ -346,7 +348,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                         <div className="bg-white/10 rounded-2xl p-5 border border-white/15">
                             <h3 className="text-white font-bold text-base mb-2 flex items-center justify-between flex-wrap gap-2">
                                 <span>{isEs ? 'Tarifas Mensuales Estimadas de Seguro de Entierro en Florida' : 'Florida Burial Insurance Sample Monthly Rates (2026–2027)'}</span>
-                                <span className="text-[11px] font-normal text-amber-300 uppercase tracking-wider">{isEs ? 'Primas Fijas Niveladas' : 'Level Whole Life Rates'}</span>
+                                <span className="text-xs font-normal text-amber-300 uppercase tracking-wider">{isEs ? 'Primas Fijas Niveladas' : 'Level Whole Life Rates'}</span>
                             </h3>
                             <p className="text-xs text-gray-300 mb-4">
                                 {isEs 
@@ -396,7 +398,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                     </tbody>
                                 </table>
                             </div>
-                            <p className="text-[10px] text-gray-400 mt-3 italic">
+                            <p className="text-xs text-gray-300 mt-3 italic">
                                 {isEs 
                                     ? '* Tarifas ilustrativas para no fumadores en Florida. Las primas exactas dependen de la edad exacta, sexo, historial de salud y la aseguradora elegida. Su cotización personalizada es 100% gratuita y sin compromiso.' 
                                     : '* Illustrative sample rates for Florida non-tobacco applicants. Exact premiums depend on exact age, gender, medical history, and chosen carrier. Custom quotes are 100% free with no obligation.'}
@@ -419,7 +421,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                     {/* 5. ELIGIBILITY & UNDERWRITING CONTEXT (ITEM 8 FIX) */}
                     <section id="eligibility-underwriting" className="border-2 border-primary/20 bg-amber-50/40 rounded-2xl p-6 md:p-8">
                         <div className="flex items-center gap-2 mb-2">
-                            <span className="bg-primary text-white text-[11px] font-black uppercase px-2.5 py-0.5 rounded">
+                            <span className="bg-primary text-white text-xs font-black uppercase px-2.5 py-0.5 rounded">
                                 {isEs ? 'Precisión Técnica y Regulatoria' : 'Underwriting Clarity & Compliance'}
                             </span>
                         </div>
@@ -485,7 +487,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                     <h3 className="font-black text-emerald-950 text-lg">
                                         {isEs ? 'Póliza de Emisión Simplificada' : 'Simplified Issue Policy'}
                                     </h3>
-                                    <span className="bg-emerald-700 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded">
+                                    <span className="bg-emerald-700 text-white text-xs font-black uppercase px-2.5 py-1 rounded">
                                         {isEs ? 'Recomendada' : 'Preferred'}
                                     </span>
                                 </div>
@@ -508,7 +510,7 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
                                     <h3 className="font-black text-blue-950 text-lg">
                                         {isEs ? 'Póliza de Emisión Garantizada' : 'Guaranteed Issue Policy'}
                                     </h3>
-                                    <span className="bg-blue-700 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded">
+                                    <span className="bg-blue-700 text-white text-xs font-black uppercase px-2.5 py-1 rounded">
                                         {isEs ? '100% Aceptación' : 'Generally No Questions'}
                                     </span>
                                 </div>
@@ -818,6 +820,19 @@ export const FinalExpensePage: React.FC<FinalExpensePageProps> = ({ language, on
 
                 </div>
             </div>
+
+            <CoverageEstimator
+                language={language}
+                initialMode="burial"
+                onRequestComparison={(product, summary) => {
+                    navigateToQuotePage(language, {
+                        product,
+                        mode: 'message',
+                        summary,
+                        scrollToForm: true,
+                    });
+                }}
+            />
 
             {/* Related Services Navigation */}
             <RelatedServices currentService="final-expense" language={language} />

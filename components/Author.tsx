@@ -85,11 +85,11 @@ export const Author: React.FC<AuthorProps> = ({
                             {content.name}
                         </a>
                         <span aria-hidden="true" className="text-slate-500 opacity-50">·</span>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider ${theme === 'dark' ? 'text-amber-400' : 'text-[#8A6000]'}`}>
+                        <span className={`text-xs font-bold uppercase tracking-wider ${theme === 'dark' ? 'text-amber-400' : 'text-[#8A6000]'}`}>
                             {content.license} {content.npnLabel}: {content.npn}
                         </span>
                     </div>
-                    <p className={`text-xs ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'} line-clamp-1`}>
+                    <p className={`text-xs lg:text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'} line-clamp-1`}>
                         {content.tagline}
                     </p>
                 </div>
@@ -113,7 +113,7 @@ export const Author: React.FC<AuthorProps> = ({
                 <div className="w-6 h-6 rounded-full overflow-hidden bg-slate-200">
                     <Image src={imageSm} alt={isEn ? `${content.name}, Licensed Florida Insurance Broker (NPN ${content.npn})` : `${content.name}, Corredor Licenciado en Florida (NPN ${content.npn})`} width="24" height="24" loading="lazy" className="w-full h-full object-cover" />
                 </div>
-                <span className="text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
+                <span className="text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                     {content.name} · {content.npnLabel} {content.npn}
                 </span>
             </a>
@@ -148,28 +148,28 @@ export const Author: React.FC<AuthorProps> = ({
                         style={{ objectPosition: '50% 20%' }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
-                    <div className="absolute bottom-2.5 left-2.5 bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1 shadow-sm">
+                    <div className="absolute bottom-2.5 left-2.5 bg-slate-900/85 backdrop-blur-xs text-white text-xs font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1 shadow-sm">
                         <span>{isEn ? "About Andres Bozo ➔" : "Acerca de Andrés Bozo ➔"}</span>
                     </div>
                 </a>
                 <div className="w-full sm:w-3/5 p-6 flex flex-col justify-center">
                     <div className="mb-4">
-                        <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#8A6000]">
+                        <div className="flex items-center flex-wrap gap-2 mb-1">
+                            <span className="text-xs font-black uppercase tracking-[0.12em] text-[#8A6000]">
                                 {content.license}
                             </span>
                             <span aria-hidden="true" className="text-slate-300">·</span>
                             <div className="group/npn relative">
-                                <span className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-600 cursor-help border-b border-dotted border-slate-400">
+                                <span className="text-xs font-black uppercase tracking-[0.12em] text-slate-600 cursor-help border-b border-dotted border-slate-400">
                                     {content.npnLabel}: {content.npn}
                                 </span>
-                                <div className="absolute bottom-full left-0 mb-2 hidden group-hover/npn:block w-48 p-2 bg-slate-900 text-white text-[10px] rounded shadow-xl z-50 normal-case tracking-normal font-medium leading-tight">
+                                <div className="absolute bottom-full left-0 mb-2 hidden group-hover/npn:block w-56 p-2.5 bg-slate-900 text-white text-xs rounded shadow-xl z-50 normal-case tracking-normal font-medium leading-tight">
                                     {content.npnTooltip}
                                     <div className="absolute top-full left-4 border-4 border-transparent border-t-slate-900" aria-hidden="true"></div>
                                 </div>
                             </div>
                         </div>
-                        <h3 className="text-xl font-black text-primary tracking-tight">
+                        <h3 className="text-xl lg:text-2xl font-black text-primary tracking-tight">
                             <a 
                                 href={aboutHref}
                                 onClick={(e) => {
@@ -185,20 +185,20 @@ export const Author: React.FC<AuthorProps> = ({
                         </h3>
                     </div>
                     
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-sm lg:text-base text-slate-600 leading-relaxed mb-4">
                         {content.bio}
                     </p>
                     
                     <div className="flex items-center gap-4 pt-4 border-t border-slate-100">
                         <div className="flex items-center gap-1.5">
                             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></div>
-                            <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                                 {content.verified}
                             </span>
                         </div>
                         <div className="flex items-center gap-1.5">
                             <div className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true"></div>
-                            <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                                 {isEn ? "Independent" : "Independiente"}
                             </span>
                         </div>

@@ -182,7 +182,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                         <span>/</span>
                         <span className="text-primary font-bold">{isEs ? 'Vida Universal Indexada (IUL)' : 'Indexed Universal Life (IUL)'}</span>
                     </div>
-                    <span className="text-[11px] text-gray-600 font-semibold">
+                    <span className="text-xs text-gray-600 font-semibold">
                         {isEs ? 'Por Andrés H. Bozo (NPN 21228432) · Actualizado: 21 Nov 2026' : 'By Andres H. Bozo (NPN 21228432) · Updated: Nov 21, 2026'}
                     </span>
                 </div>
@@ -409,7 +409,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                                 </tbody>
                             </table>
                         </div>
-                        <p className="text-[11px] text-gray-700 mt-4 italic">
+                        <p className="text-xs text-gray-700 mt-4 italic">
                             {isEs 
                                 ? '*Nota importante de compliance: Los préstamos sobre póliza reducen el valor neto y el beneficio por fallecimiento, y acumulan intereses. Si la póliza caduca con préstamos pendientes que superen las primas pagadas, el saldo en exceso se vuelve gravable como ingreso ordinario.' 
                                 : '*Important compliance note: Policy loans reduce net cash value and death benefit, and accrue interest. If a policy lapses with outstanding loans exceeding the cumulative premiums paid, the excess loan balance becomes taxable ordinary income.'}
@@ -604,7 +604,7 @@ export const IULPage: React.FC<IULPageProps> = ({ language, onOpenQuote }) => {
                     </div>
 
                     {/* Financial/Regulatory Compliance Disclaimer */}
-                    <div className="mt-8 p-5 bg-gray-50 border border-gray-300 rounded-xl text-[11px] text-gray-600 leading-relaxed text-justify space-y-2">
+                    <div className="mt-8 p-5 bg-gray-50 border border-gray-300 rounded-xl text-xs lg:text-sm text-gray-700 leading-relaxed space-y-2">
                         <p><strong>{isEs ? "Aviso Legal y de Cumplimiento Financiero (IRC § 7702 & § 72):" : "Financial & Regulatory Compliance Disclosure (IRC § 7702 & § 72):"}</strong></p>
                         <p>
                             {isEs

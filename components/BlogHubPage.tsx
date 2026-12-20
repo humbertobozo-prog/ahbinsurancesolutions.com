@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import { BLOG_POSTS } from '../constants/blogPosts';
 import { SEOHead } from './SEOHead';
 import { Image } from './Image';
+import { inferProductFromPath, navigateToQuotePage } from '../utils/navigation';
 
 interface BlogHubPageProps {
     language: Language;
@@ -44,6 +45,15 @@ const renderInlineMarkdown = (text: string): React.ReactNode[] => {
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     onClick={!isExternal ? (e) => {
                         e.preventDefault();
+                        if (href === '/contact' || href === '/es/contacto') {
+                            const lang = href.startsWith('/es') ? 'es' : 'en';
+                            navigateToQuotePage(lang, {
+                                product: inferProductFromPath(window.location.pathname),
+                                mode: 'quote',
+                                scrollToForm: true,
+                            });
+                            return;
+                        }
                         window.history.pushState({}, '', href);
                         window.dispatchEvent(new Event('popstate'));
                         window.scrollTo({ top: 0, behavior: 'smooth' });

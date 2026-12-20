@@ -64,7 +64,7 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
                     e.stopPropagation();
                     setIsOpen(prev => !prev);
                 }}
-                className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-secondary/15 hover:bg-secondary text-secondary hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary/50 mx-1 text-[10px] font-bold cursor-pointer"
+                className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary/15 hover:bg-secondary text-secondary hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary/50 mx-1 text-xs font-bold cursor-pointer"
                 aria-label={label || "Policy maintenance and tax disclosure"}
                 aria-expanded={isOpen}
             >
@@ -89,7 +89,7 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
                     className={`absolute z-50 w-72 sm:w-80 p-3.5 bg-gray-900 text-white text-xs leading-relaxed rounded-xl shadow-2xl border border-gray-700 animate-fadeIn pointer-events-auto text-left font-normal ${positionClasses}`}
                 >
                     <div className="flex items-start justify-between gap-2 mb-1.5 pb-1 border-b border-gray-700">
-                        <div className="flex items-center gap-1.5 text-accent font-bold text-[11px] uppercase tracking-wide">
+                        <div className="flex items-center gap-1.5 text-accent font-bold text-xs uppercase tracking-wide">
                             <svg className="w-3.5 h-3.5 text-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                             </svg>
@@ -111,7 +111,7 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
                             </svg>
                         </button>
                     </div>
-                    <p className="text-gray-200 text-[11px] leading-normal font-sans">
+                    <p className="text-gray-200 text-xs leading-relaxed font-sans">
                         {text}
                     </p>
                 </div>

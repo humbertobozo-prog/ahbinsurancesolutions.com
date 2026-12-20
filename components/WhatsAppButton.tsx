@@ -46,10 +46,11 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ ariaLabel, langu
             rel="noopener noreferrer"
             aria-label={ariaLabel || ctaLabel}
             title={ctaLabel}
-            className="group fixed bottom-20 md:bottom-6 right-6 bg-[#075E54] text-white h-14 md:h-16 px-4 md:px-5 rounded-full flex items-center gap-3 shadow-2xl hover:bg-[#054c44] transform hover:scale-105 transition-all duration-300 z-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075E54]"
+            data-ga-location="floating_whatsapp"
+            className="group fixed bottom-[72px] md:bottom-6 right-4 md:right-6 bg-[#075E54] text-white h-12 md:h-14 px-3 md:px-4 rounded-full flex items-center gap-2.5 shadow-xl hover:bg-[#054c44] transition-colors duration-200 z-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075E54]"
         >
-            <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.267.651 4.383 1.905 6.344l-1.225 4.485 4.635-1.218z" />
                 </svg>
             </div>

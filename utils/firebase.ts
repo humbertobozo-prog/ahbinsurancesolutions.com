@@ -128,6 +128,8 @@ export interface LeadRecord {
   sourcePath: string;
   emailDeliveryStatus: EmailDeliveryStatus;
   status: LeadStatus;
+  adminNotes: string;
+  followUpDate: string;
   createdAt: Timestamp | null;
   updatedAt?: Timestamp | null;
 }
@@ -241,6 +243,8 @@ export function subscribeToAdminLeads(
           sourcePath: String(d.sourcePath || '/'),
           emailDeliveryStatus: (d.emailDeliveryStatus || 'pending') as EmailDeliveryStatus,
           status: (d.status || 'new') as LeadStatus,
+          adminNotes: typeof d.adminNotes === 'string' ? d.adminNotes : '',
+          followUpDate: typeof d.followUpDate === 'string' ? d.followUpDate : '',
           createdAt: d.createdAt instanceof Timestamp ? d.createdAt : null,
           updatedAt: d.updatedAt instanceof Timestamp ? d.updatedAt : null,
         };
@@ -264,6 +268,27 @@ export async function updateLeadStatus(leadId: string, status: LeadStatus): Prom
   try {
     await updateDoc(doc(db, 'leads', leadId), {
       status,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function updateLeadCrm(
+  leadId: string,
+  updates: { adminNotes: string; followUpDate: string }
+): Promise<void> {
+  const path = `leads/${leadId}`;
+  const cleanNotes = clampString(updates.adminNotes, 2000);
+  const cleanDateRaw = updates.followUpDate.trim();
+  const cleanDate = /^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$/.test(cleanDateRaw)
+    ? cleanDateRaw.slice(0, 10)
+    : '';
+  try {
+    await updateDoc(doc(db, 'leads', leadId), {
+      adminNotes: cleanNotes,
+      followUpDate: cleanDate,
       updatedAt: serverTimestamp(),
     });
   } catch (error) {

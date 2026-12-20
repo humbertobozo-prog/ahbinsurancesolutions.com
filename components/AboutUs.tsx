@@ -18,7 +18,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({ content, priority = false }) =
                     {/* Columna de Texto - order-1 en móvil para que "Our Mission" aparezca inmediatamente */}
                     <div className="w-full lg:w-7/12 order-1 lg:order-2">
                         <div className="mb-6 md:mb-8">
-                            <span className="inline-flex items-center text-[#8A6000] font-black uppercase tracking-[0.25em] text-[11px] mb-3 bg-accent/15 px-4 py-1.5 rounded-full border border-accent/30 shadow-sm" aria-hidden="true">
+                            <span className="inline-flex items-center text-[#8A6000] font-black uppercase tracking-[0.2em] text-xs mb-3 bg-accent/15 px-4 py-1.5 rounded-full border border-accent/30 shadow-sm" aria-hidden="true">
                                 <span className="w-2 h-2 bg-accent rounded-full mr-2.5 animate-ping"></span>
                                 {content.badge}
                             </span>
@@ -28,7 +28,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({ content, priority = false }) =
                             <div className="w-20 h-1.5 bg-accent mt-4 rounded-full shadow-sm" aria-hidden="true"></div>
 
                             {/* E-E-A-T Verified Broker License Credential */}
-                            <div className="mt-5 inline-flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 shadow-xs">
+                            <div className="mt-5 inline-flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-4 py-2 text-xs lg:text-sm font-semibold text-slate-800 shadow-xs">
                                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" aria-hidden="true"></span>
                                 <span className="flex items-center gap-1.5 flex-wrap">
                                     <strong className="text-primary font-bold">
@@ -109,21 +109,21 @@ export const AboutUs: React.FC<AboutUsProps> = ({ content, priority = false }) =
                                     <span className="text-4xl font-black text-primary group-hover:text-accent transition-all duration-300">10</span>
                                     <span className="text-2xl font-black text-[#8A6000] ml-1">+</span>
                                 </div>
-                                <p className="text-[10px] sm:text-[11px] text-gray-700 font-black uppercase tracking-[0.2em] mt-2">{content.statsYears}</p>
+                                <p className="text-xs text-gray-700 font-black uppercase tracking-[0.15em] mt-2">{content.statsYears}</p>
                             </div>
                             <div className="group cursor-default">
                                 <div className="flex items-baseline">
                                     <span className="text-2xl font-black text-[#8A6000] mr-0.5">$</span>
                                     <span className="text-4xl font-black text-primary group-hover:text-accent transition-all duration-300">0</span>
                                 </div>
-                                <p className="text-[10px] sm:text-[11px] text-gray-700 font-black uppercase tracking-[0.2em] mt-2">{content.statsCompanies}</p>
+                                <p className="text-xs text-gray-700 font-black uppercase tracking-[0.15em] mt-2">{content.statsCompanies}</p>
                             </div>
                             <div className="col-span-2 md:col-span-1 group cursor-default">
                                 <div className="flex items-baseline">
                                     <span className="text-4xl font-black text-[#8A6000] group-hover:text-primary transition-all duration-300">100</span>
                                     <span className="text-2xl font-black text-primary ml-1">%</span>
                                 </div>
-                                <p className="text-[10px] sm:text-[11px] text-gray-700 font-black uppercase tracking-[0.2em] mt-2">{content.statsService}</p>
+                                <p className="text-xs text-gray-700 font-black uppercase tracking-[0.15em] mt-2">{content.statsService}</p>
                             </div>
                         </div>
                     </div>

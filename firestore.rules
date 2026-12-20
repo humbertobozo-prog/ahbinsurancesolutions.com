@@ -88,9 +88,12 @@ service cloud.firestore {
           'name', 'email', 'phone', 'zipCode', 'county',
           'birthYear', 'region', 'product', 'consultationMode',
           'message', 'language', 'sourceForm', 'sourcePath',
-          'emailDeliveryStatus', 'status', 'createdAt', 'updatedAt'
+          'emailDeliveryStatus', 'status', 'adminNotes',
+          'followUpDate', 'createdAt', 'updatedAt'
         ]) &&
         isValidLeadBase(data) &&
+        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 2000)) &&
+        (!('followUpDate' in data) || (data.followUpDate is string && data.followUpDate.size() <= 10 && data.followUpDate.matches('^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$'))) &&
         data.status in ['new', 'contacted', 'closed'] &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp
@@ -108,13 +111,13 @@ service cloud.firestore {
       // Visitors can submit immutable new leads adhering strictly to blueprint & server timestamp
       allow create: if isValidId(leadId) && isValidLeadCreate(incoming());
 
-      // Only verified admin can update workflow status & updatedAt
+      // Only verified admin can update workflow status, internal notes, follow-up date & updatedAt
       allow update: if (
         isAdmin() &&
         isValidId(leadId) &&
         isValidLeadUpdate(incoming()) &&
         incoming().createdAt == existing().createdAt &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'followUpDate', 'updatedAt']) &&
         incoming().updatedAt == request.time
       );
 

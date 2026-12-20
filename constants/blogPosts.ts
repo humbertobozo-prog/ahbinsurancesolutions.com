@@ -42,8 +42,8 @@ export const BLOG_POSTS: BlogPost[] = [
             es: 'Inscripción Abierta Medicare Florida 2027'
         },
         excerpt: {
-            en: 'Complete guide to Florida Medicare AEP (Oct 15–Dec 7, 2026) for 2027 coverage: Medigap Plan G vs N, Part D caps & checklist with Andres Bozo.',
-            es: 'Guía del AEP Medicare Florida (15 oct–7 dic 2026) para 2027: Medigap Plan G vs N, Parte D y checklist antes del 7 de diciembre de 2026 con Andrés Bozo.'
+            en: 'Florida Medicare 2027 guide: post-AEP next steps, Jan 1–Mar 31 MA Open Enrollment (OEP), Medigap Plan G vs N & Part D cap ($2,400) with Andres Bozo.',
+            es: 'Guía Medicare Florida 2027: OEP Advantage (1 ene–31 mar 2027), Medigap Plan G vs N, tope Parte D ($2,400) y pasos tras el cierre AEP con Andrés Bozo.'
         },
         category: 'medicare',
         date: '2026-11-18',
@@ -83,22 +83,25 @@ Medigap policies work alongside Original Medicare to pay remaining deductibles, 
 1. **Plan G:** Covers 100% of Medicare-approved medical out-of-pocket costs once you satisfy the annual Part B deductible ($283 in 2026; $292 in 2027).
 2. **Plan N:** Offers lower monthly premiums with up to a $20 office copay and $50 ER copay (if not admitted), while not covering Part B excess charges.
 
-### Pre-December 7, 2026 AEP Action Checklist (For Coverage Effective Jan 1, 2027)
+### 2027 Medicare Advantage Open Enrollment (Jan 1 – Mar 31, 2027)
 
-1. **Audit Your Annual Notice of Change (ANOC):** Review any premium, copay, or network updates your current Advantage or Part D carrier sent for 2027 before December 7, 2026.
-2. **Verify All Doctors & Specialists:** Confirm your primary physician, cardiologist, and preferred hospital network (such as UF Health, Baptist, AdventHealth, or Moffitt) remain in-network for 2027.
-3. **Run Your Exact Prescription List:** Check every dosage against the carrier's 2027 formulary, paying attention to drug tiers, prior authorization rules, and the confirmed $2,400 Part D cap.
-4. **Evaluate Medigap Switching Rules Early:** If moving from Medicare Advantage back to Medigap outside a 12-month Trial Right, complete underwriting evaluation before canceling your existing coverage.
+Fall AEP (Oct 15 – Dec 7, 2026) has ended. If you are **already enrolled in a Medicare Advantage (Part C) plan** as of January 1, 2027, the **Medicare Advantage Open Enrollment Period (OEP)** runs **January 1 through March 31, 2027**, allowing **one** change:
+
+1. **Switch Medicare Advantage Plans:** Move to a different Medicare Advantage plan (with or without Part D drug coverage).
+2. **Return to Original Medicare:** Drop Medicare Advantage, return to Original Medicare, and join a standalone Part D plan.
+3. **Evaluate Medigap Early:** If switching back to Original Medicare outside a 12-month Trial Right, complete underwriting evaluation for Medigap before canceling your current policy.
+4. **Verify 2027 Doctors & Prescriptions:** Confirm specialists (UF Health, Baptist, AdventHealth, or Moffitt) and exact drug tiers under the confirmed $2,400 Part D cap.
 
 ### Key Enrollment Windows in Florida
 
 1. **Initial Enrollment Period (IEP):** 7-month window starting 3 months before your 65th birthday month.
-2. **Annual Enrollment Period (AEP):** October 15 through December 7, 2026 for Medicare Advantage and Part D changes taking effect January 1, 2027.
-3. **Special Enrollment Periods (SEP):** Triggered when moving counties, losing employer coverage, or qualifying for Extra Help.
+2. **Medicare Advantage OEP (Jan 1 – Mar 31, 2027):** One-time adjustment window strictly for current Medicare Advantage enrollees.
+3. **Annual Enrollment Period (AEP):** Runs every October 15 through December 7 for the following calendar year.
+4. **Special Enrollment Periods (SEP):** Triggered when moving counties, losing employer coverage, or qualifying for Extra Help.
 
 Read our complete guide on [Medicare Supplement (Medigap) Plans in Florida](/medicare-florida) to compare Plan G, Plan N, and county options, or explore all [Florida Medicare, Burial & IUL insurance plans](/) with AHB Insurance Solutions.
 
-> Need expert assistance before December 7, 2026? [Request a free Florida Medicare comparison quote](/contact) or call licensed broker Andres H. Bozo directly at +1 (352) 225-8389 (NPN 21228432).
+> Missed December 7 or unhappy with your 2027 Medicare Advantage plan? [Request a free 2027 OEP review](/contact) or call licensed broker Andres H. Bozo directly at +1 (352) 225-8389 (NPN 21228432).
             `,
             es: `
 ## Cómo Navegar Medicare en Florida y el AEP para Cobertura 2027
@@ -125,22 +128,25 @@ Los planes Medigap complementan al Medicare Original y permiten atenderse con cu
 1. **Plan G:** Cubre el 100% de los costos médicos aprobados por Medicare una vez satisfecho el deducible anual de la Parte B ($283 en 2026; $292 en 2027).
 2. **Plan N:** Ofrece primas mensuales más bajas a cambio de copagos de hasta $20 en consulta médica y $50 en sala de emergencias (si no es hospitalizado), sin cubrir cargos en exceso de la Parte B.
 
-### Qué Hacer Antes del 7 de Diciembre de 2026 (Cierre del AEP para 2027)
+### Período de Inscripción Abierta Medicare Advantage 2027 (OEP: 1 Ene – 31 Mar 2027)
 
-1. **Revise su Carta ANOC (Cambio Anual):** Verifique cambios de prima, deducibles, red de farmacias o copagos que entrarán en vigor el 1 de enero de 2027 antes del cierre el 7 de diciembre de 2026.
-2. **Confirme sus Médicos y Hospitales:** Valide si sus especialistas y centros de salud preferidos (como UF Health, Baptist Health, AdventHealth o Moffitt) permanecen en red para 2027.
-3. **Analice su Lista Exacta de Medicamentos:** Revise los niveles (tiers) y autorizaciones previas de cada receta bajo los formularios 2027 y el tope confirmado de $2,400 en la Parte D.
-4. **Planifique Cualquier Cambio a Medigap con Anticipación:** Si evalúa pasar de Medicare Advantage a Medigap fuera del período de prueba de 12 meses, realice la evaluación médica antes de cancelar su póliza actual.
+El AEP de otoño (15 oct – 7 dic 2026) ya cerró. Si usted **ya tiene un plan Medicare Advantage (Parte C)** al 1 de enero de 2027, dispone del **Período OEP (del 1 de enero al 31 de marzo de 2027)** para realizar **un único cambio**:
+
+1. **Cambiar a otro plan Medicare Advantage:** Con o sin cobertura de medicamentos Parte D.
+2. **Volver a Medicare Original:** Dar de baja su plan Advantage, regresar a Medicare Original e inscribirse en un plan independiente de medicamentos Parte D.
+3. **Evaluar Medigap con Anticipación:** Si regresa a Medicare Original fuera del derecho de prueba de 12 meses, realice la evaluación médica de Medigap antes de cancelar su plan actual.
+4. **Confirmar Médicos y Recetas 2027:** Valide sus especialistas (UF Health, Baptist Health, AdventHealth o Moffitt) y los niveles de sus medicamentos bajo el tope confirmado de $2,400 en la Parte D.
 
 ### Fechas Clave de Inscripción en Florida
 
 1. **Período Inicial de Inscripción (IEP):** Ventana de 7 meses alrededor de su cumpleaños número 65.
-2. **Período de Inscripción Anual (AEP):** Del 15 de octubre al 7 de diciembre de 2026 para cambios de Medicare Advantage y Parte D con inicio el 1 de enero de 2027.
-3. **Períodos Especiales de Inscripción (SEP):** Al mudarse de condado, perder cobertura laboral o calificar para Extra Help.
+2. **Medicare Advantage OEP (1 Ene – 31 Mar 2027):** Ventana de ajuste único exclusiva para afiliados actuales de Medicare Advantage.
+3. **Período de Inscripción Anual (AEP):** Cada año del 15 de octubre al 7 de diciembre para el año siguiente.
+4. **Períodos Especiales de Inscripción (SEP):** Al mudarse de condado, perder cobertura laboral o calificar para Extra Help.
 
 Consulte nuestra guía completa sobre [planes suplementarios de Medicare (Medigap) en Florida](/es/seguro-medicare-florida) para comparar tarifas del Plan G y Plan N, o explore todas nuestras soluciones de [Medicare, Gastos Finales e IUL en Florida](/es) con AHB Insurance Solutions.
 
-> ¿Necesita revisar su plan antes del 7 de diciembre de 2026? [Solicite su cotización gratuita de Medicare en Florida](/es/contacto) o llame directamente a Andrés H. Bozo al +1 (352) 225-8389 (NPN 21228432).
+> ¿No quedó conforme con su plan Advantage 2027 o pasó la fecha del 7 de diciembre? [Solicite su revisión gratuita OEP 2027](/es/contacto) o llame directamente a Andrés H. Bozo al +1 (352) 225-8389 (NPN 21228432).
             `
         }
     },
@@ -383,8 +389,8 @@ Medicare Part D prescription drug coverage continues evolving under federal Infl
 ### Annual Out-of-Pocket Maximum ($2,100 in 2026; $2,400 in 2027)
 For calendar year 2026, all Medicare Part D enrollees benefit from an annual **$2,100 out-of-pocket cap** on covered prescriptions. For coverage beginning January 1, 2027 (enrolled during the Oct 15–Dec 7, 2026 AEP), [CMS.gov](https://www.cms.gov/) has confirmed the federal Part D out-of-pocket maximum will adjust to **$2,400** (see official cost details at [Medicare.gov](https://www.medicare.gov/basics/costs/medicare-costs)). Once your eligible Part D drug spending reaches the annual threshold, you pay $0 for covered formulary medications for the rest of that calendar year.
 
-### Why You MUST Review Your Formulary Before December 7, 2026
-Even with federal spending caps in place, carriers restructure their **formularies** and cost-sharing tiers each plan year:
+### Review Your 2027 Formulary During Medicare Advantage OEP (Jan 1 – Mar 31, 2027)
+Even with the $2,400 federal spending cap confirmed for 2027, carriers restructure their **formularies** and cost-sharing tiers each January. If you are enrolled in a Medicare Advantage plan with drug coverage (MA-PD), you have **one chance during the Jan 1 – Mar 31, 2027 OEP** to switch plans if a prescription moved tiers or your pharmacy left network:
 1. **Tier Shifts:** Medications may move from lower generic tiers to preferred or non-preferred specialty tiers, increasing upfront copays before you reach the cap.
 2. **Prior Authorization & Step Therapy:** Insurers may introduce stricter clinical rules for brand-name inhalers, anticoagulants, or diabetes medications.
 3. **Pharmacy Network Changes:** Preferred vs. standard in-network Florida pharmacies shift annually, changing copays at your local counter.
@@ -404,8 +410,8 @@ La cobertura de medicamentos recetados de Medicare Parte D continúa ajustándos
 ### Tope Máximo Anual de Bolsillo ($2,100 en 2026; $2,400 en 2027)
 Para el año calendario 2026, todos los afiliados a Medicare Parte D cuentan con un **tope anual de $2,100 de su bolsillo** en medicamentos cubiertos. Para la cobertura que inicia el 1 de enero de 2027 (durante el AEP del 15 de octubre al 7 de diciembre de 2026), [CMS.gov](https://www.cms.gov/) confirmó que el máximo anual federal de la Parte D será de **$2,400** (consulte costos oficiales en [Medicare.gov](https://www.medicare.gov/basics/costs/medicare-costs)). Al alcanzar ese umbral en recetas cubiertas, usted paga $0 por medicamentos dentro del formulario el resto de ese año.
 
-### Por Qué DEBE Revisar su Formulario Antes del 7 de Diciembre de 2026
-Aunque el tope federal brinda protección ante gastos catastróficos, las aseguradoras reestructuran sus **formularios** y niveles de copago cada año:
+### Revise su Formulario 2027 Durante el OEP Advantage (1 Ene – 31 Mar 2027)
+Aunque el tope federal de $2,400 para 2027 brinda protección ante gastos catastróficos, las aseguradoras reestructuran sus **formularios** y niveles de copago cada enero. Si tiene un plan Medicare Advantage con recetas (MA-PD), cuenta con **una oportunidad durante el OEP (1 ene – 31 mar 2027)** para cambiar de plan si alguna receta cambió de nivel o farmacia:
 1. **Cambios de Niveles (Tiers):** Un medicamento puede pasar de un nivel genérico a uno de marca o especialidad, elevando su copago inicial.
 2. **Autorización Previa y Terapia Escalonada:** Las aseguradoras pueden exigir aprobaciones adicionales para inhaladores, anticoagulantes o tratamientos crónicos.
 3. **Cambios en Redes de Farmacias:** Una farmacia que fue preferida en 2026 puede pasar a estándar o quedar fuera de red en 2027.

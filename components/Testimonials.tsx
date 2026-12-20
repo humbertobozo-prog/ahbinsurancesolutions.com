@@ -82,10 +82,10 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ content, language })
     }, [nextSlide, isPaused]);
 
     return (
-        <section id="testimonials" className="bg-light-gray py-16 md:py-20 overflow-hidden relative contain-section-defer">
+        <section id="testimonials" className="bg-light-gray py-16 md:py-20 overflow-hidden relative">
             <div className="container mx-auto px-6 relative z-10">
                 <div className="text-center mb-16 animate-fade-in-down">
-                    <span className="text-primary font-black uppercase tracking-[0.3em] text-[11px] mb-3 bg-accent/10 px-4 py-1.5 rounded-full border border-accent/20 inline-block">{content.label}</span>
+                    <span className="text-primary font-black uppercase tracking-[0.25em] text-xs lg:text-sm mb-3 bg-accent/10 px-4 py-1.5 rounded-full border border-accent/20 inline-block">{content.label}</span>
                     <h2 className="text-4xl md:text-5xl font-extrabold font-heading text-primary leading-tight">{content.title}</h2>
                     <div className="w-20 h-1.5 bg-accent mx-auto mt-6 rounded-full shadow-sm"></div>
                 </div>
@@ -149,7 +149,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ content, language })
                 </div>
 
                 {/* Regulatory Compliance Disclosure */}
-                <div className="max-w-3xl mx-auto mt-10 text-center text-xs text-gray-600 leading-relaxed border-t border-gray-200/60 pt-4">
+                <div className="max-w-3xl mx-auto mt-10 text-center text-xs lg:text-sm text-gray-600 leading-relaxed border-t border-gray-200/60 pt-4">
                     <p>
                         {isEs
                             ? 'Nota de conformidad: La asesoría de corretaje independiente se brinda sin costo directo al cliente. La elegibilidad, tarifas, disponibilidad de planes y aprobaciones finales dependen exclusivamente de la edad, residencia, salud y términos contractuales de cada aseguradora.'

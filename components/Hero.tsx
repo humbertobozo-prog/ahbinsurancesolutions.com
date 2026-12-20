@@ -1,6 +1,8 @@
 import React from 'react';
 import type { TranslationContent } from '../types';
 import { Image } from './Image';
+import { ArrowRight, Calculator } from 'lucide-react';
+import { scrollToElementById } from '../utils/navigation';
 
 interface HeroProps {
     content: TranslationContent['hero'];
@@ -8,249 +10,183 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
+    const isEs = language === 'es';
 
-    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
         e.preventDefault();
-        const element = document.getElementById(targetId);
-        if (element) {
-            const headerOffset = window.innerWidth >= 768 ? 64 : 56;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-        }
+        scrollToElementById(targetId, { behavior: 'smooth' });
     };
 
-    // High-performance self-hosted responsive WebP images
-    const imageSm = "/hero-seniors-medicare-sm.webp";
-    const imageMd600 = "/hero-seniors-medicare-md.webp";
-    const imageMd = "/hero-seniors-medicare.webp";
-    const imageLg = "/hero-seniors-medicare-lg.webp";
+    const navigateSpa = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
+        e.preventDefault();
+        window.history.pushState({}, '', target);
+        window.dispatchEvent(new Event('popstate'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const imageSm = '/hero-seniors-medicare-sm.webp';
+    const imageMd600 = '/hero-seniors-medicare-md.webp';
+    const imageMd = '/hero-seniors-medicare.webp';
+    const imageLg = '/hero-seniors-medicare-lg.webp';
     const heroSrcSet = `${imageSm} 480w, ${imageMd600} 600w, ${imageMd} 800w, ${imageLg} 1200w`;
 
-    const heroAlt = language === 'es'
-        ? "Andrés H. Bozo, corredor de seguros Medicare y vida licenciado en Florida NPN 21228432"
-        : "Andres H. Bozo, licensed Florida Medicare, burial, and life insurance broker NPN 21228432";
+    const heroAlt = isEs
+        ? 'Andrés H. Bozo, corredor de seguros Medicare y vida licenciado en Florida NPN 21228432'
+        : 'Andres H. Bozo, licensed Florida Medicare, burial, and life insurance broker NPN 21228432';
+
+    const coverageLinks = isEs
+        ? [
+              {
+                  href: '/es/seguro-medicare-florida',
+                  title: 'Medicare y Medigap',
+                  desc: 'Planes G, N y Advantage con libertad de médicos.',
+              },
+              {
+                  href: '/es/gastos-finales',
+                  title: 'Gastos Finales',
+                  desc: '$5K a $35K de vida entera con primas niveladas.',
+              },
+              {
+                  href: '/es/iul-jubilacion',
+                  title: 'IUL y Retiro',
+                  desc: 'Crecimiento diferido en impuestos y protección vitalicia.',
+              },
+          ]
+        : [
+              {
+                  href: '/medicare-florida',
+                  title: 'Florida Medicare',
+                  desc: 'Medigap Plan G/N and Advantage options nationwide.',
+              },
+              {
+                  href: '/final-expense',
+                  title: 'Burial Insurance',
+                  desc: '$5K to $35K whole life with level monthly rates.',
+              },
+              {
+                  href: '/iul-retirement',
+                  title: 'IUL & Retirement',
+                  desc: 'Tax-deferred cash value and permanent protection.',
+              },
+          ];
 
     return (
-        <section id="home" className="bg-gradient-to-b from-slate-50 via-light-gray to-white relative overflow-hidden" aria-labelledby="hero-heading">
-            <div id="main-content" className="container mx-auto px-4 sm:px-6 md:px-8 pt-2.5 pb-4 sm:pt-3 sm:pb-5 md:pt-4 md:pb-6 lg:pt-5 lg:pb-7 flex flex-col lg:flex-row items-center gap-5 lg:gap-8 xl:gap-10">
-                
-                <div className="w-full lg:w-7/12 z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
-                    <h1 id="hero-heading" className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-[3.25rem] font-black font-heading text-primary mb-3 leading-[1.12] tracking-tight">
-                        {content.heading}
-                    </h1>
+        <section
+            id="home"
+            className="bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-100"
+            aria-labelledby="hero-heading"
+        >
+            <div
+                id="main-content"
+                className="container mx-auto px-4 sm:px-6 md:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-12"
+            >
+                <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12">
+                    {/* Primary Copy Column */}
+                    <div className="w-full lg:w-7/12 flex flex-col justify-center text-center lg:text-left items-center lg:items-start">
+                        <p className="text-sm font-semibold text-slate-600 mb-3 tracking-wide">
+                            {isEs
+                                ? 'Corredor Independiente en Florida · NPN 21228432 · Asesoría Bilingüe Sin Costo'
+                                : 'Independent Florida Broker · NPN 21228432 · Bilingual Guidance at $0 Fee'}
+                        </p>
 
-                    <p className="text-base sm:text-lg md:text-lg lg:text-xl text-slate-700 mb-2 leading-relaxed font-normal md:font-medium max-w-2xl">
-                        {language === 'es' 
-                            ? 'Representamos sus intereses, no a las aseguradoras. Como corredores independientes licenciados en Florida, comparamos planes de múltiples aseguradoras autorizadas (como Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters y Corebridge) sin cargo por asesoría (la aseguradora compensa al corredor tras la emisión).' 
-                            : 'At AHB Insurance Solutions, we represent you, not the insurance companies. As independent licensed brokers, we compare plans across Florida-licensed carriers (such as Mutual of Omaha, Aetna, Cigna, Humana, UnitedHealthcare, Foresters, and Corebridge) with no consulting fee (insurers compensate the broker upon enrollment).'}
-                    </p>
-                    <p className="text-xs sm:text-sm text-slate-600 font-semibold mb-4">
-                        {language === 'es'
-                            ? 'Por Andrés H. Bozo, Broker Licenciado en Florida (NPN: 21228432) · Actualizado: 21 Nov 2026'
-                            : 'By Andres H. Bozo, Licensed Florida Broker (NPN: 21228432) · Updated: Nov 21, 2026'}
-                    </p>
-
-                    {/* 3 Pillars: Generous & Legible Micro-Grid for Desktop & 15" Displays */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-4 text-left">
-                        <a 
-                            href={language === 'es' ? '/es/seguro-medicare-florida' : '/medicare-florida'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/seguro-medicare-florida' : '/medicare-florida';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="group/pill bg-white hover:bg-blue-50/70 border border-slate-200/90 hover:border-primary/40 rounded-xl p-3 transition-all shadow-xs hover:shadow-md"
+                        <h1
+                            id="hero-heading"
+                            className="font-black font-heading text-primary mb-4 leading-[1.12] tracking-tight max-w-2xl"
+                            style={{ fontSize: 'clamp(2rem, 3.8vw, 3.25rem)', textWrap: 'balance' }}
                         >
-                            <div className="flex items-center gap-2 text-primary font-black text-sm sm:text-base">
-                                <span aria-hidden="true">🏥</span>
-                                <span>{language === 'es' ? 'Medicare & Medigap' : 'Florida Medicare'}</span>
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
-                                {language === 'es' ? 'Planes G, N y Advantage. Cobertura con libertad de médicos.' : 'Medigap Plan G/N & Advantage with nationwide doctor freedom.'}
-                            </p>
-                        </a>
+                            {content.heading}
+                        </h1>
 
-                        <a 
-                            href={language === 'es' ? '/es/gastos-finales' : '/final-expense'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/gastos-finales' : '/final-expense';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="group/pill bg-white hover:bg-amber-50/70 border border-slate-200/90 hover:border-accent/50 rounded-xl p-3 transition-all shadow-xs hover:shadow-md"
-                        >
-                            <div className="flex items-center gap-2 text-primary font-black text-sm sm:text-base">
-                                <span aria-hidden="true">🕊️</span>
-                                <span>{language === 'es' ? 'Gastos Finales' : 'Burial Insurance'}</span>
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
-                                {language === 'es' ? '$5K a $35K de por vida con primas niveladas fijas.' : '$5K to $35K whole life coverage with guaranteed level rates.'}
-                            </p>
-                        </a>
+                        <p className="text-base sm:text-lg text-slate-700 mb-6 leading-relaxed max-w-xl">
+                            {isEs
+                                ? 'Representamos sus intereses, no a las aseguradoras. Comparamos planes de Medicare, Gastos Finales e IUL entre múltiples aseguradoras licenciadas en Florida como Mutual of Omaha, Aetna, Cigna, Humana y UnitedHealthcare.'
+                                : 'We represent you, not the insurance companies. Compare Medicare, Burial, and IUL plans across Florida-licensed carriers including Mutual of Omaha, Aetna, Cigna, Humana, and UnitedHealthcare.'}
+                        </p>
 
-                        <a 
-                            href={language === 'es' ? '/es/iul-jubilacion' : '/iul-retirement'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/iul-jubilacion' : '/iul-retirement';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="group/pill bg-white hover:bg-emerald-50/70 border border-slate-200/90 hover:border-emerald-500/40 rounded-xl p-3 transition-all shadow-xs hover:shadow-md"
-                        >
-                            <div className="flex items-center gap-2 text-primary font-black text-sm sm:text-base">
-                                <span aria-hidden="true">📈</span>
-                                <span>{language === 'es' ? 'IUL y Retiro' : 'IUL & Retirement'}</span>
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
-                                {language === 'es' ? 'Crecimiento de capital libre de impuestos y sin riesgo bursátil.' : 'Tax-advantaged cash growth and guaranteed income options.'}
-                            </p>
-                        </a>
-                    </div>
-                    
-                    {/* CTA and Trust Strip with Large, Clear Touch & Reading Targets */}
-                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full">
-                        <a 
-                            href="#contact"
-                            onClick={(e) => handleNavClick(e, 'contact')}
-                            aria-label={`${content.cta.replace(/➔|->|▯/g, '').trim()} - Medicare, Final Expense & IUL Florida`}
-                            className="inline-flex items-center justify-center min-h-[48px] bg-accent text-primary border-b-4 border-primary/20 hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none px-7 sm:px-9 py-3.5 rounded-xl font-black text-base sm:text-lg uppercase tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 group shrink-0" 
-                        >
-                            <span>{content.cta.replace(/➔|->|▯/g, '').trim()}</span>
-                            <svg className="w-5 h-5 ml-2.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                        </a>
+                        {/* Focused Action Row: 1 Dominant Primary CTA + 1 Quiet Estimator Link */}
+                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full mb-7">
+                            <a
+                                href="#contact"
+                                onClick={(e) => scrollToSection(e, 'contact')}
+                                aria-label={`${content.cta.replace(/➔|->|▯/g, '').trim()} - Medicare, Final Expense & IUL Florida`}
+                                className="inline-flex items-center justify-center min-h-[48px] w-full sm:w-auto bg-accent text-primary hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none px-7 py-3 rounded-xl font-black text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg transition-all duration-200 whitespace-nowrap shrink-0 group"
+                            >
+                                <span>{content.cta.replace(/➔|->|▯/g, '').trim()}</span>
+                                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                            </a>
 
-                        <div className="flex items-center gap-3 text-dark-gray font-bold">
-                            <div className="flex -space-x-2 shrink-0" aria-hidden="true">
-                                {[
-                                    { bg: 'bg-primary text-white', label: 'FL' },
-                                    { bg: 'bg-secondary text-white', label: '65+' },
-                                    { bg: 'bg-accent text-primary', label: '★' },
-                                ].map((badge, idx) => (
-                                    <div key={idx} className={`w-8 h-8 rounded-full border-2 border-white ${badge.bg} flex items-center justify-center text-[10px] font-black shadow-xs`}>
-                                        <span>{badge.label}</span>
+                            <a
+                                href="#estimator"
+                                onClick={(e) => scrollToSection(e, 'estimator')}
+                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-sm lg:text-base font-bold text-primary hover:text-secondary underline decoration-slate-300 hover:decoration-primary underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                            >
+                                <Calculator className="w-4 h-4" aria-hidden="true" />
+                                <span>{isEs ? 'Estimar Cobertura y Costo' : 'Estimate Coverage & Cost'}</span>
+                            </a>
+                        </div>
+
+                        {/* Single Clean Coverage Trio (Replaces duplicate pill bar) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full border-t border-slate-200 pt-5 text-left">
+                            {coverageLinks.map((item) => (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={(e) => navigateSpa(e, item.href)}
+                                    className="group rounded-xl border border-slate-200 bg-white hover:border-primary/40 hover:bg-slate-50 px-4 py-3 transition-colors duration-200"
+                                >
+                                    <div className="flex items-center justify-between gap-2 text-primary font-bold text-sm lg:text-base">
+                                        <span className="truncate">{item.title}</span>
+                                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                                     </div>
-                                ))}
+                                    <p className="text-xs lg:text-sm text-slate-600 mt-1 leading-snug">
+                                        {item.desc}
+                                    </p>
+                                </a>
+                            ))}
+                        </div>
+
+                        <p className="mt-4 text-xs lg:text-sm text-slate-500">
+                            {isEs
+                                ? 'Revisado por Andrés H. Bozo, Broker Licenciado · Actualizado: 19 Dic 2026'
+                                : 'Reviewed by Andres H. Bozo, Licensed Broker · Updated: Dec 19, 2026'}
+                        </p>
+                    </div>
+
+                    {/* Visual Column */}
+                    <div className="w-full lg:w-5/12 flex">
+                        <div className="hero-img-container relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100 w-full min-h-[260px] sm:min-h-[320px] lg:h-full">
+                            <Image
+                                src={imageMd600}
+                                srcSet={heroSrcSet}
+                                sizes="(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px"
+                                alt={heroAlt}
+                                className="w-full h-full object-cover"
+                                containerClassName="w-full h-full"
+                                width="800"
+                                height="600"
+                                loading="eager"
+                                decoding="sync"
+                                fetchPriority="high"
+                                sources={[
+                                    {
+                                        type: 'image/webp',
+                                        srcSet: heroSrcSet,
+                                        sizes: '(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px',
+                                    },
+                                ]}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />
+                            <div className="absolute bottom-0 inset-x-0 p-4 text-white">
+                                <p className="text-xs lg:text-sm font-medium text-white/95">
+                                    {isEs
+                                        ? '10+ años asesorando en Florida · Múltiples aseguradoras · Sin costo de asesoría'
+                                        : '10+ yrs serving Florida · Multi-carrier options · $0 advisory fee'}
+                                </p>
                             </div>
-                            <p className="text-xs sm:text-sm text-slate-700 font-black uppercase tracking-wider">
-                                {content.trustText}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Quick Coverage Routing Bar with Legible Text */}
-                    <div className="mt-3.5 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 w-full">
-                        <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-600 mr-1">
-                            {language === 'es' ? 'Acceso Directo:' : 'Explore Solutions:'}
-                        </span>
-                        <a 
-                            href={language === 'es' ? '/es/gastos-finales' : '/final-expense'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/gastos-finales' : '/final-expense';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-primary border border-slate-200 hover:border-accent px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs"
-                        >
-                            <span aria-hidden="true">🕊️</span>
-                            <span>{language === 'es' ? 'Seguro de Entierro ($5K–$35K)' : 'Burial Insurance ($5K–$35K)'}</span>
-                        </a>
-                        <a 
-                            href={language === 'es' ? '/es/seguro-medicare-florida' : '/medicare-florida'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/seguro-medicare-florida' : '/medicare-florida';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="inline-flex items-center gap-1.5 bg-white hover:bg-blue-50 text-primary border border-slate-200 hover:border-primary px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs"
-                        >
-                            <span aria-hidden="true">🏥</span>
-                            <span>{language === 'es' ? 'Planes Medicare Florida' : 'Florida Medicare Plans'}</span>
-                        </a>
-                        <a 
-                            href={language === 'es' ? '/es/iul-jubilacion' : '/iul-retirement'}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                const target = language === 'es' ? '/es/iul-jubilacion' : '/iul-retirement';
-                                window.history.pushState({}, '', target);
-                                window.dispatchEvent(new Event('popstate'));
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-primary border border-slate-200 hover:border-emerald-600 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs"
-                        >
-                            <span aria-hidden="true">📈</span>
-                            <span>{language === 'es' ? 'IUL y Retiro' : 'IUL & Retirement'}</span>
-                        </a>
-                    </div>
-                </div>
-
-                {/* Rebalanced, Compact Informative Visual Feature Card */}
-                <div className="w-full lg:w-5/12 hero-img-container relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-slate-100 max-h-[320px] sm:max-h-[360px] md:max-h-[420px] lg:max-h-[460px]">
-                    <div className="w-full h-full overflow-hidden">
-                        <Image
-                            src={imageMd600}
-                            srcSet={heroSrcSet}
-                            sizes="(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px"
-                            alt={heroAlt}
-                            className="w-full h-full object-cover"
-                            containerClassName="w-full h-full"
-                            width="800"
-                            height="600"
-                            loading="eager"
-                            decoding="sync"
-                            fetchPriority="high"
-                            sources={[{
-                                type: "image/webp",
-                                srcSet: heroSrcSet,
-                                sizes: "(max-width: 767px) 95vw, (max-width: 1024px) 80vw, 550px"
-                            }]}
-                        />
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/35 via-transparent to-black/20 pointer-events-none"></div>
-
-                    {/* Informative Floating Trust Badges with clear typography */}
-                    <div className="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-md text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border border-white/20 shadow-md flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                        <span>{language === 'es' ? 'Licencia Florida DFS / NPN: 21228432' : 'FL DFS License / NPN: 21228432'}</span>
-                    </div>
-
-                    <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md text-primary px-3.5 py-2.5 rounded-xl border border-white/80 shadow-lg flex items-center justify-between text-xs font-black uppercase tracking-wider">
-                        <div className="flex items-center gap-1.5">
-                            <span className="text-accent" aria-hidden="true">★</span>
-                            <span>{language === 'es' ? 'Múltiples Aseguradoras' : 'Licensed Carriers'}</span>
-                        </div>
-                        <span className="text-slate-300" aria-hidden="true">|</span>
-                        <div className="flex items-center gap-1.5">
-                            <span aria-hidden="true">⭐</span>
-                            <span>{language === 'es' ? '10+ Años Exp.' : '10+ Yrs Exp.'}</span>
-                        </div>
-                        <span className="text-slate-300" aria-hidden="true">|</span>
-                        <div className="flex items-center gap-1.5 text-emerald-700">
-                            <span aria-hidden="true">✓</span>
-                            <span>{language === 'es' ? '100% Sin Costo' : '100% Free'}</span>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 md:w-96 md:h-96 bg-blue-200/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-48 h-48 md:w-72 md:h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
         </section>
     );
 };

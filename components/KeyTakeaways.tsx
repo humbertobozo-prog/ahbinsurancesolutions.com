@@ -23,9 +23,9 @@ export const KeyTakeaways: React.FC<KeyTakeawaysProps> = ({ content }) => {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path>
                                         </svg>
                                     </div>
-                                    <h3 className="text-primary font-black uppercase tracking-wider text-sm leading-none">{item.label}</h3>
+                                    <h3 className="text-primary font-black uppercase tracking-wider text-sm lg:text-base leading-tight">{item.label}</h3>
                                 </div>
-                                <p className="text-dark-gray font-medium text-sm leading-relaxed md:pl-11 opacity-90">{item.value}</p>
+                                <p className="text-dark-gray font-medium text-sm lg:text-base leading-relaxed md:pl-11 opacity-90">{item.value}</p>
                             </div>
                         ))}
                     </div>

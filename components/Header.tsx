@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Language, TranslationContent } from '../types';
 import { Logo } from './Logo';
+import { navigateToQuotePage, scrollToElementById } from '../utils/navigation';
 
 // Lightweight slug mapping for language toggle without bundling full blog articles into Header
 const BLOG_SLUG_PAIRS: Record<string, { en: string; es: string }> = {
@@ -54,6 +55,20 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
         window.dispatchEvent(new Event('popstate'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setIsOpen(false);
+    };
+
+    const handleQuoteNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        setIsOpen(false);
+        if (document.getElementById('contact')) {
+            scrollToElementById('contact', { behavior: 'smooth' });
+            return;
+        }
+        if (document.getElementById('contact-form-panel')) {
+            scrollToElementById('contact-form-panel', { behavior: 'smooth' });
+            return;
+        }
+        navigateToQuotePage(currentLang, { mode: 'quote', scrollToForm: true });
     };
 
     const handleLanguageSwitch = (targetLang: Language) => {
@@ -116,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
         window.dispatchEvent(new Event('popstate'));
     };
 
-    const linkClass = "hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none transition-colors duration-300 cursor-pointer text-xs lg:text-sm font-bold uppercase tracking-wider px-2 py-1 rounded";
+    const linkClass = "hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none transition-colors duration-300 cursor-pointer text-xs xl:text-[0.8125rem] font-bold uppercase tracking-wide px-1.5 xl:px-2 py-1 rounded whitespace-nowrap shrink-0";
 
     const medicarePath = isEs ? '/es/seguro-medicare-florida' : '/medicare-florida';
     const finalExpensePath = isEs ? '/es/gastos-finales' : '/final-expense';
@@ -129,9 +144,9 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
     const homePath = isEs ? '/es' : '/';
 
     return (
-        <header className={`bg-primary text-white sticky top-0 z-50 h-16 transition-shadow duration-300 flex items-center ${isScrolled ? 'shadow-lg border-b border-white/5' : ''}`}>
+        <header className={`bg-primary text-white sticky top-0 z-50 h-16 lg:h-[4.25rem] transition-shadow duration-300 flex items-center ${isScrolled ? 'shadow-lg border-b border-white/5' : ''}`}>
             <a href="#main-content" className="skip-link">Skip to main content</a>
-            <div className="container mx-auto px-4 md:px-6 flex justify-between items-center h-full">
+            <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-5 xl:px-6 flex justify-between items-center h-full gap-3">
                 <a 
                     href={homePath} 
                     onClick={(e) => navigateTo(e, homePath)}
@@ -142,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                 </a>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center space-x-2 lg:space-x-4" aria-label="Main Navigation">
+                <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
                     <a href={homePath} onClick={(e) => navigateTo(e, homePath)} className={linkClass}>
                         {isEs ? 'INICIO' : 'HOME'}
                     </a>
@@ -150,7 +165,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                         MEDICARE
                     </a>
                     <a href={finalExpensePath} onClick={(e) => navigateTo(e, finalExpensePath)} className={linkClass}>
-                        {isEs ? 'GASTOS FINALES' : 'BURIAL & FINAL EXPENSE'}
+                        {isEs ? 'GASTOS FINALES' : (<><span className="hidden 2xl:inline">BURIAL &amp; </span>FINAL EXPENSE</>)}
                     </a>
                     <a href={iulPath} onClick={(e) => navigateTo(e, iulPath)} className={linkClass}>
                         IUL
@@ -161,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                     <a href={cityGuidesPath} onClick={(e) => navigateTo(e, cityGuidesPath)} className={linkClass}>
                         {isEs ? 'CIUDADES' : 'CITIES'}
                     </a>
-                    <a href={isEs ? '/es/localidades/gainesville-fl' : '/locations/gainesville-fl'} onClick={(e) => navigateTo(e, isEs ? '/es/localidades/gainesville-fl' : '/locations/gainesville-fl')} className="text-amber-300 font-black hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none transition-colors px-2 py-1 rounded text-xs lg:text-sm uppercase tracking-wider">
+                    <a href={isEs ? '/es/localidades/gainesville-fl' : '/locations/gainesville-fl'} onClick={(e) => navigateTo(e, isEs ? '/es/localidades/gainesville-fl' : '/locations/gainesville-fl')} className="text-amber-300 font-black hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none transition-colors px-1.5 xl:px-2 py-1 rounded text-xs xl:text-[0.8125rem] uppercase tracking-wide whitespace-nowrap shrink-0">
                         {isEs ? '📍 GAINESVILLE' : '📍 GAINESVILLE'}
                     </a>
                     <a href={faqPath} onClick={(e) => navigateTo(e, faqPath)} className={linkClass}>
@@ -172,27 +187,27 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                     </a>
                     <a 
                         href="tel:+13522258389" 
-                        className="hidden lg:flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-2 rounded-xl font-black text-xs transition-all shadow-md ml-1"
+                        className="hidden xl:flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-2 rounded-xl font-black text-xs transition-all shadow-md ml-1 whitespace-nowrap shrink-0"
                         aria-label={isEs ? "+1 (352) 225-8389 - Llamar a Andrés Bozo" : "+1 (352) 225-8389 - Call broker Andres Bozo"}
                     >
-                        <svg aria-hidden="true" className="w-3.5 h-3.5 fill-current text-accent" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" className="w-3.5 h-3.5 fill-current text-accent shrink-0" viewBox="0 0 24 24">
                             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                         </svg>
-                        <span>+1 (352) 225-8389</span>
+                        <span>(352) 225-8389</span>
                     </a>
                     <a 
                         href={contactPath} 
-                        onClick={(e) => navigateTo(e, contactPath)} 
-                        className="bg-accent text-primary px-3.5 py-2 lg:px-4 lg:py-2 rounded-xl font-black uppercase tracking-widest text-[11px] lg:text-xs hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none transition-all shadow-md ml-1"
+                        onClick={handleQuoteNav} 
+                        className="bg-accent text-primary px-3 py-2 xl:px-3.5 rounded-xl font-black uppercase tracking-wider text-xs hover:bg-[#FFB81C] focus-visible:ring-4 focus-visible:ring-accent outline-none transition-all shadow-md ml-1 whitespace-nowrap shrink-0"
                     >
                         {content.nav.getQuote}
                     </a>
                     
-                    <div className="flex items-center bg-white/10 rounded-full p-1 border border-white/10 ml-1">
+                    <div className="flex items-center bg-white/10 rounded-full p-1 border border-white/10 ml-1 shrink-0">
                          <button 
                             type="button"
                             onClick={() => handleLanguageSwitch('en')} 
-                            className={`flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none ${currentLang === 'en' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
+                            className={`flex items-center px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-tight transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none whitespace-nowrap ${currentLang === 'en' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
                             aria-label="EN - Switch to English"
                             aria-pressed={currentLang === 'en'}
                         >
@@ -201,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                         <button 
                             type="button"
                             onClick={() => handleLanguageSwitch('es')} 
-                            className={`flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none ${currentLang === 'es' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
+                            className={`flex items-center px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-tight transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent outline-none whitespace-nowrap ${currentLang === 'es' ? 'bg-accent text-primary shadow-sm' : 'text-white hover:bg-white/10'}`}
                             aria-label="ES - Cambiar a Español"
                             aria-pressed={currentLang === 'es'}
                         >
@@ -210,8 +225,8 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                     </div>
                 </nav>
 
-                {/* Mobile Icons Group */}
-                <div className="flex items-center md:hidden gap-1">
+                {/* Mobile & Tablet Icons Group */}
+                <div className="flex items-center lg:hidden gap-1 shrink-0">
                     <a 
                         href="tel:+13522258389" 
                         className="w-12 h-12 flex items-center justify-center text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none rounded-lg"
@@ -238,9 +253,9 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                 </div>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile & Tablet Menu */}
             {isOpen && (
-                <div id="mobile-menu" className="md:hidden fixed inset-0 top-16 bg-primary z-50 animate-fade-in-down shadow-2xl overflow-y-auto">
+                <div id="mobile-menu" className="lg:hidden fixed inset-0 top-16 bg-primary z-50 animate-fade-in-down shadow-2xl overflow-y-auto">
                     <nav className="px-6 py-8 flex flex-col space-y-1" aria-label="Mobile Navigation">
                         <a href={homePath} className="text-lg font-black uppercase tracking-widest border-b border-white/5 py-3 focus-visible:text-accent outline-none" onClick={(e) => navigateTo(e, homePath)}>
                             {isEs ? 'Inicio' : 'Home'}
@@ -271,7 +286,7 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
                         </a>
                         
                         <div className="pt-4">
-                            <a href={contactPath} className="w-full text-center text-lg font-black text-primary bg-accent uppercase tracking-widest py-4 focus-visible:ring-4 focus-visible:ring-white outline-none rounded-xl inline-block shadow-lg" onClick={(e) => navigateTo(e, contactPath)}>
+                            <a href={contactPath} className="w-full text-center text-lg font-black text-primary bg-accent uppercase tracking-widest py-4 focus-visible:ring-4 focus-visible:ring-white outline-none rounded-xl inline-block shadow-lg" onClick={handleQuoteNav}>
                                 {content.nav.getQuote}
                             </a>
                         </div>

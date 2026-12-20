@@ -134,20 +134,48 @@
     scroll-padding-top: 4rem; 
     font-size: 16px; 
   }
+  @media (min-width: 768px) {
+    html {
+      font-size: 17px;
+      scroll-padding-top: 4.25rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 18px;
+      scroll-padding-top: 4.5rem;
+    }
+  }
   body { 
     background-color: #ffffff; 
     color: #333333; 
     font-family: 'Roboto', sans-serif; 
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   @media (max-width: 768px) {
-    p, span, li, a, input, button {
-      font-size: 16px !important;
+    input, select, textarea {
+      font-size: 16px;
     }
-    h1 { font-size: 2rem !important; }
-    h2 { font-size: 1.75rem !important; }
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    h1 {
+      font-size: clamp(1.875rem, 6vw, 2.25rem);
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 4.5vw, 1.875rem);
+      line-height: 1.2;
+    }
+    h3 {
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
   }
 }
 
