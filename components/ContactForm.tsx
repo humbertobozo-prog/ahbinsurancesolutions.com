@@ -13,6 +13,14 @@ import {
   normalizeProductInterest,
 } from '../utils/floridaZipValidator';
 import { trackLeadSubmission } from '../utils/analytics';
+import { clearDraft, readDraft, writeDraft } from '../utils/draftStorage';
+
+const CONTACT_DRAFT_KEY = 'ahb_draft_contact_form_v1';
+
+interface ContactFormDraft {
+  currentStep: 1 | 3;
+  formData: Omit<FormData, 'fax_number'>;
+}
 
 interface ContactFormProps {
   content: TranslationContent['contactForm'];
@@ -102,10 +110,67 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [isShaking, setIsShaking] = useState(false);
 
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [hasSavedDraft, setHasSavedDraft] = useState(false);
+  const didHydrateRef = useRef(false);
+
   const [zipValidation, setZipValidation] = useState<ZipValidationResult>(() =>
     validateFloridaZip('', isSpanish)
   );
   const [yearValidation, setYearValidation] = useState(() => validateBirthYear('', isSpanish));
+
+  useEffect(() => {
+    const saved = readDraft<Partial<ContactFormDraft>>(CONTACT_DRAFT_KEY);
+    if (saved && saved.formData && typeof saved.formData === 'object') {
+      const f = saved.formData;
+      const hasContent = Boolean(
+        (f.zipCode && f.zipCode.trim()) ||
+          (f.county && f.county.trim()) ||
+          (f.birthYear && f.birthYear.trim()) ||
+          (f.name && f.name.trim()) ||
+          (f.email && f.email.trim()) ||
+          (f.phone && f.phone.trim()) ||
+          (f.message && f.message.trim())
+      );
+
+      if (hasContent) {
+        setFormData((prev) => ({
+          ...prev,
+          zipCode: typeof f.zipCode === 'string' ? f.zipCode.replace(/\D/g, '').slice(0, 5) : prev.zipCode,
+          county: typeof f.county === 'string' ? f.county : prev.county,
+          birthYear: typeof f.birthYear === 'string' ? f.birthYear.replace(/\D/g, '').slice(0, 4) : prev.birthYear,
+          product: selectedService
+            ? normalizeProductInterest(selectedService)
+            : f.product
+            ? normalizeProductInterest(f.product)
+            : prev.product,
+          consultationMode:
+            f.consultationMode === 'phone' ||
+            f.consultationMode === 'video' ||
+            f.consultationMode === 'in_person_scheduled'
+              ? f.consultationMode
+              : prev.consultationMode,
+          name: typeof f.name === 'string' ? f.name : prev.name,
+          email: typeof f.email === 'string' ? f.email : prev.email,
+          phone: typeof f.phone === 'string' ? f.phone : prev.phone,
+          message: prefillMessage
+            ? prefillMessage
+            : typeof f.message === 'string'
+            ? f.message
+            : prev.message,
+          fax_number: '',
+        }));
+        if (saved.currentStep === 3) {
+          setCurrentStep(3);
+        }
+        setDraftRestored(true);
+        setHasSavedDraft(true);
+      }
+    }
+    didHydrateRef.current = true;
+    // Only hydrate once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (selectedService || prefillMessage) {
@@ -119,6 +184,42 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       }
     }
   }, [selectedService, prefillMessage, prefillKey]);
+
+  useEffect(() => {
+    if (!didHydrateRef.current || status === 'success') return;
+    const hasContent = Boolean(
+      formData.zipCode.trim() ||
+        formData.county.trim() ||
+        formData.birthYear.trim() ||
+        formData.name.trim() ||
+        formData.email.trim() ||
+        formData.phone.trim() ||
+        formData.message.trim()
+    );
+    if (!hasContent) return;
+
+    const timer = window.setTimeout(() => {
+      const safeData: Omit<FormData, 'fax_number'> = {
+        zipCode: formData.zipCode,
+        county: formData.county,
+        birthYear: formData.birthYear,
+        product: formData.product,
+        consultationMode: formData.consultationMode,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+      };
+      const safeStep: 1 | 3 = currentStep === 3 ? 3 : 1;
+      const ok = writeDraft<ContactFormDraft>(CONTACT_DRAFT_KEY, {
+        currentStep: safeStep,
+        formData: safeData,
+      });
+      if (ok) setHasSavedDraft(true);
+    }, 250);
+
+    return () => window.clearTimeout(timer);
+  }, [formData, currentStep, status]);
 
   useEffect(() => {
     setZipValidation(validateFloridaZip(formData.zipCode, isSpanish));
@@ -328,6 +429,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     setStatus('idle');
     setTouched({});
     setErrors({});
+    setDraftRestored(false);
+    setHasSavedDraft(false);
+    clearDraft(CONTACT_DRAFT_KEY);
     setZipValidation(validateFloridaZip('', isSpanish));
     setYearValidation(validateBirthYear('', isSpanish));
   };
@@ -470,6 +574,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }).catch((err) => console.warn('Server contact backup ping failed:', err));
 
     if (persistedLeadId || emailDeliveryStatus === 'sent') {
+      clearDraft(CONTACT_DRAFT_KEY);
+      setDraftRestored(false);
+      setHasSavedDraft(false);
       trackLeadSubmission({
         formType: 'quote_wizard',
         product: formData.product,
@@ -622,11 +729,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             tooldescription="Compare Florida Medicare, Medigap, Final Expense burial, and IUL insurance options with licensed broker Andres H. Bozo"
             className="p-5 md:p-8 lg:p-10 min-h-[480px] flex flex-col justify-between"
           >
-            <div className="flex justify-between items-center mb-5 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-              <span className="text-sm lg:text-base font-black text-primary uppercase tracking-[0.15em] flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse inline-block"></span>
-                {isSpanish ? 'Paso' : 'Step'} {currentStep} <span className="text-accent font-bold">/</span> 3
-              </span>
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-5 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="text-sm lg:text-base font-black text-primary uppercase tracking-[0.15em] flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse inline-block"></span>
+                  {isSpanish ? 'Paso' : 'Step'} {currentStep} <span className="text-accent font-bold">/</span> 3
+                </span>
+                {hasSavedDraft && (
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                    {isSpanish ? '✓ Guardado automático' : '✓ Saved automatically'}
+                  </span>
+                )}
+              </div>
               {currentStep === 3 && (
                 <button
                   type="button"
@@ -637,6 +751,23 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 </button>
               )}
             </div>
+
+            {draftRestored && (
+              <div className="mb-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs lg:text-sm text-slate-800">
+                <span>
+                  {isSpanish
+                    ? 'Guardamos su avance anterior para que continúe sin volver a escribirlo.'
+                    : 'We saved your previous progress so you can pick up right where you left off.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="self-start sm:self-auto text-xs lg:text-sm font-black text-primary underline underline-offset-2 hover:text-secondary whitespace-nowrap cursor-pointer"
+                >
+                  {isSpanish ? 'Empezar de nuevo' : 'Start Over'}
+                </button>
+              </div>
+            )}
 
             {prefillMessage && currentStep < 3 && (
               <div className="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs lg:text-sm text-emerald-950 leading-snug">

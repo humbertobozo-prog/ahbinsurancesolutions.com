@@ -2826,12 +2826,19 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
     "name": "AHB Insurance Solutions",
     "legalName": "AHB Insurance Solutions LLC",
     "url": "https://www.ahbinsurancesolutions.com/",
-    "priceRange": "$0 Consultation / Zero Broker Fees",
+    "priceRange": "$0",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg"
+      "url": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg",
+      "width": 1200,
+      "height": 630
     },
-    "image": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg",
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg",
+      "width": 1200,
+      "height": 630
+    },
     "description": isEs 
       ? "Agencia de seguros independiente en Florida licenciada y especializada en Suplementos de Medicare (Medigap), Gastos Finales, Seguro de Vida Universal Indexada (IUL) y Anualidades."
       : "Independent licensed insurance brokerage in Florida specializing in Medicare Supplement Plans (Medigap), Final Expense Life Insurance, Indexed Universal Life (IUL), and Annuities.",
@@ -2870,8 +2877,17 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
         ]
       }
     ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "20:00"
+      }
+    ],
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "5500 SW Archer Road, Ste H103",
       "addressLocality": "Gainesville",
       "addressRegion": "FL",
       "postalCode": "32607",
@@ -3338,7 +3354,9 @@ export function generateJsonLd(metadata: SeoMetaData): Record<string, unknown>[]
           "@type": "Person",
           "name": post.author.name,
           "jobTitle": post.author.title,
-          "url": "https://www.ahbinsurancesolutions.com/#person"
+          "url": isEs
+            ? "https://www.ahbinsurancesolutions.com/es/sobre-andres-bozo"
+            : "https://www.ahbinsurancesolutions.com/about-andres-bozo"
         },
         "publisher": {
           "@type": "Organization",

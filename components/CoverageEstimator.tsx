@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Language } from '../types';
 import type { ProductInterest } from '../utils/floridaZipValidator';
 import { ArrowRight, Calculator, ShieldCheck } from 'lucide-react';
 import { trackEstimatorCta, trackEstimatorModeSwitch } from '../utils/analytics';
+import { clearDraft, readDraft, writeDraft } from '../utils/draftStorage';
 
 interface CoverageEstimatorProps {
     language: Language;
@@ -48,6 +49,48 @@ const MEDIGAP_REGION_MULT: Record<FloridaRegion, number> = {
 };
 
 const PART_B_DEDUCTIBLE_2027 = 292;
+const ESTIMATOR_DRAFT_KEY = 'ahb_draft_estimator_v1';
+
+interface EstimatorDraft {
+    mode: 'medigap' | 'burial';
+    burialAge: AgeBandBurial;
+    burialAmount: number;
+    burialGender: 'female' | 'male';
+    burialHealth: BurialHealth;
+    medigapAge: MedigapAgeBand;
+    region: FloridaRegion;
+    householdDiscount: boolean;
+    doctorVisits: number;
+    erVisits: number;
+}
+
+const VALID_BURIAL_AGES: ReadonlySet<AgeBandBurial> = new Set([
+    '50-59',
+    '60-64',
+    '65-69',
+    '70-74',
+    '75-79',
+    '80-85',
+]);
+const VALID_BURIAL_HEALTH: ReadonlySet<BurialHealth> = new Set([
+    'non-tobacco',
+    'tobacco',
+    'guaranteed',
+]);
+const VALID_MEDIGAP_AGES: ReadonlySet<MedigapAgeBand> = new Set([
+    '65',
+    '66-69',
+    '70-74',
+    '75-79',
+    '80+',
+]);
+const VALID_REGIONS: ReadonlySet<FloridaRegion> = new Set([
+    'north',
+    'northeast',
+    'central',
+    'tampa',
+    'south',
+]);
 
 export const CoverageEstimator: React.FC<CoverageEstimatorProps> = ({
     language,
@@ -55,20 +98,140 @@ export const CoverageEstimator: React.FC<CoverageEstimatorProps> = ({
     onRequestComparison,
 }) => {
     const isEs = language === 'es';
-    const [mode, setMode] = useState<'medigap' | 'burial'>(initialMode);
+    const defaultDraft: EstimatorDraft = {
+        mode: initialMode,
+        burialAge: '65-69',
+        burialAmount: 10000,
+        burialGender: 'female',
+        burialHealth: 'non-tobacco',
+        medigapAge: '65',
+        region: 'central',
+        householdDiscount: false,
+        doctorVisits: 4,
+        erVisits: 0,
+    };
 
-    // Burial inputs
-    const [burialAge, setBurialAge] = useState<AgeBandBurial>('65-69');
-    const [burialAmount, setBurialAmount] = useState<number>(10000);
-    const [burialGender, setBurialGender] = useState<'female' | 'male'>('female');
-    const [burialHealth, setBurialHealth] = useState<BurialHealth>('non-tobacco');
+    const [values, setValues] = useState<EstimatorDraft>(defaultDraft);
+    const {
+        mode,
+        burialAge,
+        burialAmount,
+        burialGender,
+        burialHealth,
+        medigapAge,
+        region,
+        householdDiscount,
+        doctorVisits,
+        erVisits,
+    } = values;
 
-    // Medigap inputs
-    const [medigapAge, setMedigapAge] = useState<MedigapAgeBand>('65');
-    const [region, setRegion] = useState<FloridaRegion>('central');
-    const [householdDiscount, setHouseholdDiscount] = useState(false);
-    const [doctorVisits, setDoctorVisits] = useState(4);
-    const [erVisits, setErVisits] = useState(0);
+    const [hasSavedDraft, setHasSavedDraft] = useState(false);
+    const userEditedRef = useRef(false);
+    const latestValuesRef = useRef<EstimatorDraft>(defaultDraft);
+
+    useEffect(() => {
+        const saved = readDraft<Partial<EstimatorDraft>>(ESTIMATOR_DRAFT_KEY);
+        if (!saved) return;
+
+        const timerId = window.setTimeout(() => {
+            if (userEditedRef.current) return;
+            const onHome =
+                window.location.pathname === '/' ||
+                window.location.pathname === '/es' ||
+                window.location.pathname === '/es/';
+
+            const prev = latestValuesRef.current;
+            const hydrated: EstimatorDraft = {
+                mode:
+                    onHome && (saved.mode === 'medigap' || saved.mode === 'burial')
+                        ? saved.mode
+                        : prev.mode,
+                burialAge:
+                    saved.burialAge && VALID_BURIAL_AGES.has(saved.burialAge)
+                        ? saved.burialAge
+                        : prev.burialAge,
+                burialAmount:
+                    typeof saved.burialAmount === 'number' &&
+                    BURIAL_AMOUNTS.includes(saved.burialAmount as (typeof BURIAL_AMOUNTS)[number])
+                        ? saved.burialAmount
+                        : prev.burialAmount,
+                burialGender:
+                    saved.burialGender === 'female' || saved.burialGender === 'male'
+                        ? saved.burialGender
+                        : prev.burialGender,
+                burialHealth:
+                    saved.burialHealth && VALID_BURIAL_HEALTH.has(saved.burialHealth)
+                        ? saved.burialHealth
+                        : prev.burialHealth,
+                medigapAge:
+                    saved.medigapAge && VALID_MEDIGAP_AGES.has(saved.medigapAge)
+                        ? saved.medigapAge
+                        : prev.medigapAge,
+                region:
+                    saved.region && VALID_REGIONS.has(saved.region) ? saved.region : prev.region,
+                householdDiscount:
+                    typeof saved.householdDiscount === 'boolean'
+                        ? saved.householdDiscount
+                        : prev.householdDiscount,
+                doctorVisits:
+                    typeof saved.doctorVisits === 'number' &&
+                    saved.doctorVisits >= 0 &&
+                    saved.doctorVisits <= 15
+                        ? Math.round(saved.doctorVisits)
+                        : prev.doctorVisits,
+                erVisits:
+                    typeof saved.erVisits === 'number' && saved.erVisits >= 0 && saved.erVisits <= 3
+                        ? Math.round(saved.erVisits)
+                        : prev.erVisits,
+            };
+            latestValuesRef.current = hydrated;
+            setValues(hydrated);
+            setHasSavedDraft(true);
+        }, 0);
+
+        return () => window.clearTimeout(timerId);
+    }, []);
+
+    const updateDraft = (patch: Partial<EstimatorDraft>) => {
+        userEditedRef.current = true;
+        const next: EstimatorDraft = { ...latestValuesRef.current, ...patch };
+        latestValuesRef.current = next;
+        setValues(next);
+        if (writeDraft<EstimatorDraft>(ESTIMATOR_DRAFT_KEY, next)) {
+            setHasSavedDraft(true);
+        }
+    };
+
+    const setMode = (v: 'medigap' | 'burial') => updateDraft({ mode: v });
+    const setBurialAge = (v: AgeBandBurial) => updateDraft({ burialAge: v });
+    const setBurialAmount = (v: number) => updateDraft({ burialAmount: v });
+    const setBurialGender = (v: 'female' | 'male') => updateDraft({ burialGender: v });
+    const setBurialHealth = (v: BurialHealth) => updateDraft({ burialHealth: v });
+    const setMedigapAge = (v: MedigapAgeBand) => updateDraft({ medigapAge: v });
+    const setRegion = (v: FloridaRegion) => updateDraft({ region: v });
+    const setHouseholdDiscount = (v: boolean) => updateDraft({ householdDiscount: v });
+    const setDoctorVisits = (v: number) => updateDraft({ doctorVisits: v });
+    const setErVisits = (v: number) => updateDraft({ erVisits: v });
+
+    const handleResetDraft = () => {
+        userEditedRef.current = true;
+        clearDraft(ESTIMATOR_DRAFT_KEY);
+        const fresh: EstimatorDraft = {
+            mode: initialMode,
+            burialAge: '65-69',
+            burialAmount: 10000,
+            burialGender: 'female',
+            burialHealth: 'non-tobacco',
+            medigapAge: '65',
+            region: 'central',
+            householdDiscount: false,
+            doctorVisits: 4,
+            erVisits: 0,
+        };
+        latestValuesRef.current = fresh;
+        setValues(fresh);
+        setHasSavedDraft(false);
+    };
 
     const burialResult = useMemo(() => {
         const [baseLow, baseHigh] = BURIAL_BASE_PER_10K[burialAge];
@@ -627,11 +790,27 @@ export const CoverageEstimator: React.FC<CoverageEstimatorProps> = ({
                         </div>
                     )}
 
-                    <p className="text-xs text-slate-500 mt-3.5 pt-2.5 border-t border-slate-100 leading-snug">
-                        {isEs
-                            ? 'Estimaciones estrictamente ilustrativas, no constituyen una cotización vinculante ni oferta de seguro. Las primas reales varían por código postal exacto, edad, sexo, historial médico, uso de tabaco, aseguradora y elegibilidad de suscripción en Florida.'
-                            : 'Strictly illustrative estimates — not a binding quote or offer of insurance. Actual premiums vary by exact Florida ZIP code, age, sex, health history, tobacco use, issuing carrier, and underwriting eligibility.'}
-                    </p>
+                    <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p className="text-xs text-slate-500 leading-snug">
+                            {isEs
+                                ? 'Estimaciones estrictamente ilustrativas, no constituyen una cotización vinculante ni oferta de seguro. Las primas reales varían por código postal exacto, edad, sexo, historial médico, uso de tabaco, aseguradora y elegibilidad de suscripción en Florida.'
+                                : 'Strictly illustrative estimates — not a binding quote or offer of insurance. Actual premiums vary by exact Florida ZIP code, age, sex, health history, tobacco use, issuing carrier, and underwriting eligibility.'}
+                        </p>
+                        {hasSavedDraft && (
+                            <div className="flex items-center gap-2.5 shrink-0 text-xs text-slate-500 whitespace-nowrap">
+                                <span className="text-emerald-700 font-semibold">
+                                    {isEs ? 'Guardado' : 'Draft saved'}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handleResetDraft}
+                                    className="font-bold text-primary underline underline-offset-2 hover:text-secondary cursor-pointer"
+                                >
+                                    {isEs ? 'Reiniciar' : 'Reset'}
+                                </button>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </section>
