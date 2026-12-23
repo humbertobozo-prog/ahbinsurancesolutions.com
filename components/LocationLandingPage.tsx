@@ -42,7 +42,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                         : "Florida Medicare Plan G & N (2026–2027) | AHB Insurance",
                     description: activeLang === 'es' 
                         ? "Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432)." 
-                        : "2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.",
+                        : "2026–2027 Florida Medicare guide: compare Plan G & N, Advantage & Part D ($2,100/$2,400 cap). Free broker help: (352) 225-8389.",
                     heading: activeLang === 'es' ? "Seguro Medicare en Florida 2026–2027" : "Medicare Supplement Insurance in Florida",
                     subheading: activeLang === 'es' 
                         ? "Asesoría especializada 100% en español para la comunidad hispana de Florida. Comparamos opciones de Suplementos de Medicare (Medigap Plan G y N) para cobertura 2026–2027." 

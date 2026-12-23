@@ -53,7 +53,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
     : 'Talk With Andres H. Bozo | Free Quote | AHB';
 
   const description = isEs
-    ? 'Envíe un mensaje directo a Andrés H. Bozo (NPN 21228432) o solicite su cotización gratuita de Medicare, Gastos Finales e IUL en Florida al (352) 225-8389.'
+    ? 'Escriba a Andrés Bozo (NPN 21228432) para cotizar gratis Medicare, Gastos Finales o IUL en Florida. Llame hoy al (352) 225-8389.'
     : 'Direct message licensed Florida broker Andres H. Bozo (NPN 21228432) or request a free Medicare, Final Expense, or IUL consultation at (352) 225-8389.';
 
   const content = translations[language];

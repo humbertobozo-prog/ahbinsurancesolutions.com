@@ -233,7 +233,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
 
   // Default Fallbacks (Home English)
   let title = "Florida Medicare, Burial & IUL Insurance | AHB Solutions";
-  let description = "Compare Florida Medicare Supplement, Burial ($5K-$35K) & IUL plans with licensed broker Andres Bozo (NPN 21228432). Free, no-obligation quote. Bilingual help!";
+  let description = "Compare Florida Medicare, Burial ($5K-$35K) & IUL plans with Andres Bozo (NPN 21228432). Free bilingual quote with zero broker fees.";
 
   // Get paired routes using shared utility
   const pairs = getRoutePairs(cleanPath);
@@ -255,7 +255,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
   if (cleanPath === "" || cleanPath === "/" || cleanPath === "/es") {
     if (isEs) {
       title = "Seguro Medicare, Entierro e IUL Florida | AHB Broker";
-      description = "Compare planes de Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con el broker licenciado Andrés Bozo (NPN 21228432). ¡Cotice gratis sin compromiso!";
+      description = "Compare Medicare, Gastos Finales ($5K-$35K) e IUL en Florida con Andrés Bozo (NPN 21228432). ¡Cotización gratis y sin compromiso!";
       bodyOutline = `
         <header>
           <h1>Medicare, Gastos Finales y Seguro de Vida Universal Indexada (IUL) en Florida</h1>
@@ -407,7 +407,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       : "Florida Medicare Plan G & N (2026–2027) | AHB Insurance";
     description = isEs 
       ? "Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432)." 
-      : "2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.";
+      : "2026–2027 Florida Medicare guide: compare Plan G & N, Advantage & Part D ($2,100/$2,400 cap). Free broker help: (352) 225-8389.";
     ogImage = "https://www.ahbinsurancesolutions.com/og/medicare-og.jpg";
     ogImageAlt = isEs 
       ? "Planes de Medicare Suplementario Medigap Plan G y Plan N en Florida - Andrés Bozo" 
@@ -1301,7 +1301,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
         : "2026–2027 Florida Medicare & Life Guides | AHB Insurance";
       description = isEs 
         ? "Guías 2026–2027 sobre Medicare AEP, Medigap vs Advantage, gastos finales e IUL en Florida revisadas por el broker Andrés H. Bozo (NPN 21228432)." 
-        : "2026–2027 Florida Medicare AEP checklists, Medigap vs Advantage, burial insurance costs & IUL guides reviewed by licensed broker Andres Bozo (NPN 21228432).";
+        : "2026–2027 Florida Medicare, Medigap vs Advantage, burial cost & IUL guides reviewed by broker Andres Bozo (NPN 21228432).";
       ogImage = "https://www.ahbinsurancesolutions.com/og-image.png";
       ogImageAlt = isEs 
         ? "Blog y Artículos sobre Seguros en Florida - AHB Insurance" 
@@ -1567,7 +1567,7 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
       ? "Hable con Andrés H. Bozo | Cotización | AHB" 
       : "Talk With Andres H. Bozo | Free Quote | AHB";
     description = isEs 
-      ? "Envíe un mensaje directo a Andrés H. Bozo (NPN 21228432) o solicite su cotización gratuita de Medicare, Gastos Finales e IUL en Florida al (352) 225-8389." 
+      ? "Escriba a Andrés Bozo (NPN 21228432) para cotizar gratis Medicare, Gastos Finales o IUL en Florida. Llame hoy al (352) 225-8389." 
       : "Direct message licensed Florida broker Andres H. Bozo (NPN 21228432) or request a free Medicare, Final Expense, or IUL consultation at (352) 225-8389.";
     ogImage = "https://www.ahbinsurancesolutions.com/og/andres-bozo-og.jpg";
     ogImageAlt = isEs 

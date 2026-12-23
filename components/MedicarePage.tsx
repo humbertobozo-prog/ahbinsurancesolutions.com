@@ -21,7 +21,7 @@ const MedicarePage: React.FC<MedicarePageProps> = ({ language, onOpenQuote }) =>
 
     const description = isEs 
         ? 'Guía Medicare Florida 2026–2027: compare Medigap Plan G y N, Advantage y Parte D (tope $2,100/$2,400) sin costo con Andrés Bozo (NPN 21228432).' 
-        : '2026–2027 Florida Medicare guide: compare Medigap Plan G & N, Advantage & Part D ($2,100/$2,400 cap) across licensed carriers. Free help: (352) 225-8389.';
+        : '2026–2027 Florida Medicare guide: compare Plan G & N, Advantage & Part D ($2,100/$2,400 cap). Free broker help: (352) 225-8389.';
 
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 

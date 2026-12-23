@@ -331,7 +331,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ language, slug, onOpen
 
     const description = isEs 
         ? 'Guías 2026–2027 sobre Medicare AEP, Medigap vs Advantage, gastos finales e IUL en Florida revisadas por el broker Andrés H. Bozo (NPN 21228432).' 
-        : '2026–2027 Florida Medicare AEP checklists, Medigap vs Advantage, burial insurance costs & IUL guides reviewed by licensed broker Andres Bozo (NPN 21228432).';
+        : '2026–2027 Florida Medicare, Medigap vs Advantage, burial cost & IUL guides reviewed by broker Andres Bozo (NPN 21228432).';
 
     const filteredPosts = BLOG_POSTS.filter(post => {
         const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
