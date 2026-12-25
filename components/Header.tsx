@@ -145,7 +145,9 @@ export const Header: React.FC<HeaderProps> = ({ content, currentLang, setLanguag
 
     return (
         <header className={`bg-primary text-white sticky top-0 z-50 h-16 lg:h-[4.25rem] transition-shadow duration-300 flex items-center ${isScrolled ? 'shadow-lg border-b border-white/5' : ''}`}>
-            <a href="#main-content" className="skip-link">Skip to main content</a>
+            <a href="#main-content" className="skip-link">
+                {isEs ? 'Saltar al contenido principal' : 'Skip to main content'}
+            </a>
             <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-5 xl:px-6 flex justify-between items-center h-full gap-3">
                 <a 
                     href={homePath} 

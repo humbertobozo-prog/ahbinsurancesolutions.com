@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { Calendar, Check, Download, Search } from 'lucide-react';
+import { Calendar, Check, Download, MessageCircle, Search } from 'lucide-react';
 import type { Language } from '../types';
 import { SEOHead } from './SEOHead';
 import {
@@ -18,6 +18,7 @@ import {
   CONSULTATION_MODE_OPTIONS,
   PRODUCT_OPTIONS,
 } from '../utils/floridaZipValidator';
+import { buildLeadWhatsAppUrl } from '../utils/whatsapp';
 
 interface AdminLeadsPageProps {
   language: Language;
@@ -570,6 +571,13 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ language }) => {
                   {filteredLeads.map((lead) => {
                     const followUpBadge = getFollowUpStatus(lead);
                     const isEditing = editingId === lead.id;
+                    const whatsappUrl = buildLeadWhatsAppUrl({
+                      phone: lead.phone,
+                      name: lead.name,
+                      productLabel: getProductLabel(lead.product),
+                      county: lead.county,
+                      language: lead.language,
+                    });
 
                     return (
                       <div key={lead.id} className="p-5 hover:bg-slate-50/60 transition-colors space-y-3">
@@ -639,7 +647,23 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ language }) => {
                             </p>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            {whatsappUrl && (
+                              <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={
+                                  isEs
+                                    ? `Abrir WhatsApp con ${lead.name}`
+                                    : `Open WhatsApp with ${lead.name}`
+                                }
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-emerald-600 bg-emerald-600 hover:bg-emerald-700 text-white transition-colors whitespace-nowrap"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
                             <button
                               type="button"
                               onClick={() => openEditor(lead)}
@@ -663,7 +687,7 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ language }) => {
                               value={lead.status}
                               disabled={updatingId === lead.id}
                               onChange={(e) => handleStatusChange(lead.id, e.target.value as LeadStatus)}
-                              className={`px-3 py-2 rounded-xl text-xs font-bold border outline-none cursor-pointer ${
+                              className={`px-3 py-2 rounded-xl text-xs font-bold border outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 cursor-pointer ${
                                 lead.status === 'new'
                                   ? 'border-amber-400 bg-amber-50 text-amber-900'
                                   : lead.status === 'contacted'

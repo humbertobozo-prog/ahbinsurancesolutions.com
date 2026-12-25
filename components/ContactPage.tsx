@@ -14,6 +14,8 @@ import {
 import { trackLeadSubmission } from '../utils/analytics';
 import { consumeQuotePrefill, scrollToElementById } from '../utils/navigation';
 
+import { buildLeadWhatsAppUrl } from '../utils/whatsapp';
+
 interface ContactPageProps {
   language: Language;
 }
@@ -204,6 +206,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
 
     const safeCounty = directForm.county.trim();
     const trimmedMsg = directForm.message.trim();
+    const whatsappUrl = buildLeadWhatsAppUrl({
+      phone: directForm.phone.trim(),
+      name: directForm.name.trim(),
+      productLabel: selectedServiceLabel,
+      county: safeCounty,
+      language,
+    });
+    const whatsappLine = whatsappUrl ? `\nWhatsApp: ${whatsappUrl}` : '';
+
     const templateParams = {
       to_email: DESTINATION_EMAIL,
       to_name: 'Andres H. Bozo',
@@ -214,8 +225,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
       florida_region: `${safeCounty} County · Direct Message`,
       birth_year: 'N/A',
       estimated_age: 'Not specified',
-      coverage_eligibility: `Direct Message [${safeCounty} County | ${selectedServiceLabel} | ${selectedModeLabel}] - ${trimmedMsg}`,
-      message: `[${safeCounty} County | ${selectedServiceLabel} | ${selectedModeLabel}] ${trimmedMsg}`,
+      coverage_eligibility: `Direct Message [${safeCounty} County | ${selectedServiceLabel} | ${selectedModeLabel}] - ${trimmedMsg}${whatsappUrl ? ` | WhatsApp: ${whatsappUrl}` : ''}`,
+      whatsapp_url: whatsappUrl || '',
+      message: `[${safeCounty} County | ${selectedServiceLabel} | ${selectedModeLabel}] ${trimmedMsg}${whatsappLine}`,
       submission_date: new Date().toLocaleString(),
     };
 
@@ -580,7 +592,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.name}
                           onChange={handleDirectChange}
                           placeholder={isEs ? 'Ej. María González' : 'e.g. Maria Gonzalez'}
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 text-base lg:text-lg font-bold ${
                             directErrors.name ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
@@ -599,7 +611,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.phone}
                           onChange={handleDirectChange}
                           placeholder="(352) 225-8389"
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 text-base lg:text-lg font-bold ${
                             directErrors.phone ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
@@ -620,7 +632,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.email}
                           onChange={handleDirectChange}
                           placeholder="ejemplo@email.com"
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 text-base lg:text-lg font-bold ${
                             directErrors.email ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         />
@@ -641,7 +653,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           value={directForm.zipCode}
                           onChange={handleDirectChange}
                           placeholder={isEs ? 'Ej. 32607, 34471' : 'e.g. 32607, 34471'}
-                          className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-base lg:text-lg font-bold"
+                          className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 bg-gray-50 outline-none text-base lg:text-lg font-bold"
                         />
                       </div>
                     </div>
@@ -657,7 +669,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           name="county"
                           value={directForm.county}
                           onChange={handleDirectChange}
-                          className={`w-full px-3.5 py-3.5 rounded-xl border-2 outline-none text-base lg:text-lg font-bold ${
+                          className={`w-full px-3.5 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 text-base lg:text-lg font-bold ${
                             directErrors.county ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                           }`}
                         >
@@ -692,7 +704,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                           name="consultationMode"
                           value={directForm.consultationMode}
                           onChange={handleDirectChange}
-                          className="w-full px-3.5 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 outline-none text-base lg:text-lg font-bold"
+                          className="w-full px-3.5 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 bg-gray-50 outline-none text-base lg:text-lg font-bold"
                         >
                           {CONSULTATION_MODE_OPTIONS.map((m) => (
                             <option
@@ -734,7 +746,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                             ? 'Escriba su pregunta sobre Medicare, Gastos Finales, IUL o Anualidades, su edad aproximada y el mejor horario para contactarle...'
                             : 'Write your question about Medicare, Final Expense, IUL, or Annuities, your approximate age, and the best time for Andres to reach out...'
                         }
-                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none text-base font-medium text-gray-900 resize-y ${
+                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 text-base font-medium text-gray-900 resize-y ${
                           directErrors.message ? 'border-red-500 bg-red-50' : 'border-gray-200 focus:border-accent bg-gray-50'
                         }`}
                       />

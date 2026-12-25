@@ -81,6 +81,8 @@ export const KNOWN_STATIC_ROUTES = new Set([
   "/es/seguros-gainesville-fl",
   "/editorial-policy",
   "/es/politica-editorial",
+  "/accessibility",
+  "/es/accesibilidad",
   "/admin/leads",
   "/es/admin/leads"
 ]);
@@ -2067,6 +2069,55 @@ export function getSeoMetadata(requestPath: string): SeoMetaData {
     `;
   }
 
+  // 8.6 Accessibility Statement (WCAG 2.1 AA)
+  else if (cleanPath === "/accessibility" || cleanPath === "/es/accesibilidad") {
+    title = isEs
+      ? "Declaración de Accesibilidad | AHB Insurance"
+      : "Accessibility Statement | AHB Insurance";
+    description = isEs
+      ? "Compromiso de accesibilidad digital (WCAG 2.1 AA) de AHB Insurance Solutions y ayuda directa por teléfono o correo."
+      : "AHB Insurance Solutions accessibility commitment (WCAG 2.1 AA) and direct phone or email assistance for Florida residents.";
+    ogImage = "https://www.ahbinsurancesolutions.com/og-image.png";
+    ogImageAlt = title;
+    datePublished = "2026-12-24";
+    dateModified = "2026-12-24";
+    bodyOutline = isEs ? `
+      <header>
+        <h1>Declaración de Accesibilidad</h1>
+        <p><strong>Última actualización: 24 de diciembre de 2026 · AHB Insurance Solutions LLC (NPN 21228432)</strong></p>
+        <p>${escapeHtml(description)}</p>
+      </header>
+      <section>
+        <h2>Estándar de referencia y medidas implementadas</h2>
+        <p>Utilizamos como guía las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 Nivel AA para que nuestro sitio sea claro, navegable con teclado, compatible con lectores de pantalla y respetuoso de la preferencia de movimiento reducido.</p>
+        <ul>
+          <li>Tipografía ampliada en tablet y escritorio, buen contraste de color y zoom libre en móvil.</li>
+          <li>Navegación por teclado con indicadores de foco visibles y enlace directo para saltar al contenido principal en español e inglés.</li>
+          <li>Etiquetas semánticas, atributos ARIA en formularios, errores anunciados y metadatos de idioma (es-US / en-US).</li>
+          <li>Respeto automático a prefers-reduced-motion y guardado temporal de borradores en estimador y formulario.</li>
+        </ul>
+        <p>¿Necesita asistencia? Llame al <a href="tel:+13522258389">+1 (352) 225-8389</a> o escriba a <a href="mailto:andreshbozo@ahbinsurancesolutions.com">andreshbozo@ahbinsurancesolutions.com</a>.</p>
+      </section>
+    ` : `
+      <header>
+        <h1>Accessibility Statement</h1>
+        <p><strong>Last updated: December 24, 2026 · AHB Insurance Solutions LLC (NPN 21228432)</strong></p>
+        <p>${escapeHtml(description)}</p>
+      </header>
+      <section>
+        <h2>Conformance target and accessibility features</h2>
+        <p>We use Web Content Accessibility Guidelines (WCAG) 2.1 Level AA as our design and engineering target so our site stays readable, keyboard-friendly, compatible with screen readers, and respectful of reduced-motion preferences.</p>
+        <ul>
+          <li>Enlarged typography on tablet and desktop screens, strong contrast, and unrestricted mobile pinch-to-zoom.</li>
+          <li>Keyboard navigation with high-contrast visible focus indicators and a bilingual skip-to-main-content link across pages.</li>
+          <li>Semantic landmarks, labeled form controls, screen-reader error announcements, and accurate language metadata (en-US / es-US).</li>
+          <li>Support for prefers-reduced-motion and automatic temporary draft saving in the estimator and quote form.</li>
+        </ul>
+        <p>Need assistance? Call <a href="tel:+13522258389">+1 (352) 225-8389</a> or email <a href="mailto:andreshbozo@ahbinsurancesolutions.com">andreshbozo@ahbinsurancesolutions.com</a>.</p>
+      </section>
+    `;
+  }
+
   // 8.9 Admin Leads Console (Private, noindex)
   else if (cleanPath === "/admin/leads" || cleanPath === "/es/admin/leads") {
     title = isEs ? "Panel de Solicitudes | AHB Insurance" : "Leads Console | AHB Insurance";
@@ -3556,8 +3607,8 @@ export function rewriteHtmlForSeo(indexHtml: string, metadata: SeoMetaData, incl
 
     const noscriptRegex = /<noscript>[\s\S]*?<\/noscript>/;
     const noscriptNav = isEsPage
-      ? `<nav aria-label="Enlaces Principales"><a href="/es/seguro-medicare-florida">Medicare</a> | <a href="/es/gastos-finales">Gastos Finales</a> | <a href="/es/iul-jubilacion">IUL</a> | <a href="/es/privacidad">Privacidad</a> | <a href="/es/terminos">Términos</a> | <a href="/es/politica-editorial">Política Editorial</a></nav>`
-      : `<nav aria-label="Primary Links"><a href="/medicare-florida">Medicare</a> | <a href="/final-expense">Final Expense</a> | <a href="/iul-retirement">IUL</a> | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a> | <a href="/editorial-policy">Editorial Policy</a></nav>`;
+      ? `<nav aria-label="Enlaces Principales"><a href="/es/seguro-medicare-florida">Medicare</a> | <a href="/es/gastos-finales">Gastos Finales</a> | <a href="/es/iul-jubilacion">IUL</a> | <a href="/es/privacidad">Privacidad</a> | <a href="/es/terminos">Términos</a> | <a href="/es/politica-editorial">Política Editorial</a> | <a href="/es/accesibilidad">Accesibilidad</a></nav>`
+      : `<nav aria-label="Primary Links"><a href="/medicare-florida">Medicare</a> | <a href="/final-expense">Final Expense</a> | <a href="/iul-retirement">IUL</a> | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a> | <a href="/editorial-policy">Editorial Policy</a> | <a href="/accessibility">Accessibility</a></nav>`;
     const noscriptSummary = `<noscript>\n      <div class="noscript-content">\n        <p>AHB Insurance Solutions LLC · Gainesville, FL 32607 (Mailing/Admin: 5500 SW Archer Road, Ste H103, no walk-in office) · NPN: 21228432 · <a href="tel:+13522258389">+1 (352) 225-8389</a></p>\n        ${noscriptNav}\n      </div>\n    </noscript>`;
     if (noscriptRegex.test(rewritten)) {
       rewritten = rewritten.replace(noscriptRegex, noscriptSummary);

@@ -463,7 +463,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 </div>
             </header>
 
-            <main className="flex-grow">
+            <main id="main-content" tabIndex={-1} className="flex-grow">
                 {/* Specific Location Hero */}
                 <section className="relative bg-[#022A3A] min-h-[40vh] md:min-h-[50vh] flex items-center py-8 md:py-14 text-white overflow-hidden">
                     <div className="absolute inset-0 opacity-10 bg-grid-pattern"></div>

@@ -77,7 +77,6 @@ export const Hero: React.FC<HeroProps> = ({ content, language = 'en' }) => {
             aria-labelledby="hero-heading"
         >
             <div
-                id="main-content"
                 className="container mx-auto px-4 sm:px-6 md:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-12"
             >
                 <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12">

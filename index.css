@@ -250,3 +250,43 @@
   }
 }
 
+/* Accessibility: Keep skip-link destination focus clean and ensure clear keyboard focus */
+#main-content:focus {
+  outline: none;
+}
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #002855;
+    outline-offset: 2px;
+  }
+
+  header a:focus-visible,
+  header button:focus-visible,
+  footer a:focus-visible,
+  footer button:focus-visible {
+    outline-color: #FFB81C;
+  }
+}
+
+/* Accessibility: Respect user preference for reduced motion (WCAG 2.3.3 / vestibular safety) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+

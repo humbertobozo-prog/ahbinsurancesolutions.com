@@ -54,7 +54,7 @@ export const EditorialPolicyPage: React.FC<EditorialPolicyPageProps> = ({ langua
                 schema={breadcrumbSchema}
             />
             <Header content={content.header} currentLang={language} setLanguage={setLanguage} />
-            <main className="flex-grow pt-16 pb-20 container mx-auto px-6 max-w-4xl">
+            <main id="main-content" tabIndex={-1} className="flex-grow pt-16 pb-20 container mx-auto px-6 max-w-4xl">
                 <h1 className="text-4xl font-black mb-4">{content.editorialPolicy.title}</h1>
                 <p className="text-xs font-semibold text-gray-600 mb-8 border-b border-gray-200 pb-4">
                     {isEs

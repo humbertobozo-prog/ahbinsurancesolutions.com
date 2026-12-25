@@ -32,7 +32,8 @@ const ROUTE_LASTMOD: Record<string, string> = {
   '/about-andres-bozo': '2026-11-18',
   '/terms': '2026-01-01',
   '/privacy': '2026-01-01',
-  '/editorial-policy': '2026-10-27'
+  '/editorial-policy': '2026-10-27',
+  '/accessibility': '2026-12-24'
 };
 
 /**
@@ -60,7 +61,8 @@ export function getAllSitemapRoutes(): SitemapRouteEntry[] {
     '/contact',
     '/terms',
     '/privacy',
-    '/editorial-policy'
+    '/editorial-policy',
+    '/accessibility'
   ];
 
   const routes: SitemapRouteEntry[] = corePaths.map(p => {

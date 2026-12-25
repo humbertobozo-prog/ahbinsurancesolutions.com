@@ -107,6 +107,15 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                                     {isEs ? 'Política Editorial' : 'Editorial Policy'}
                                 </a>
                             </li>
+                            <li>
+                                <a 
+                                    href={isEs ? '/es/accesibilidad' : '/accessibility'} 
+                                    onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', isEs ? '/es/accesibilidad' : '/accessibility'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }}
+                                    className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block"
+                                >
+                                    {isEs ? 'Accesibilidad' : 'Accessibility'}
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <div className="lg:col-span-2">
@@ -157,6 +166,15 @@ const Footer: React.FC<FooterProps> = ({ content, common, language = 'en', onOpe
                                     className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block"
                                 >
                                     Política Editorial
+                                </a>
+                            </li>
+                            <li>
+                                <a 
+                                    href="/es/accesibilidad" 
+                                    onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/es/accesibilidad'); window.dispatchEvent(new Event('popstate')); window.scrollTo({top: 0, behavior: 'smooth'}); }}
+                                    className="text-gray-200 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent outline-none px-1 py-1 rounded transition-colors inline-block"
+                                >
+                                    Accesibilidad
                                 </a>
                             </li>
                         </ul>

@@ -80,7 +80,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ path, language, setLanguag
             />
             <Header content={content.header} currentLang={language} setLanguage={setLanguage} />
 
-            <main className="flex-grow pt-8 pb-16">
+            <main id="main-content" tabIndex={-1} className="flex-grow pt-8 pb-16">
                 {/* Hero Header */}
                 <section className="bg-primary text-white py-12 md:py-16 mb-12 relative overflow-hidden border-b-4 border-accent">
                     <div className="container mx-auto px-6 relative z-10 max-w-5xl">

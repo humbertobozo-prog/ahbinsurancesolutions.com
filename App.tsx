@@ -63,6 +63,7 @@ const GainesvilleLocationPage = React.lazy(() => import('./components/Gainesvill
 const LegalPage = React.lazy(() => import('./components/LegalPage'));
 const CityGuides = React.lazy(() => import('./components/CityGuides'));
 const EditorialPolicyPage = React.lazy(() => import('./components/EditorialPolicyPage'));
+const AccessibilityPage = React.lazy(() => import('./components/AccessibilityPage'));
 const AdminLeadsPage = React.lazy(() => import('./components/AdminLeadsPage'));
 const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
 
@@ -391,6 +392,8 @@ const App: React.FC = () => {
         mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><ContactPage language={language} /></Suspense>;
     } else if (cleanPath === '/editorial-policy' || cleanPath === '/es/politica-editorial') {
         mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><EditorialPolicyPage language={language} setLanguage={setLanguage} /></Suspense>;
+    } else if (cleanPath === '/accessibility' || cleanPath === '/es/accesibilidad') {
+        mainContentComponent = <Suspense fallback={<Spinner height="py-48" />}><AccessibilityPage language={language} /></Suspense>;
     } else if (cleanPath === '/admin/leads' || cleanPath === '/es/admin/leads') {
         mainContentComponent = (
             <ErrorBoundary componentName="AdminLeadsPage">
@@ -524,7 +527,7 @@ const App: React.FC = () => {
                 currentLang={language}
                 setLanguage={setLanguage}
             />
-            <main className="flex-grow">
+            <main id="main-content" tabIndex={-1} className="flex-grow">
                 {mainContentComponent}
             </main>
             <Footer content={content.footer} common={content.common} language={language} onOpenLegalModal={handleOpenLegalModal} />

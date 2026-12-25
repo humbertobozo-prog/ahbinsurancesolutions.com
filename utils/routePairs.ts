@@ -61,7 +61,9 @@ const STATIC_ROUTE_PAIRS: Record<string, RoutePair> = {
   "/gainesville-fl-insurance": { en: "/locations/gainesville-fl", es: "/es/localidades/gainesville-fl" },
   "/es/seguros-gainesville-fl": { en: "/locations/gainesville-fl", es: "/es/localidades/gainesville-fl" },
   "/editorial-policy": { en: "/editorial-policy", es: "/es/politica-editorial" },
-  "/es/politica-editorial": { en: "/editorial-policy", es: "/es/politica-editorial" }
+  "/es/politica-editorial": { en: "/editorial-policy", es: "/es/politica-editorial" },
+  "/accessibility": { en: "/accessibility", es: "/es/accesibilidad" },
+  "/es/accesibilidad": { en: "/accessibility", es: "/es/accesibilidad" }
 };
 
 export function getRoutePairs(pathname: string): RoutePair {

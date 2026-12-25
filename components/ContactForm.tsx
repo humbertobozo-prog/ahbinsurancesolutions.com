@@ -14,6 +14,7 @@ import {
 } from '../utils/floridaZipValidator';
 import { trackLeadSubmission } from '../utils/analytics';
 import { clearDraft, readDraft, writeDraft } from '../utils/draftStorage';
+import { buildLeadWhatsAppUrl } from '../utils/whatsapp';
 
 const CONTACT_DRAFT_KEY = 'ahb_draft_contact_form_v1';
 
@@ -494,6 +495,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       .filter(Boolean)
       .join(' | ');
 
+    const whatsappUrl = buildLeadWhatsAppUrl({
+      phone: formData.phone.trim(),
+      name: formData.name.trim(),
+      productLabel: selectedProductLabel,
+      county: safeCounty,
+      language: isSpanish ? 'es' : 'en',
+    });
+    const whatsappLine = whatsappUrl
+      ? `\nWhatsApp: ${whatsappUrl}`
+      : '';
+
     const templateParams = {
       to_email: DESTINATION_EMAIL,
       to_name: 'Andres H. Bozo',
@@ -504,10 +516,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       florida_region: `${safeCounty} County · ${zipValidation.region || 'Florida'}`,
       birth_year: formData.birthYear,
       estimated_age: yearValidation.age ? `~${yearValidation.age} years old` : 'Not specified',
-      coverage_eligibility: eligibilitySummary,
+      coverage_eligibility: `${eligibilitySummary}${whatsappUrl ? ` | WhatsApp: ${whatsappUrl}` : ''}`,
+      whatsapp_url: whatsappUrl || '',
       message:
         `[${safeCounty} County | ${selectedProductLabel} | ${selectedModeLabel}] ` +
-        (formData.message.trim() || 'Quote request'),
+        (formData.message.trim() || 'Quote request') +
+        whatsappLine,
       submission_date: new Date().toLocaleString(),
     };
 
@@ -817,7 +831,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                           value={formData.zipCode}
                           onChange={handleInputChange}
                           onBlur={handleInputBlur}
-                          className={`w-full px-4 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-black tracking-wider outline-none ${
+                          className={`w-full px-4 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-black tracking-wider outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                             zipValidation.isValid
                               ? 'border-emerald-500 bg-emerald-50/40 text-emerald-900 focus:ring-2 focus:ring-emerald-400'
                               : zipValidation.status === 'out_of_state' || (touched.zipCode && errors.zipCode)
@@ -862,7 +876,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         value={formData.county}
                         onChange={handleInputChange}
                         onBlur={handleInputBlur}
-                        className={`w-full px-3.5 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-bold outline-none ${
+                        className={`w-full px-3.5 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-bold outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                           touched.county && errors.county
                             ? 'border-red-500 bg-red-50 text-red-900'
                             : formData.county
@@ -953,7 +967,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         name="product"
                         value={formData.product}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50 text-base lg:text-lg font-bold text-gray-900 outline-none"
+                        className="w-full px-3.5 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 bg-gray-50 text-base lg:text-lg font-bold text-gray-900 outline-none"
                       >
                         {PRODUCT_OPTIONS.map((opt) => (
                           <option key={opt.id} value={opt.id}>
@@ -988,7 +1002,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         value={formData.birthYear}
                         onChange={handleInputChange}
                         onBlur={handleInputBlur}
-                        className={`w-full px-4 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-black tracking-wider outline-none ${
+                        className={`w-full px-4 py-3.5 rounded-xl border-2 transition-all text-base lg:text-lg font-black tracking-wider outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                           yearValidation.isValid
                             ? 'border-emerald-500 bg-emerald-50/40 text-emerald-900'
                             : touched.birthYear && errors.birthYear
@@ -1153,7 +1167,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                       onChange={handleInputChange}
                       onBlur={handleInputBlur}
                       placeholder={isSpanish ? 'Ej. María González' : 'e.g. Maria Gonzalez'}
-                      className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none transition-all text-base lg:text-lg font-bold ${
+                      className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all text-base lg:text-lg font-bold ${
                         touched.name && errors.name
                           ? 'border-red-500 bg-red-50'
                           : 'border-gray-200 focus:border-accent bg-gray-50/50'
@@ -1181,7 +1195,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         value={formData.phone}
                         onChange={handleInputChange}
                         onBlur={handleInputBlur}
-                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none transition-all text-base lg:text-lg font-bold ${
+                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all text-base lg:text-lg font-bold ${
                           touched.phone && errors.phone
                             ? 'border-red-500 bg-red-50'
                             : 'border-gray-200 focus:border-accent bg-gray-50/50'
@@ -1207,7 +1221,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                         value={formData.email}
                         onChange={handleInputChange}
                         onBlur={handleInputBlur}
-                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none transition-all text-base lg:text-lg font-bold ${
+                        className={`w-full px-4 py-3.5 rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 transition-all text-base lg:text-lg font-bold ${
                           touched.email && errors.email
                             ? 'border-red-500 bg-red-50'
                             : 'border-gray-200 focus:border-accent bg-gray-50/50'
@@ -1239,7 +1253,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                           ? 'Cuéntele a Andrés qué plan o cobertura busca, medicamentos actuales o mejor horario para contactarle...'
                           : 'Share any questions for Andres, preferred callback time, or plans you want compared...'
                       }
-                      className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent bg-gray-50/50 outline-none transition-all text-base font-medium text-gray-900 resize-y"
+                      className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 bg-gray-50/50 outline-none transition-all text-base font-medium text-gray-900 resize-y"
                     />
                   </div>
 
